@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
@@ -216,6 +217,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${fontHeading.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-NPJ29ZB2" strategy="beforeInteractive" />
+        <Script id="google-tag" strategy="beforeInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        `}</Script>
         <link rel="icon" href="/favicon.png?v=4" type="image/png" sizes="any" />
         <link rel="icon" href="/apple-icon.png?v=4" type="image/png" />
         <link rel="shortcut icon" href="/favicon.png?v=4" type="image/png" />
