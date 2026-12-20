@@ -9,6 +9,14 @@ export const PLUGINS = [
 	{ slug: "telegram-commerce", prefix: "POLAR_TELEGRAM_COMMERCE" },
 	{ slug: "frame-drop", prefix: "POLAR_FRAME_DROP" },
 	{ slug: "qube-auth", prefix: "POLAR_QUBE_AUTH" },
+	{ slug: "site-checker", prefix: "POLAR_SITE_CHECKER" },
+	{ slug: "nav-builder", prefix: "POLAR_NAV_BUILDER" },
+	{ slug: "cms-backup", prefix: "POLAR_CMS_BACKUP" },
+	{ slug: "image-optimizer", prefix: "POLAR_IMAGE_OPTIMIZER" },
+	{ slug: "text-animation", prefix: "POLAR_TEXT_ANIMATION" },
+	{ slug: "cursor-animation", prefix: "POLAR_CURSOR_ANIMATION" },
+	{ slug: "design-kit", prefix: "POLAR_DESIGN_KIT" },
+	{ slug: "instagram-feed", prefix: "POLAR_INSTAGRAM_FEED" },
 ];
 export const REQUIRED_SCOPES = [
 	"organizations:read",

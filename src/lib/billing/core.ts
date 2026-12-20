@@ -211,7 +211,19 @@ export function safePolarUrl(value: string) {
 		throw new BillingError("Invalid checkout destination.");
 	return url.href;
 }
-const siteBillingPlugins = ["whatsapp-commerce", "telegram-commerce", "frame-drop"];
+const siteBillingPlugins = [
+	"whatsapp-commerce",
+	"telegram-commerce",
+	"frame-drop",
+	"site-checker",
+	"nav-builder",
+	"cms-backup",
+	"image-optimizer",
+	"text-animation",
+	"cursor-animation",
+	"design-kit",
+	"instagram-feed",
+];
 export async function paidAccess(
 	userId: string,
 	plugin: string,

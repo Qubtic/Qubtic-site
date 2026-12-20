@@ -132,8 +132,20 @@ export interface UpgradeRefundReport {
 const money = (n: unknown): n is number =>
 	typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
 const time = (s: string | null | undefined) => (s ? Date.parse(s) : NaN);
-const commerce = (p: string) =>
-	p === "whatsapp-commerce" || p === "telegram-commerce" || p === "frame-drop";
+const SITE_BILLING_SLUGS = new Set([
+	"whatsapp-commerce",
+	"telegram-commerce",
+	"frame-drop",
+	"site-checker",
+	"nav-builder",
+	"cms-backup",
+	"image-optimizer",
+	"text-animation",
+	"cursor-animation",
+	"design-kit",
+	"instagram-feed",
+]);
+const commerce = (p: string) => SITE_BILLING_SLUGS.has(p);
 function owned(row: Owner, c: UpgradeRefundContext) {
 	return (
 		row.customer_id === c.state.id &&

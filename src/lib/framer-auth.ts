@@ -39,8 +39,20 @@ function isCommercePlugin(slug?: string): boolean {
   return slug === 'whatsapp-commerce' || slug === 'telegram-commerce';
 }
 
+const VERIFIED_BILLING_PLUGINS = new Set([
+  'frame-drop',
+  'site-checker',
+  'nav-builder',
+  'cms-backup',
+  'image-optimizer',
+  'text-animation',
+  'cursor-animation',
+  'design-kit',
+  'instagram-feed',
+]);
+
 function usesVerifiedPairing(slug?: string): boolean {
-  return isCommercePlugin(slug) || slug === 'frame-drop';
+  return isCommercePlugin(slug) || (typeof slug === 'string' && VERIFIED_BILLING_PLUGINS.has(slug));
 }
 
 function pairingAvatar(user: { metadata?: Record<string, unknown>; avatar_url?: string }): string | undefined {
