@@ -1,3 +1,4 @@
+import './SectionHeading.styles.css';
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/Badge';
@@ -20,22 +21,22 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   const alignment = {
-    left: 'text-left items-start',
-    center: 'text-center items-center mx-auto',
-    right: 'text-right items-end ml-auto',
+    left: 'x-section-heading-left-1',
+    center: 'x-section-heading-center-2',
+    right: 'x-section-heading-right-3',
   };
 
   return (
-    <div className={cn('flex flex-col gap-3 mb-10 md:mb-14', alignment[align], className)}>
+    <div className={cn('x-section-heading-div-4', alignment[align], className)}>
       {badge && (
-        <Badge variant={darkTheme ? 'subtle' : 'forest'} className="mb-1">
+        <Badge variant={darkTheme ? 'subtle' : 'forest'} className="x-section-heading-badge-5">
           {badge}
         </Badge>
       )}
       <h2
         className={cn(
-          'text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight uppercase font-heading',
-          darkTheme ? 'text-white' : 'text-[#141915]'
+          'x-section-heading-h2-6',
+          darkTheme ? 'x-section-heading-h2-7' : 'x-section-heading-h2-8'
         )}
       >
         {title}
@@ -43,8 +44,8 @@ export function SectionHeading({
       {subtitle && (
         <p
           className={cn(
-            'text-base md:text-lg max-w-2xl font-normal leading-relaxed',
-            darkTheme ? 'text-white/80' : 'text-[#666C64]'
+            'x-section-heading-p-9',
+            darkTheme ? 'x-section-heading-p-10' : 'x-section-heading-p-11'
           )}
         >
           {subtitle}

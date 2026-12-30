@@ -1,0 +1,289 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-process-simulation-svg-1 {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+
+  .x-process-simulation-section-2 {
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 3);
+  }
+
+  @media (min-width: 40rem) {
+    .x-process-simulation-section-2 {
+      padding-inline: calc(var(--spacing) * 5);
+      padding-block: calc(var(--spacing) * 5);
+    }
+  }
+
+  .x-process-simulation-div-3 {
+    padding-inline: calc(var(--spacing) * 5);
+    padding-block: calc(var(--spacing) * 14);
+    color: var(--color-white);
+    background-color: #082417;
+    border-radius: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 40rem) {
+    .x-process-simulation-div-3 {
+      padding-inline: calc(var(--spacing) * 10);
+      border-radius: 40px;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .x-process-simulation-div-3 {
+      padding-block: calc(var(--spacing) * 20);
+    }
+  }
+
+  .x-process-simulation-div-4 {
+    max-width: var(--container-7xl);
+    margin-inline: auto;
+  }
+
+  .x-process-simulation-h2-5 {
+    max-width: var(--container-2xl);
+    font-family: var(--font-sora);
+    font-size: var(--text-4xl);
+    line-height: var(--tw-leading, var(--text-4xl--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    --tw-tracking: -.05em;
+    letter-spacing: -.05em;
+  }
+
+  @media (min-width: 40rem) {
+    .x-process-simulation-h2-5 {
+      font-size: var(--text-5xl);
+      line-height: var(--tw-leading, var(--text-5xl--line-height));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .x-process-simulation-h2-5 {
+      font-size: var(--text-6xl);
+      line-height: var(--tw-leading, var(--text-6xl--line-height));
+    }
+  }
+
+  .x-process-simulation-p-6 {
+    margin-top: calc(var(--spacing) * 4);
+    max-width: var(--container-xl);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-leading: calc(var(--spacing) * 6);
+    line-height: calc(var(--spacing) * 6);
+    color: #fff9;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-process-simulation-p-6 {
+      color: color-mix(in oklab, var(--color-white) 60%, transparent);
+    }
+  }
+
+  .x-process-simulation-div-7 {
+    margin-top: calc(var(--spacing) * 10);
+    gap: calc(var(--spacing) * 8);
+    display: grid;
+  }
+
+  @media (min-width: 64rem) {
+    .x-process-simulation-div-7 {
+      gap: calc(var(--spacing) * 12);
+      grid-template-columns: 1.15fr .85fr;
+    }
+  }
+
+  .x-process-simulation-div-8 {
+    aspect-ratio: 1;
+    --tw-gradient-position: to bottom right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+    --tw-gradient-from: #164e33;
+    --tw-gradient-to: #0a2a1b;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+    border-radius: 24px;
+    width: 100%;
+    max-height: 540px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 40rem) {
+    .x-process-simulation-div-8 {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  .x-process-simulation-div-9 {
+    inset-inline: 0;
+    top: calc(var(--spacing) * 2);
+    bottom: calc(var(--spacing) * 24);
+    position: absolute;
+  }
+
+  .x-process-simulation-div-10 {
+    inset-inline: calc(var(--spacing) * 3);
+    bottom: calc(var(--spacing) * 3);
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    border-radius: var(--radius-2xl);
+    padding: calc(var(--spacing) * 3);
+    --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    background-color: oklab(18.6477% -.0275257 .00892705 / .75);
+    display: flex;
+    position: absolute;
+  }
+
+  .x-process-simulation-button-11 {
+    height: calc(var(--spacing) * 9);
+    width: calc(var(--spacing) * 9);
+    color: #082417;
+    background-color: #cf0;
+    border-radius: 3.40282e38px;
+    flex-shrink: 0;
+    place-items: center;
+    display: grid;
+  }
+
+  .x-process-simulation-pause-12 {
+    height: calc(var(--spacing) * 4);
+    width: calc(var(--spacing) * 4);
+  }
+
+  .x-process-simulation-qubi-face-13 {
+    height: calc(var(--spacing) * 9);
+    width: calc(var(--spacing) * 9);
+    flex-shrink: 0;
+  }
+
+  .x-process-simulation-p-14 {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-leading: calc(var(--spacing) * 5);
+    line-height: calc(var(--spacing) * 5);
+    color: #ffffffd9;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-process-simulation-p-14 {
+      color: color-mix(in oklab, var(--color-white) 85%, transparent);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .x-process-simulation-p-14 {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+  }
+
+  .x-process-simulation-ol-15 {
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+    flex-direction: column;
+    display: flex;
+  }
+
+  .x-process-simulation-button-16 {
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    width: 100%;
+    padding-inline: calc(var(--spacing) * 5);
+    padding-block: calc(var(--spacing) * 4);
+    text-align: left;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    border-width: 1px;
+  }
+
+  .x-process-simulation-button-17 {
+    border-color: #ffffff40;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-process-simulation-button-17 {
+      border-color: color-mix(in oklab, var(--color-white) 25%, transparent);
+    }
+  }
+
+  .x-process-simulation-button-17 {
+    background-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-process-simulation-button-17 {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-process-simulation-button-18 {
+    color: #ffffff73;
+    border-color: #0000;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-process-simulation-button-18 {
+      color: color-mix(in oklab, var(--color-white) 45%, transparent);
+    }
+  }
+
+  @media (hover: hover) {
+    .x-process-simulation-button-18:hover {
+      color: var(--color-white);
+    }
+  }
+
+  .x-process-simulation-span-19 {
+    align-items: baseline;
+    gap: calc(var(--spacing) * 4);
+    display: flex;
+  }
+
+  .x-process-simulation-span-20 {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+
+  .x-process-simulation-span-21 {
+    font-family: var(--font-sora);
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    --tw-tracking: -.04em;
+    letter-spacing: -.04em;
+  }
+
+  .x-process-simulation-span-22 {
+    margin-top: calc(var(--spacing) * 3);
+    height: var(--spacing);
+    background-color: #ffffff1a;
+    border-radius: 3.40282e38px;
+    display: block;
+    overflow: hidden;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-process-simulation-span-22 {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-process-simulation-span-23 {
+    transform-origin: 0;
+    background-color: #cf0;
+    height: 100%;
+    display: block;
+  }
+}

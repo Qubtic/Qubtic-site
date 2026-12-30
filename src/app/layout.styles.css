@@ -1,0 +1,28 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-layout-body-1 {
+    color: #141915;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f4efe6;
+    flex-direction: column;
+    min-height: 100vh;
+    display: flex;
+  }
+
+  .x-layout-body-1 ::selection {
+    background-color: #0c3823;
+  }
+
+  .x-layout-body-1::selection {
+    background-color: #0c3823;
+  }
+
+  .x-layout-body-1 ::selection {
+    color: var(--color-white);
+  }
+
+  .x-layout-body-1::selection {
+    color: var(--color-white);
+  }
+}

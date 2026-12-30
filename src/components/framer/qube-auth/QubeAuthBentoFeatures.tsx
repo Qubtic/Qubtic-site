@@ -1,4 +1,5 @@
 'use client';
+import './QubeAuthBentoFeatures.styles.css';
 
 import * as React from 'react';
 import { 
@@ -57,7 +58,7 @@ export function QubeAuthBentoFeatures() {
         <div className="qube-bento-grid">
           
           {/* Card 1: Enterprise Authentication (8 cols) */}
-          <div className="qube-bento-card col-8">
+          <div className="qube-bento-card col-8 x-qube-auth-bento-features-div-1">
             <div>
               <div className="qube-card-icon-header">
                 <span className="qube-card-tag">
@@ -147,7 +148,7 @@ export function QubeAuthBentoFeatures() {
           </div>
 
           {/* Card 2: 8 Major Social Providers (4 cols) */}
-          <div className="qube-bento-card col-4">
+          <div className="qube-bento-card col-4 x-qube-auth-bento-features-div-2">
             <div>
               <div className="qube-card-icon-header">
                 <span className="qube-card-tag">
@@ -195,7 +196,7 @@ export function QubeAuthBentoFeatures() {
           </div>
 
           {/* Card 3: Dual Paywall & Monetization Suite (6 cols) */}
-          <div className="qube-bento-card col-6">
+          <div className="qube-bento-card col-6 x-qube-auth-bento-features-div-3">
             <div>
               <div className="qube-card-icon-header">
                 <span className="qube-card-tag">
@@ -235,7 +236,7 @@ export function QubeAuthBentoFeatures() {
           </div>
 
           {/* Card 4: Appearance Studio & 8 Curated Presets (6 cols) */}
-          <div className="qube-bento-card col-6">
+          <div className="qube-bento-card col-6 x-qube-auth-bento-features-div-3">
             <div>
               <div className="qube-card-icon-header">
                 <span className="qube-card-tag">
@@ -291,7 +292,7 @@ export function QubeAuthBentoFeatures() {
           </div>
 
           {/* Card 5: Zero-Trust Security & RLS (12 cols) */}
-          <div className="qube-bento-card col-12">
+          <div className="qube-bento-card col-12 x-qube-auth-bento-features-div-4">
             <div className="qube-bento-split-row">
               <div className="qube-bento-col-text">
                 <span className="qube-card-tag qube-mt-4">

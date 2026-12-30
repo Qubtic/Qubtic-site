@@ -1,4 +1,5 @@
 'use client';
+import './FrameDropChangelog.styles.css';
 
 import * as React from 'react';
 import {
@@ -60,76 +61,76 @@ export function FrameDropChangelog() {
   ];
 
   return (
-    <section id="changelog" className="scroll-mt-36 py-12 sm:py-16 relative">
-      <div className="relative mx-auto w-full">
+    <section id="changelog" className="x-frame-drop-changelog-section-1">
+      <div className="x-frame-drop-changelog-div-2">
 
         {/* Release Tag Ribbon */}
-        <div className="rounded-[32px] border border-[#141915]/10 bg-white p-8 sm:p-12 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[#141915]/10 mb-8">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C3823] px-3.5 py-1 text-xs font-mono font-bold text-white">
-                <Tag className="w-3.5 h-3.5 text-[#CCFF00]" />
+        <div className="x-frame-drop-changelog-div-3">
+          <div className="x-frame-drop-changelog-div-4">
+            <div className="x-frame-drop-changelog-div-5">
+              <span className="x-frame-drop-changelog-span-6">
+                <Tag className="x-frame-drop-changelog-tag-7" />
                 Release v0.2.1
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-[#666C64] font-medium">
-                <Calendar className="w-3.5 h-3.5" />
+              <span className="x-frame-drop-changelog-span-8">
+                <Calendar className="x-frame-drop-changelog-calendar-9" />
                 October 2026
               </span>
-              <span className="rounded-full bg-[#F4EFE6] px-3 py-1 text-xs font-semibold text-[#141915]">
+              <span className="x-frame-drop-changelog-span-10">
                 Product Launch &amp; Updates
               </span>
             </div>
 
-            <span className="text-xs font-mono text-[#0C3823] font-bold">
+            <span className="x-frame-drop-changelog-span-11">
               BUILD #2026.10-STABLE
             </span>
           </div>
 
           {/* Heading & Quote Callout */}
-          <div className="max-w-4xl mb-10">
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight text-[#141915] mb-6 leading-tight">
+          <div className="x-frame-drop-changelog-div-12">
+            <h2 className="x-frame-drop-changelog-h2-13">
               What&apos;s New: Introducing Frame Drop for Framer by Qubtic
             </h2>
 
-            <blockquote className="rounded-2xl border-l-4 border-[#0C3823] bg-[#F8F6F0] p-6 text-base sm:text-lg italic text-[#444A42] leading-relaxed">
+            <blockquote className="x-frame-drop-changelog-blockquote-14">
               &ldquo;We&apos;re excited to unveil Frame Drop-a native Framer plugin built by the Qubtic Technologies engineering and design teams to accelerate how modern websites are built.&rdquo;
             </blockquote>
           </div>
 
           {/* What's Included Grid */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-widest text-[#0C3823] mb-6">
+            <h3 className="x-frame-drop-changelog-h3-15">
               What&apos;s Included in this Release:
             </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="x-frame-drop-changelog-div-16">
               {changelogItems.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.title}
-                    className="flex flex-col justify-between rounded-2xl border border-[#141915]/8 bg-[#F8F6F0]/50 p-6 transition-all hover:bg-white hover:shadow-md"
+                    className="x-frame-drop-changelog-div-17"
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-[#141915]/5 text-[#0C3823]">
-                          <Icon className="w-5 h-5" />
+                      <div className="x-frame-drop-changelog-div-18">
+                        <div className="x-frame-drop-changelog-div-19">
+                          <Icon className="x-frame-drop-changelog-icon-20" />
                         </div>
-                        <span className="text-[11px] font-mono font-bold text-[#0C3823] bg-[#0C3823]/10 px-2.5 py-0.5 rounded-full">
+                        <span className="x-frame-drop-changelog-span-21">
                           {item.badge}
                         </span>
                       </div>
 
-                      <h4 className="font-heading text-lg font-bold uppercase text-[#141915] mb-2 leading-snug">
+                      <h4 className="x-frame-drop-changelog-h4-22">
                         {item.title}
                       </h4>
-                      <p className="text-xs sm:text-sm text-[#555C54] leading-relaxed">
+                      <p className="x-frame-drop-changelog-p-23">
                         {item.description}
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-[#141915]/8 flex items-center gap-1.5 text-xs font-semibold text-[#0C3823]">
-                      <CheckCircle2 className="w-4 h-4 text-[#0C3823]" />
+                    <div className="x-frame-drop-changelog-div-24">
+                      <CheckCircle2 className="x-frame-drop-changelog-check-circle2-25" />
                       <span>Production Ready</span>
                     </div>
                   </div>

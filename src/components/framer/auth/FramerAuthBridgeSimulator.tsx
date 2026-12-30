@@ -1,4 +1,5 @@
 'use client';
+import './FramerAuthBridgeSimulator.styles.css';
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -179,53 +180,53 @@ export class QubticFramerAuth {
 // console.log('Authenticated member:', session.user.email);`;
 
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-8">
+    <div className="x-framer-auth-bridge-simulator-div-1">
       {/* Top Banner */}
-      <div className="rounded-2xl border border-white/10 bg-[#0C3823]/30 p-6 sm:p-8 backdrop-blur-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#A6FF00]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+      <div className="x-framer-auth-bridge-simulator-div-2">
+        <div className="x-framer-auth-bridge-simulator-div-3" />
+        <div className="x-framer-auth-bridge-simulator-div-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A6FF00]/10 border border-[#A6FF00]/30 text-xs text-[#A6FF00] font-mono mb-3">
-              <Zap className="w-3.5 h-3.5" />
+            <div className="x-framer-auth-bridge-simulator-div-5">
+              <Zap className="x-framer-auth-bridge-simulator-zap-6" />
               <span>Interactive Framer Plugin Handshake Simulator</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="x-framer-auth-bridge-simulator-h2-7">
               Test Qubtic Auth Handshake Live
             </h2>
-            <p className="text-sm text-zinc-300 mt-2 max-w-2xl leading-relaxed">
+            <p className="x-framer-auth-bridge-simulator-p-8">
               Test how Framer marketplace plugins connect to the external Qubtic backend. Click the launch button below to open the external auth window, complete login, and observe real-time message broadcasting back to your plugin session.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="x-framer-auth-bridge-simulator-div-9">
             <Link
               href="/framer/qube-auth"
-              className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition-colors"
+              className="x-framer-auth-bridge-simulator-link-10"
             >
               Qube Auth Overview
             </Link>
             <Link
               href="/framer/qube-auth/docs"
-              className="px-4 py-2.5 rounded-xl bg-[#0C3823] hover:bg-[#0C3823]/80 border border-[#A6FF00]/30 text-xs font-semibold text-[#A6FF00] flex items-center gap-1.5 transition-colors"
+              className="x-framer-auth-bridge-simulator-link-11"
             >
               <span>View API Docs</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="x-framer-auth-bridge-simulator-zap-6" />
             </Link>
           </div>
         </div>
       </div>
 
       {/* Simulator Controls & Live Output */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="x-framer-auth-bridge-simulator-div-12">
         {/* Left Column: Plugin Selector & Trigger */}
-        <div className="lg:col-span-5 space-y-5">
-          <div className="rounded-2xl border border-white/10 bg-black/40 backdrop-blur-md p-6">
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-              <Laptop className="w-4 h-4 text-[#A6FF00]" />
+        <div className="x-framer-auth-bridge-simulator-div-13">
+          <div className="x-framer-auth-bridge-simulator-div-14">
+            <h3 className="x-framer-auth-bridge-simulator-h3-15">
+              <Laptop className="x-framer-auth-bridge-simulator-laptop-16" />
               <span>1. Choose Target Plugin</span>
             </h3>
 
-            <div className="space-y-2.5 mb-5">
+            <div className="x-framer-auth-bridge-simulator-div-17">
               {Object.values(REGISTERED_PLUGINS).map((p) => (
                 <button
                   key={p.slug}
@@ -234,34 +235,34 @@ export class QubticFramerAuth {
                     setSelectedPlugin(p.slug);
                     setAuthStatus('idle');
                   }}
-                  className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between transition-all ${
+                  className={`x-framer-auth-bridge-simulator-button-18 ${
                     selectedPlugin === p.slug
-                      ? 'bg-[#0C3823]/70 border-[#A6FF00]/50 shadow-lg'
-                      : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.06]'
+                      ? 'x-framer-auth-bridge-simulator-button-19'
+                      : 'x-framer-auth-bridge-simulator-button-20'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-black/40 border border-white/10 p-1.5 flex items-center justify-center">
+                  <div className="x-framer-auth-bridge-simulator-div-9">
+                    <div className="x-framer-auth-bridge-simulator-div-21">
                       <Image
                         src={p.logo}
                         alt={p.name}
                         width={28}
                         height={28}
-                        className="w-full h-full object-contain"
+                        className="x-framer-auth-bridge-simulator-image-22"
                       />
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-white flex items-center gap-2">
+                      <div className="x-framer-auth-bridge-simulator-div-23">
                         <span>{p.name}</span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">
+                        <span className="x-framer-auth-bridge-simulator-span-24">
                           {p.slug}
                         </span>
                       </div>
-                      <p className="text-xs text-zinc-400 mt-0.5">{p.tagline}</p>
+                      <p className="x-framer-auth-bridge-simulator-p-25">{p.tagline}</p>
                     </div>
                   </div>
                   {selectedPlugin === p.slug && (
-                    <CheckCircle2 className="w-5 h-5 text-[#A6FF00] shrink-0" />
+                    <CheckCircle2 className="x-framer-auth-bridge-simulator-check-circle2-26" />
                   )}
                 </button>
               ))}
@@ -270,30 +271,30 @@ export class QubticFramerAuth {
               <button
                 type="button"
                 onClick={() => setSelectedPlugin('custom')}
-                className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between transition-all ${
+                className={`x-framer-auth-bridge-simulator-button-18 ${
                   selectedPlugin === 'custom'
-                    ? 'bg-[#0C3823]/70 border-[#A6FF00]/50 shadow-lg'
-                    : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.06]'
+                    ? 'x-framer-auth-bridge-simulator-button-19'
+                    : 'x-framer-auth-bridge-simulator-button-20'
                 }`}
               >
                 <div>
-                  <div className="text-sm font-bold text-white flex items-center gap-2">
+                  <div className="x-framer-auth-bridge-simulator-div-23">
                     <span>Future Plugin (Dynamic Slug)</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#A6FF00]/20 text-[#A6FF00]">
+                    <span className="x-framer-auth-bridge-simulator-span-27">
                       Extensible
                     </span>
                   </div>
-                  <p className="text-xs text-zinc-400 mt-0.5">Test any unreleased plugin slug</p>
+                  <p className="x-framer-auth-bridge-simulator-p-25">Test any unreleased plugin slug</p>
                 </div>
                 {selectedPlugin === 'custom' && (
-                  <CheckCircle2 className="w-5 h-5 text-[#A6FF00] shrink-0" />
+                  <CheckCircle2 className="x-framer-auth-bridge-simulator-check-circle2-26" />
                 )}
               </button>
             </div>
 
             {selectedPlugin === 'custom' && (
-              <div className="mb-5 animate-fadeIn">
-                <label className="block text-xs font-medium text-zinc-400 mb-1">
+              <div className="animate-fadeIn x-framer-auth-bridge-simulator-div-28">
+                <label className="x-framer-auth-bridge-simulator-label-29">
                   Custom Plugin Slug
                 </label>
                 <input
@@ -301,7 +302,7 @@ export class QubticFramerAuth {
                   value={customSlug}
                   onChange={(e) => setCustomSlug(e.target.value)}
                   placeholder="e.g. crestbar or qube-forms"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#A6FF00]"
+                  className="x-framer-auth-bridge-simulator-input-30"
                 />
               </div>
             )}
@@ -310,39 +311,39 @@ export class QubticFramerAuth {
             <button
               type="button"
               onClick={launchAuthPopup}
-              className="w-full py-3.5 px-4 rounded-xl bg-[#A6FF00] hover:bg-[#b8ff33] text-[#070D09] font-bold text-sm flex items-center justify-center gap-2 shadow-xl shadow-[#A6FF00]/10 transition-all cursor-pointer"
+              className="x-framer-auth-bridge-simulator-button-31"
             >
-              <Play className="w-4 h-4 fill-current" />
+              <Play className="x-framer-auth-bridge-simulator-play-32" />
               <span>Launch Auth Popup for {activeSlug}</span>
             </button>
 
-            <p className="text-[11px] text-zinc-500 text-center mt-3">
-              Opens <code className="text-zinc-400">/auth?plugin={activeSlug}</code> in a 480×660 Framer modal popup.
+            <p className="x-framer-auth-bridge-simulator-p-33">
+              Opens <code className="x-framer-auth-bridge-simulator-code-34">/auth?plugin={activeSlug}</code> in a 480×660 Framer modal popup.
             </p>
           </div>
         </div>
 
         {/* Right Column: Live Event Inspector & Verified Session */}
-        <div className="lg:col-span-7 space-y-5">
-          <div className="rounded-2xl border border-white/10 bg-black/60 backdrop-blur-md p-6 h-full flex flex-col justify-between">
+        <div className="x-framer-auth-bridge-simulator-div-35">
+          <div className="x-framer-auth-bridge-simulator-div-36">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
-                <h3 className="text-sm font-semibold text-white uppercase tracking-wider flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-[#A6FF00]" />
+              <div className="x-framer-auth-bridge-simulator-div-37">
+                <h3 className="x-framer-auth-bridge-simulator-h3-38">
+                  <Terminal className="x-framer-auth-bridge-simulator-laptop-16" />
                   <span>2. Live Framer Plugin Session Listener</span>
                 </h3>
 
-                <div className="flex items-center gap-2">
+                <div className="x-framer-auth-bridge-simulator-div-39">
                   <span
-                    className={`inline-block w-2.5 h-2.5 rounded-full ${
+                    className={`x-framer-auth-bridge-simulator-span-40 ${
                       authStatus === 'authenticated'
-                        ? 'bg-[#A6FF00]'
+                        ? 'x-framer-auth-bridge-simulator-span-41'
                         : authStatus === 'listening'
-                        ? 'bg-amber-400 animate-ping'
-                        : 'bg-zinc-600'
+                        ? 'x-framer-auth-bridge-simulator-span-42'
+                        : 'x-framer-auth-bridge-simulator-span-43'
                     }`}
                   />
-                  <span className="text-xs font-mono text-zinc-300 capitalize">
+                  <span className="x-framer-auth-bridge-simulator-span-44">
                     {authStatus}
                   </span>
                 </div>
@@ -350,81 +351,81 @@ export class QubticFramerAuth {
 
               {/* Status Message */}
               {authStatus === 'idle' && (
-                <div className="py-12 text-center text-zinc-500">
-                  <Laptop className="w-12 h-12 mx-auto mb-3 opacity-30 text-zinc-400" />
-                  <p className="text-sm font-medium text-zinc-400">
+                <div className="x-framer-auth-bridge-simulator-div-45">
+                  <Laptop className="x-framer-auth-bridge-simulator-laptop-46" />
+                  <p className="x-framer-auth-bridge-simulator-p-47">
                     No active auth session
                   </p>
-                  <p className="text-xs text-zinc-600 max-w-sm mx-auto mt-1">
+                  <p className="x-framer-auth-bridge-simulator-p-48">
                     Click &quot;Launch Auth Popup&quot; to simulate a user connecting their account inside Framer.
                   </p>
                 </div>
               )}
 
               {authStatus === 'listening' && (
-                <div className="py-12 text-center text-zinc-300 animate-pulse">
-                  <RefreshCw className="w-10 h-10 mx-auto mb-3 text-amber-400 animate-spin" />
-                  <p className="text-sm font-semibold text-white">
-                    Listening for <code className="text-[#A6FF00]">QUBTIC_AUTH_SUCCESS</code> event...
+                <div className="x-framer-auth-bridge-simulator-div-49">
+                  <RefreshCw className="x-framer-auth-bridge-simulator-refresh-cw-50" />
+                  <p className="x-framer-auth-bridge-simulator-p-51">
+                    Listening for <code className="x-framer-auth-bridge-simulator-code-52">QUBTIC_AUTH_SUCCESS</code> event...
                   </p>
-                  <p className="text-xs text-zinc-400 mt-1">
+                  <p className="x-framer-auth-bridge-simulator-p-53">
                     Complete sign in inside the popup window to broadcast session back to this parent.
                   </p>
                 </div>
               )}
 
               {authStatus === 'authenticated' && receivedPayload && (
-                <div className="space-y-4 animate-fadeIn">
+                <div className="animate-fadeIn x-framer-auth-bridge-simulator-div-54">
                   {/* Verified Header */}
-                  <div className="p-3.5 rounded-xl bg-[#0C3823]/50 border border-[#A6FF00]/30 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-[#A6FF00]" />
+                  <div className="x-framer-auth-bridge-simulator-div-55">
+                    <div className="x-framer-auth-bridge-simulator-div-9">
+                      <CheckCircle2 className="x-framer-auth-bridge-simulator-check-circle2-56" />
                       <div>
-                        <div className="text-sm font-bold text-white">
+                        <div className="x-framer-auth-bridge-simulator-div-57">
                           Framer Handshake Received!
                         </div>
-                        <div className="text-xs text-zinc-300">
-                          User: <strong className="text-[#A6FF00]">{receivedPayload.user?.email}</strong> ({receivedPayload.user?.plan} plan)
+                        <div className="x-framer-auth-bridge-simulator-div-58">
+                          User: <strong className="x-framer-auth-bridge-simulator-code-52">{receivedPayload.user?.email}</strong> ({receivedPayload.user?.plan} plan)
                         </div>
                       </div>
                     </div>
-                    <span className="text-xs font-mono px-2 py-1 rounded bg-black/40 text-[#A6FF00] border border-[#A6FF00]/20">
+                    <span className="x-framer-auth-bridge-simulator-span-59">
                       Plugin: {receivedPayload.plugin}
                     </span>
                   </div>
 
                   {/* Backend Verification Pill */}
-                  <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 text-xs">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-zinc-400 flex items-center gap-1.5 font-medium">
-                        <Database className="w-3.5 h-3.5 text-[#3ECF8E]" />
+                  <div className="x-framer-auth-bridge-simulator-div-60">
+                    <div className="x-framer-auth-bridge-simulator-div-61">
+                      <span className="x-framer-auth-bridge-simulator-span-62">
+                        <Database className="x-framer-auth-bridge-simulator-database-63" />
                         <span>Backend Verification:</span>
                       </span>
                       {isVerifying ? (
-                        <span className="text-amber-400 flex items-center gap-1">
-                          <RefreshCw className="w-3 h-3 animate-spin" />
+                        <span className="x-framer-auth-bridge-simulator-span-64">
+                          <RefreshCw className="x-framer-auth-bridge-simulator-refresh-cw-65" />
                           <span>Verifying token...</span>
                         </span>
                       ) : verificationResult?.valid ? (
-                        <span className="text-[#A6FF00] font-bold flex items-center gap-1">
-                          <Check className="w-3.5 h-3.5" />
+                        <span className="x-framer-auth-bridge-simulator-span-66">
+                          <Check className="x-framer-auth-bridge-simulator-zap-6" />
                           <span>200 OK — Valid Active Session</span>
                         </span>
                       ) : (
-                        <span className="text-red-400">Failed Verification</span>
+                        <span className="x-framer-auth-bridge-simulator-span-67">Failed Verification</span>
                       )}
                     </div>
-                    <div className="font-mono text-[11px] text-zinc-400 truncate">
-                      Token: <span className="text-white">{receivedPayload.token}</span>
+                    <div className="x-framer-auth-bridge-simulator-div-68">
+                      Token: <span className="x-framer-auth-bridge-simulator-span-69">{receivedPayload.token}</span>
                     </div>
                   </div>
 
                   {/* Raw Event Payload Viewer */}
                   <div>
-                    <div className="text-[11px] font-mono text-zinc-400 mb-1">
+                    <div className="x-framer-auth-bridge-simulator-div-70">
                       Raw Window Message Payload:
                     </div>
-                    <pre className="p-3 rounded-xl bg-black/80 border border-white/10 text-[11px] font-mono text-zinc-300 overflow-x-auto max-h-48">
+                    <pre className="x-framer-auth-bridge-simulator-pre-71">
                       {JSON.stringify(receivedPayload, null, 2)}
                     </pre>
                   </div>
@@ -437,7 +438,7 @@ export class QubticFramerAuth {
               <button
                 type="button"
                 onClick={() => setAuthStatus('idle')}
-                className="mt-4 text-xs text-zinc-400 hover:text-white underline text-center"
+                className="x-framer-auth-bridge-simulator-button-72"
               >
                 Clear Simulator Session & Run Again
               </button>
@@ -447,14 +448,14 @@ export class QubticFramerAuth {
       </div>
 
       {/* Code Snippet for Framer Plugin Developers */}
-      <div className="rounded-2xl border border-white/10 bg-black/60 backdrop-blur-xl p-6 sm:p-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10 mb-4">
+      <div className="x-framer-auth-bridge-simulator-div-73">
+        <div className="x-framer-auth-bridge-simulator-div-74">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <FileCode className="w-4 h-4 text-[#A6FF00]" />
+            <h3 className="x-framer-auth-bridge-simulator-h3-75">
+              <FileCode className="x-framer-auth-bridge-simulator-laptop-16" />
               <span>Framer Plugin Integration SDK Code</span>
             </h3>
-            <p className="text-xs text-zinc-400 mt-1">
+            <p className="x-framer-auth-bridge-simulator-p-53">
               Copy and paste this helper into your Framer Plugin&apos;s code asset to trigger the external Qubtic Auth flow.
             </p>
           </div>
@@ -466,14 +467,14 @@ export class QubticFramerAuth {
               setCopiedSnippet(true);
               setTimeout(() => setCopiedSnippet(false), 2000);
             }}
-            className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white flex items-center gap-2 transition-colors self-start sm:self-auto cursor-pointer"
+            className="x-framer-auth-bridge-simulator-button-76"
           >
-            {copiedSnippet ? <Check className="w-3.5 h-3.5 text-[#A6FF00]" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedSnippet ? <Check className="x-framer-auth-bridge-simulator-check-77" /> : <Copy className="x-framer-auth-bridge-simulator-zap-6" />}
             <span>{copiedSnippet ? 'Snippet Copied!' : 'Copy Framer Plugin SDK'}</span>
           </button>
         </div>
 
-        <pre className="p-4 rounded-xl bg-[#070D09] border border-white/10 text-xs font-mono text-zinc-300 overflow-x-auto leading-relaxed max-h-96">
+        <pre className="x-framer-auth-bridge-simulator-pre-78">
           {samplePluginCode}
         </pre>
       </div>

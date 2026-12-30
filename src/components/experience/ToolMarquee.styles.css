@@ -1,0 +1,53 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-tool-marquee-section-1 {
+    padding-block: calc(var(--spacing) * 6);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, #0000, #000 12% 88%, #0000);
+    mask-image: linear-gradient(to right, #0000, #000 12% 88%, #0000);
+  }
+
+  .x-tool-marquee-div-2 {
+    width: max-content;
+    display: flex;
+  }
+
+  .x-tool-marquee-ul-3 {
+    gap: calc(var(--spacing) * 3);
+    padding-right: calc(var(--spacing) * 3);
+    flex-shrink: 0;
+    display: flex;
+  }
+
+  .x-tool-marquee-li-4 {
+    align-items: center;
+    gap: calc(var(--spacing) * 2.5);
+    border-style: var(--tw-border-style);
+    background-color: #ffffffb3;
+    border-width: 1px;
+    border-color: oklab(37.9538% -.0693139 .0273551 / .15);
+    border-radius: 3.40282e38px;
+    display: flex;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-tool-marquee-li-4 {
+      background-color: color-mix(in oklab, var(--color-white) 70%, transparent);
+    }
+  }
+
+  .x-tool-marquee-li-4 {
+    padding-inline: calc(var(--spacing) * 5);
+    padding-block: calc(var(--spacing) * 2.5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: #164e33;
+  }
+
+  .x-tool-marquee-icon-5 {
+    height: calc(var(--spacing) * 4);
+    width: calc(var(--spacing) * 4);
+  }
+}

@@ -1,4 +1,5 @@
 'use client';
+import './ServicesOverview.styles.css';
 
 import * as React from 'react';
 import Image from 'next/image';
@@ -36,74 +37,74 @@ export default function ServicesOverview() {
   };
 
   return (
-    <section className="px-3 py-3 sm:px-5 sm:py-5">
-      <div className="relative overflow-clip rounded-[28px] bg-[#0E3825] text-white sm:rounded-[40px]">
+    <section className="x-services-overview-section-1">
+      <div className="x-services-overview-div-2">
         {/* Ambient Wave Graphic Texture Background */}
-        <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="x-services-overview-div-3">
           <Image
             src="/images/footer-bg.jpg"
             alt="Services Ambient Texture"
             fill
             priority
-            className="object-cover object-center opacity-55 mix-blend-screen"
+            className="x-services-overview-image-4"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0E3825]/90 via-[#0C3823]/70 to-[#082417]/90" />
+          <div className="x-services-overview-div-5" />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-5 py-16 sm:px-8 md:py-24 lg:px-12">
+        <div className="x-services-overview-div-6">
           <motion.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-12 flex flex-col gap-6 border-b border-white/20 pb-8 md:mb-16 md:flex-row md:items-end md:justify-between"
+            className="x-services-overview-div-7"
           >
-            <div className="flex flex-col items-start gap-3.5">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#CCFF00]" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">What We Do</span>
+            <div className="x-services-overview-div-8">
+              <div className="x-services-overview-div-9">
+                <span className="x-services-overview-span-10" />
+                <span className="x-services-overview-span-11">What We Do</span>
               </div>
-              <h2 className="max-w-2xl font-heading text-4xl font-semibold tracking-[-0.05em] sm:text-5xl md:text-6xl">
+              <h2 className="x-services-overview-h2-12">
                 Ideas, shaped into digital experiences.
               </h2>
             </div>
-            <Link href="/services" className="group inline-flex w-fit items-center gap-3 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-[#164E33]">
+            <Link href="/services" className="group x-services-overview-link-13">
               <span>Explore all services</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="x-services-overview-arrow-up-right-14" />
             </Link>
           </motion.div>
 
-          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div className="x-services-overview-div-15">
             <motion.div
               ref={stageRef}
               initial={false}
               animate={{ opacity: 1, x: 0 }}
-              className="relative min-h-[420px] overflow-hidden rounded-[24px] bg-gradient-to-br from-[#1D6343] to-[#0A2A1B] lg:sticky lg:top-28 lg:h-[560px] lg:self-start"
+              className="x-services-overview-div-16"
             >
-              <div className="absolute inset-x-0 bottom-20 top-2">
+              <div className="x-services-overview-div-17">
                 <ServiceScene index={activeService} />
               </div>
-              <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#082417]/90 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                <div className="mb-3 flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-white/60">
-                  <span>Selected service</span><span className="h-px w-8 bg-white/35" /><span>{services[activeService].number}</span>
+              <div className="x-services-overview-div-18" />
+              <div className="x-services-overview-div-19">
+                <div className="x-services-overview-div-20">
+                  <span>Selected service</span><span className="x-services-overview-span-21" /><span>{services[activeService].number}</span>
                 </div>
-                <p className="font-heading text-2xl font-semibold tracking-[-0.04em] sm:text-3xl">{services[activeService].title}</p>
+                <p className="x-services-overview-p-22">{services[activeService].title}</p>
               </div>
             </motion.div>
 
-            <div className="divide-y divide-white/20 border-y border-white/20">
+            <div className="x-services-overview-div-23">
               {services.map((service, index) => {
                 const isActive = activeService === index;
                 return (
                   <motion.div key={`${service.number}-${service.title}`} initial={false} animate={{ opacity: 1, x: 0 }}>
-                    <Link href={`/services/${service.slug}`} onMouseEnter={() => pick(index)} onFocus={() => pick(index)} className={`group grid gap-5 px-1 py-7 transition-all duration-300 sm:grid-cols-[52px_1fr_auto] sm:items-start sm:py-9 ${isActive ? 'text-white' : 'text-white/55 hover:text-white'}`}>
-                      <span className="pt-1 font-mono text-xs text-white/45">{service.number}</span>
+                    <Link href={`/services/${service.slug}`} onMouseEnter={() => pick(index)} onFocus={() => pick(index)} className={`group x-services-overview-link-24 ${isActive ? 'x-services-overview-link-25' : 'x-services-overview-link-26'}`}>
+                      <span className="x-services-overview-span-27">{service.number}</span>
                       <div>
-                        <h3 className="mb-3 font-heading text-2xl font-semibold tracking-[-0.045em] sm:text-3xl">{service.title}</h3>
-                        <p className={`max-w-lg text-sm leading-6 transition-colors ${isActive ? 'text-white/70' : 'text-white/40'}`}>{service.description}</p>
+                        <h3 className="x-services-overview-h3-28">{service.title}</h3>
+                        <p className={`x-services-overview-p-29 ${isActive ? 'x-services-overview-p-30' : 'x-services-overview-p-31'}`}>{service.description}</p>
                       </div>
-                      <span className={`flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 ${isActive ? 'rotate-0 bg-white text-[#164E33]' : 'rotate-45 border border-white/25 text-white group-hover:rotate-0'}`}>
-                        <ArrowUpRight className="h-5 w-5" />
+                      <span className={`x-services-overview-span-32 ${isActive ? 'x-services-overview-span-33' : 'x-services-overview-span-34'}`}>
+                        <ArrowUpRight className="x-services-overview-arrow-up-right-35" />
                       </span>
                     </Link>
                   </motion.div>

@@ -1,4 +1,5 @@
 'use client';
+import './QubeAuthDocsLayout.styles.css';
 
 import * as React from 'react';
 import Image from 'next/image';
@@ -74,92 +75,92 @@ export function QubeAuthDocsLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070D09] text-white pt-24 sm:pt-28">
+    <div className="x-qube-auth-docs-layout-div-1">
       
       {/* Top Docs Banner */}
-      <div className="border-b border-white/10 bg-[#0C150F]/90 backdrop-blur-xl sticky top-20 sm:top-24 z-30">
-        <div className="mx-auto flex max-w-[1720px] items-center justify-between px-4 py-3 sm:px-8">
-          <div className="flex items-center gap-3">
+      <div className="x-qube-auth-docs-layout-div-2">
+        <div className="x-qube-auth-docs-layout-div-3">
+          <div className="x-qube-auth-docs-layout-div-4">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-1.5 rounded-lg text-white/70 hover:bg-white/10"
+              className="x-qube-auth-docs-layout-button-5"
               aria-label="Toggle navigation"
             >
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMobileMenuOpen ? <X className="x-qube-auth-docs-layout-x-6" /> : <Menu className="x-qube-auth-docs-layout-x-6" />}
             </button>
             <Link
               href="/framer/qube-auth"
-              className="flex items-center gap-2 text-sm font-bold text-white hover:text-[#A6FF00] transition-colors"
+              className="x-qube-auth-docs-layout-link-7"
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#142318] p-1 border border-[#A6FF00]/30">
+              <div className="x-qube-auth-docs-layout-div-8">
                 <Image
                   src="/images/qube-auth/qube-auth-logo.png"
                   alt="Qube Auth"
                   width={20}
                   height={20}
-                  className="h-5 w-5 object-contain"
+                  className="x-qube-auth-docs-layout-image-9"
                 />
               </div>
               <span>Qube Auth Docs</span>
-              <span className="text-[10px] font-mono text-[#A6FF00] bg-[#A6FF00]/10 px-2 py-0.5 rounded-full border border-[#A6FF00]/20 hidden sm:inline">
+              <span className="x-qube-auth-docs-layout-span-10">
                 v1.0.0
               </span>
             </Link>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="x-qube-auth-docs-layout-div-4">
             <button
               type="button"
               onClick={() => setIsInstallModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#A6FF00] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0C3823] hover:bg-[#b8ff26] transition-colors cursor-pointer shadow-sm shadow-[#A6FF00]/20"
+              className="x-qube-auth-docs-layout-button-11"
             >
               <span>Install Plugin</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="x-qube-auth-docs-layout-arrow-up-right-12" />
             </button>
           </div>
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-[1720px] px-4 sm:px-8">
+      <div className="x-qube-auth-docs-layout-div-13">
         
         {/* Desktop Sidebar Navigation */}
         <aside
           className={cn(
-            'fixed inset-y-0 left-0 z-50 w-72 transform bg-[#09110B] p-6 lg:static lg:block lg:w-80 lg:bg-transparent lg:p-8 lg:transform-none border-r border-white/10 overflow-y-auto no-scrollbar',
-            isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+            'no-scrollbar x-qube-auth-docs-layout-aside-14',
+            isMobileMenuOpen ? 'x-qube-auth-docs-layout-aside-15' : 'x-qube-auth-docs-layout-aside-16'
           )}
         >
-          <div className="mb-6 lg:hidden flex justify-between items-center">
-            <span className="font-heading text-sm font-bold uppercase text-white">Documentation</span>
-            <button onClick={() => setIsMobileMenuOpen(false)} className="p-1 text-white/60">
-              <X className="w-5 h-5" />
+          <div className="x-qube-auth-docs-layout-div-17">
+            <span className="x-qube-auth-docs-layout-span-18">Documentation</span>
+            <button onClick={() => setIsMobileMenuOpen(false)} className="x-qube-auth-docs-layout-button-19">
+              <X className="x-qube-auth-docs-layout-x-6" />
             </button>
           </div>
 
-          <div className="relative mb-6">
-            <Search className="absolute left-3.5 top-2.5 w-4 h-4 text-white/40" />
+          <div className="x-qube-auth-docs-layout-div-20">
+            <Search className="x-qube-auth-docs-layout-search-21" />
             <input
               type="text"
               placeholder="Search documentation..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl pl-9 pr-3 py-2 text-xs border border-white/10 bg-white/5 text-white placeholder-white/40 focus:outline-hidden focus:border-[#A6FF00]"
+              className="x-qube-auth-docs-layout-input-22"
             />
           </div>
 
-          <nav className="space-y-6">
+          <nav className="x-qube-auth-docs-layout-nav-23">
             {docNavigation.map((group) => (
               <div key={group.group}>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-white/40 block mb-2 px-3">
+                <span className="x-qube-auth-docs-layout-span-24">
                   {group.group}
                 </span>
-                <ul className="space-y-1">
+                <ul className="x-qube-auth-docs-layout-ul-25">
                   {group.items.map((item) => (
                     <li key={item.title}>
                       <a
                         href={item.href}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="block rounded-xl px-3 py-2 text-xs font-medium text-white/70 hover:bg-white/5 hover:text-white transition-colors"
+                        className="x-qube-auth-docs-layout-a-26"
                       >
                         {item.title}
                       </a>
@@ -172,78 +173,78 @@ export function QubeAuthDocsLayout() {
         </aside>
 
         {/* Main Documentation Article Content */}
-        <main className="flex-1 min-w-0 py-8 sm:py-12 lg:px-12 max-w-4xl">
+        <main className="x-qube-auth-docs-layout-main-27">
           
           {/* Overview */}
-          <section id="overview" className="mb-16 scroll-mt-32">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#A6FF00] block mb-2">
+          <section id="overview" className="x-qube-auth-docs-layout-section-28">
+            <span className="x-qube-auth-docs-layout-span-29">
               GETTING STARTED
             </span>
-            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white mb-6">
+            <h1 className="x-qube-auth-docs-layout-h1-30">
               Qube Auth Documentation
             </h1>
-            <p className="text-base sm:text-lg text-white/80 leading-relaxed mb-6 font-normal">
+            <p className="x-qube-auth-docs-layout-p-31">
               Qube Auth is the complete authentication, member management, and subscription monetization suite for Framer. Unlike generic auth widgets, Qube Auth connects directly to your own Supabase project, ensuring you retain 100% control and ownership over customer data and PostgreSQL tables.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 rounded-2xl bg-white/[0.03] border border-white/10 mb-8">
+            <div className="x-qube-auth-docs-layout-div-32">
               <div>
-                <span className="text-xs text-white/50 block font-mono">Database Target</span>
-                <strong className="text-sm text-white">Your Supabase Project</strong>
+                <span className="x-qube-auth-docs-layout-span-33">Database Target</span>
+                <strong className="x-qube-auth-docs-layout-strong-34">Your Supabase Project</strong>
               </div>
               <div>
-                <span className="text-xs text-white/50 block font-mono">Payment Engines</span>
-                <strong className="text-sm text-white">Stripe &amp; Polar.sh</strong>
+                <span className="x-qube-auth-docs-layout-span-33">Payment Engines</span>
+                <strong className="x-qube-auth-docs-layout-strong-34">Stripe &amp; Polar.sh</strong>
               </div>
               <div>
-                <span className="text-xs text-white/50 block font-mono">Bundle Payload</span>
-                <strong className="text-sm text-[#A6FF00]">Zero External Dependencies</strong>
+                <span className="x-qube-auth-docs-layout-span-33">Bundle Payload</span>
+                <strong className="x-qube-auth-docs-layout-strong-35">Zero External Dependencies</strong>
               </div>
             </div>
           </section>
 
           {/* Quick Start */}
-          <section id="quickstart" className="mb-16 scroll-mt-32 border-t border-white/10 pt-10">
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold uppercase text-white mb-4">
+          <section id="quickstart" className="x-qube-auth-docs-layout-section-36">
+            <h2 className="x-qube-auth-docs-layout-h2-37">
               Quick Start in 3 Minutes
             </h2>
-            <p className="text-sm text-white/70 leading-relaxed mb-6">
+            <p className="x-qube-auth-docs-layout-p-38">
               Follow these three steps to deploy full authentication and paid member gating in your Framer project:
             </p>
 
-            <ol className="space-y-6 mb-8">
-              <li className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#A6FF00] text-[#0C3823] font-mono text-xs font-bold">
+            <ol className="x-qube-auth-docs-layout-ol-39">
+              <li className="x-qube-auth-docs-layout-li-40">
+                <span className="x-qube-auth-docs-layout-span-41">
                   1
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-white uppercase">Install from Framer Marketplace</h3>
-                  <p className="text-xs text-white/70 mt-1">
-                    Inside your Framer editor, press <kbd className="px-1.5 py-0.5 bg-white/10 rounded font-mono text-[10px]">Cmd + K</kbd> or <kbd className="px-1.5 py-0.5 bg-white/10 rounded font-mono text-[10px]">Ctrl + K</kbd>, search for <strong>&ldquo;Qube Auth&rdquo;</strong>, and launch the plugin.
+                  <h3 className="x-qube-auth-docs-layout-h3-42">Install from Framer Marketplace</h3>
+                  <p className="x-qube-auth-docs-layout-p-43">
+                    Inside your Framer editor, press <kbd className="x-qube-auth-docs-layout-kbd-44">Cmd + K</kbd> or <kbd className="x-qube-auth-docs-layout-kbd-44">Ctrl + K</kbd>, search for <strong>&ldquo;Qube Auth&rdquo;</strong>, and launch the plugin.
                   </p>
                 </div>
               </li>
 
-              <li className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#A6FF00] text-[#0C3823] font-mono text-xs font-bold">
+              <li className="x-qube-auth-docs-layout-li-40">
+                <span className="x-qube-auth-docs-layout-span-41">
                   2
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-white uppercase">Enter Your Supabase Credentials</h3>
-                  <p className="text-xs text-white/70 mt-1">
+                  <h3 className="x-qube-auth-docs-layout-h3-42">Enter Your Supabase Credentials</h3>
+                  <p className="x-qube-auth-docs-layout-p-43">
                     Paste your HTTPS Supabase Project URL and your client-safe Publishable Key (or anon key). Click <strong>Test Connection</strong> to verify.
                   </p>
                 </div>
               </li>
 
-              <li className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#A6FF00] text-[#0C3823] font-mono text-xs font-bold">
+              <li className="x-qube-auth-docs-layout-li-40">
+                <span className="x-qube-auth-docs-layout-span-41">
                   3
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-white uppercase">Click Install Library &amp; Drag to Canvas</h3>
-                  <p className="text-xs text-white/70 mt-1">
-                    The plugin generates <code className="text-[#A6FF00]">Qube-Auth.tsx</code> into your <strong>Assets &rarr; Code</strong> panel. Drag any auth card or paywall guard onto your canvas and publish!
+                  <h3 className="x-qube-auth-docs-layout-h3-42">Click Install Library &amp; Drag to Canvas</h3>
+                  <p className="x-qube-auth-docs-layout-p-43">
+                    The plugin generates <code className="x-qube-auth-docs-layout-code-45">Qube-Auth.tsx</code> into your <strong>Assets &rarr; Code</strong> panel. Drag any auth card or paywall guard onto your canvas and publish!
                   </p>
                 </div>
               </li>
@@ -251,13 +252,13 @@ export function QubeAuthDocsLayout() {
           </section>
 
           {/* Subscriptions SQL Schema */}
-          <section id="sql-subscriptions" className="mb-16 scroll-mt-32 border-t border-white/10 pt-10">
-            <div className="flex items-center justify-between mb-4">
+          <section id="sql-subscriptions" className="x-qube-auth-docs-layout-section-36">
+            <div className="x-qube-auth-docs-layout-div-46">
               <div>
-                <span className="text-xs font-mono font-bold uppercase text-[#A6FF00] block mb-1">
+                <span className="x-qube-auth-docs-layout-span-47">
                   SUPABASE POSTGRESQL SCHEMA
                 </span>
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold uppercase text-white">
+                <h2 className="x-qube-auth-docs-layout-h2-48">
                   Subscriptions Table &amp; RLS
                 </h2>
               </div>
@@ -282,18 +283,18 @@ alter table public.subscriptions enable row level security;
 
 create policy "Users can view own subscription" 
   on public.subscriptions for select using (auth.uid() = user_id);`)}
-                className="flex items-center gap-1.5 text-xs text-[#A6FF00] hover:underline cursor-pointer"
+                className="x-qube-auth-docs-layout-button-49"
               >
-                {copiedCodeSnippet === 'sub' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedCodeSnippet === 'sub' ? <Check className="x-qube-auth-docs-layout-arrow-up-right-12" /> : <Copy className="x-qube-auth-docs-layout-arrow-up-right-12" />}
                 <span>{copiedCodeSnippet === 'sub' ? 'Copied' : 'Copy SQL'}</span>
               </button>
             </div>
 
-            <p className="text-sm text-white/70 leading-relaxed mb-4">
-              Execute this SQL in your Supabase project&apos;s SQL Editor. It creates the table queried by <code className="text-[#A6FF00]">PaywallGuard</code> and locks mutations down with Row Level Security.
+            <p className="x-qube-auth-docs-layout-p-50">
+              Execute this SQL in your Supabase project&apos;s SQL Editor. It creates the table queried by <code className="x-qube-auth-docs-layout-code-45">PaywallGuard</code> and locks mutations down with Row Level Security.
             </p>
 
-            <pre className="text-xs font-mono text-white/85 p-5 rounded-2xl bg-black/60 border border-white/10 overflow-x-auto leading-relaxed">
+            <pre className="x-qube-auth-docs-layout-pre-51">
 {`create table if not exists public.subscriptions (
   id uuid default gen_random_uuid() primary key,
   user_id uuid references auth.users(id) on delete cascade not null,
@@ -319,15 +320,15 @@ create policy "Users can view own subscription"
           </section>
 
           {/* PaywallGuard */}
-          <section id="paywall-guard" className="mb-16 scroll-mt-32 border-t border-white/10 pt-10">
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold uppercase text-white mb-4">
+          <section id="paywall-guard" className="x-qube-auth-docs-layout-section-36">
+            <h2 className="x-qube-auth-docs-layout-h2-37">
               Using PaywallGuard on Framer Canvas
             </h2>
-            <p className="text-sm text-white/70 leading-relaxed mb-4">
-              Wrap any canvas layer or component with <code className="text-[#A6FF00]">StripePaywallGuard</code> or <code className="text-[#A6FF00]">PolarPaywallGuard</code>. When a visitor is signed out or their subscription status is not <code className="text-[#A6FF00]">active</code> or <code className="text-[#A6FF00]">trialing</code>, the paywall card replaces the content.
+            <p className="x-qube-auth-docs-layout-p-50">
+              Wrap any canvas layer or component with <code className="x-qube-auth-docs-layout-code-45">StripePaywallGuard</code> or <code className="x-qube-auth-docs-layout-code-45">PolarPaywallGuard</code>. When a visitor is signed out or their subscription status is not <code className="x-qube-auth-docs-layout-code-45">active</code> or <code className="x-qube-auth-docs-layout-code-45">trialing</code>, the paywall card replaces the content.
             </p>
 
-            <pre className="text-xs font-mono text-white/85 p-5 rounded-2xl bg-black/60 border border-white/10 overflow-x-auto leading-relaxed mb-6">
+            <pre className="x-qube-auth-docs-layout-pre-52">
 {`import { StripePaywallGuard } from "./qube-auth";
 
 export default function PremiumCourseSection() {
@@ -344,10 +345,10 @@ export default function PremiumCourseSection() {
 }`}
             </pre>
 
-            <div className="p-4 rounded-2xl bg-[#A6FF00]/10 border border-[#A6FF00]/25 text-xs text-white/85 flex items-start gap-3">
-              <Sparkles className="w-4 h-4 text-[#A6FF00] shrink-0 mt-0.5" />
+            <div className="x-qube-auth-docs-layout-div-53">
+              <Sparkles className="x-qube-auth-docs-layout-sparkles-54" />
               <div>
-                <strong className="text-[#A6FF00] block mb-0.5">Automatic Access Re-check:</strong>
+                <strong className="x-qube-auth-docs-layout-strong-55">Automatic Access Re-check:</strong>
                 <span>After completing checkout, users can click the built-in &ldquo;Check access again&rdquo; button to verify subscription status immediately without refreshing the page.</span>
               </div>
             </div>

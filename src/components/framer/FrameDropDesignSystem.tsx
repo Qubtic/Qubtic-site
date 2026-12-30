@@ -1,4 +1,5 @@
 'use client';
+import './FrameDropDesignSystem.styles.css';
 
 import * as React from 'react';
 import { 
@@ -35,91 +36,91 @@ export function FrameDropDesignSystem() {
   ];
 
   return (
-    <section id="design-system" className="scroll-mt-36 py-12 sm:py-16 relative">
-      <div className="relative mx-auto w-full">
+    <section id="design-system" className="x-frame-drop-design-system-section-1">
+      <div className="x-frame-drop-design-system-div-2">
         
         {/* Section Header */}
-        <div className="mb-14 sm:mb-18 max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#0C3823]/15 bg-white/70 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#0C3823] mb-4 shadow-2xs backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-[#CCFF00] animate-pulse" />
+        <div className="x-frame-drop-design-system-div-3">
+          <span className="x-frame-drop-design-system-span-4">
+            <span className="x-frame-drop-design-system-span-5" />
             TOKEN HARMONY &amp; PALETTES
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-[#141915] leading-[1.05]">
+          <h2 className="x-frame-drop-design-system-h2-6">
             Liquid Glassmorphism &amp; Theme Duality
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[#555C54] leading-relaxed">
+          <p className="x-frame-drop-design-system-p-7">
             Frame Drop brings Qubtic’s signature design tokens to Framer. Seamlessly navigate between Obsidian Dark (`#0A0D0C`) and Crystal Light palettes with calibrated elevation, translucent glass borders, and curated typography.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="x-frame-drop-design-system-div-8">
           
           {/* Left Column: Color Palette & Font Pickers (Span 5) */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="x-frame-drop-design-system-div-9">
             
             {/* Color Swatch Card */}
-            <div className="rounded-[28px] border border-[#141915]/10 bg-white p-6 sm:p-8 shadow-sm">
-              <div className="flex items-center gap-2 mb-6">
-                <Droplet className="w-5 h-5 text-[#0C3823]" />
-                <h3 className="font-heading text-xl font-bold uppercase text-[#141915]">
+            <div className="x-frame-drop-design-system-div-10">
+              <div className="x-frame-drop-design-system-div-11">
+                <Droplet className="x-frame-drop-design-system-droplet-12" />
+                <h3 className="x-frame-drop-design-system-h3-13">
                   Calibrated Token Palette
                 </h3>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="x-frame-drop-design-system-div-14">
                 {colorTokens.map((token) => (
                   <div
                     key={token.name}
-                    className="flex flex-col rounded-2xl border border-[#141915]/8 p-3.5 bg-[#F8F6F0]/60"
+                    className="x-frame-drop-design-system-div-15"
                   >
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="x-frame-drop-design-system-div-16">
                       <span
                         className={cn('fd-token-swatch', token.swatchClass)}
                       />
-                      <span className="font-mono text-[11px] font-bold text-[#141915]">
+                      <span className="x-frame-drop-design-system-span-17">
                         {token.hex}
                       </span>
                     </div>
-                    <span className="text-xs font-bold text-[#141915]">{token.name}</span>
-                    <span className="text-[10px] text-[#666C64] mt-0.5">{token.role}</span>
+                    <span className="x-frame-drop-design-system-span-18">{token.name}</span>
+                    <span className="x-frame-drop-design-system-span-19">{token.role}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Font Pairings Picker */}
-            <div className="rounded-[28px] border border-[#141915]/10 bg-white p-6 sm:p-8 shadow-sm">
-              <div className="flex items-center gap-2 mb-4">
-                <Type className="w-5 h-5 text-[#0C3823]" />
-                <h3 className="font-heading text-xl font-bold uppercase text-[#141915]">
+            <div className="x-frame-drop-design-system-div-10">
+              <div className="x-frame-drop-design-system-div-20">
+                <Type className="x-frame-drop-design-system-droplet-12" />
+                <h3 className="x-frame-drop-design-system-h3-13">
                   Curated Typography Suite (13 Presets)
                 </h3>
               </div>
-              <p className="text-xs text-[#555C54] mb-5">
+              <p className="x-frame-drop-design-system-p-21">
                 Preview 6 flagship pairings from Frame Drop’s 13 native typography presets (including Inter, Plus Jakarta Sans, Outfit, DM Sans, Syne, and Cinzel).
               </p>
 
-              <div className="space-y-2">
+              <div className="x-frame-drop-design-system-div-22">
                 {fonts.map((f) => (
                   <button
                     key={f.name}
                     onClick={() => setSelectedFont(f.name)}
                     className={cn(
-                      'w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all cursor-pointer',
+                      'x-frame-drop-design-system-button-23',
                       selectedFont === f.name
-                        ? 'bg-[#0C3823] text-white border-[#0C3823] shadow-xs'
-                        : 'bg-[#F8F6F0]/70 text-[#141915] border-[#141915]/5 hover:bg-white'
+                        ? 'x-frame-drop-design-system-button-24'
+                        : 'x-frame-drop-design-system-button-25'
                     )}
                   >
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold">{f.name}</span>
+                      <div className="x-frame-drop-design-system-div-26">
+                        <span className="x-frame-drop-design-system-span-27">{f.name}</span>
                         <span
                           className={cn(
-                            'text-[10px] px-2 py-0.5 rounded-full',
+                            'x-frame-drop-design-system-span-28',
                             selectedFont === f.name
-                              ? 'bg-white/20 text-[#CCFF00]'
-                              : 'bg-black/5 text-[#666C64]'
+                              ? 'x-frame-drop-design-system-span-29'
+                              : 'x-frame-drop-design-system-span-30'
                           )}
                         >
                           {f.tag}
@@ -127,15 +128,15 @@ export function FrameDropDesignSystem() {
                       </div>
                       <p
                         className={cn(
-                          'text-xs mt-1 truncate max-w-[260px]',
-                          selectedFont === f.name ? 'text-white/80' : 'text-[#666C64]'
+                          'x-frame-drop-design-system-p-31',
+                          selectedFont === f.name ? 'x-frame-drop-design-system-p-32' : 'x-frame-drop-design-system-p-33'
                         )}
                       >
                         {f.sample}
                       </p>
                     </div>
                     {selectedFont === f.name && (
-                      <Check className="w-4 h-4 text-[#CCFF00] shrink-0" />
+                      <Check className="x-frame-drop-design-system-check-34" />
                     )}
                   </button>
                 ))}
@@ -145,43 +146,43 @@ export function FrameDropDesignSystem() {
           </div>
 
           {/* Right Column: Live Interactive Dual-Theme Canvas Sandbox (Span 7) */}
-          <div className="lg:col-span-7">
-            <div className="rounded-[32px] border border-[#141915]/10 bg-white p-6 sm:p-8 shadow-sm">
+          <div className="x-frame-drop-design-system-div-35">
+            <div className="x-frame-drop-design-system-div-36">
               
               {/* Controls Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#141915]/10 mb-6">
+              <div className="x-frame-drop-design-system-div-37">
                 <div>
-                  <h3 className="font-heading text-xl font-bold uppercase text-[#141915]">
+                  <h3 className="x-frame-drop-design-system-h3-13">
                     Interactive Theme Sandbox
                   </h3>
-                  <span className="text-xs text-[#666C64]">
-                    Active Font: <span className="font-semibold text-[#0C3823]">{selectedFont}</span>
+                  <span className="x-frame-drop-design-system-span-38">
+                    Active Font: <span className="x-frame-drop-design-system-span-39">{selectedFont}</span>
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1.5 rounded-full bg-[#F4EFE6] p-1 border border-[#141915]/10">
+                <div className="x-frame-drop-design-system-div-40">
                   <button
                     onClick={() => setActiveTheme('obsidian')}
                     className={cn(
-                      'flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-all cursor-pointer',
+                      'x-frame-drop-design-system-button-41',
                       activeTheme === 'obsidian'
-                        ? 'bg-[#0A0D0C] text-white shadow-2xs'
-                        : 'text-[#666C64] hover:text-[#141915]'
+                        ? 'x-frame-drop-design-system-button-42'
+                        : 'x-frame-drop-design-system-button-43'
                     )}
                   >
-                    <Moon className="w-3.5 h-3.5 text-[#CCFF00]" />
+                    <Moon className="x-frame-drop-design-system-moon-44" />
                     Obsidian Dark
                   </button>
                   <button
                     onClick={() => setActiveTheme('crystal')}
                     className={cn(
-                      'flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-all cursor-pointer',
+                      'x-frame-drop-design-system-button-41',
                       activeTheme === 'crystal'
-                        ? 'bg-white text-[#141915] shadow-2xs'
-                        : 'text-[#666C64] hover:text-[#141915]'
+                        ? 'x-frame-drop-design-system-button-45'
+                        : 'x-frame-drop-design-system-button-43'
                     )}
                   >
-                    <Sun className="w-3.5 h-3.5 text-amber-500" />
+                    <Sun className="x-frame-drop-design-system-sun-46" />
                     Crystal Light
                   </button>
                 </div>
@@ -190,96 +191,96 @@ export function FrameDropDesignSystem() {
               {/* The Live Component Card */}
               <div
                 className={cn(
-                  'rounded-[28px] p-8 sm:p-10 transition-all duration-500 relative overflow-hidden border',
+                  'x-frame-drop-design-system-div-47',
                   activeTheme === 'obsidian'
-                    ? 'bg-[#0A0D0C] text-white border-white/15 shadow-[0_25px_60px_rgba(0,0,0,0.6)]'
-                    : 'bg-[#F4EFE6] text-[#141915] border-[#141915]/15 shadow-[0_25px_60px_rgba(0,0,0,0.06)]'
+                    ? 'x-frame-drop-design-system-div-48'
+                    : 'x-frame-drop-design-system-div-49'
                 )}
               >
                 {/* Ambient Internal Glow */}
                 <div
                   className={cn(
-                    'pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full blur-3xl transition-opacity duration-500',
+                    'x-frame-drop-design-system-div-50',
                     activeTheme === 'obsidian'
-                      ? 'bg-[#0C3823]/40 opacity-100'
-                      : 'bg-[#E8C48A]/50 opacity-100'
+                      ? 'x-frame-drop-design-system-div-51'
+                      : 'x-frame-drop-design-system-div-52'
                   )}
                 />
 
                 {/* Subtitle Eyebrow */}
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="h-2 w-2 rounded-full bg-[#CCFF00] animate-pulse" />
-                  <span className="text-xs font-mono font-bold uppercase tracking-widest opacity-80">
+                <div className="x-frame-drop-design-system-div-20">
+                  <span className="x-frame-drop-design-system-span-5" />
+                  <span className="x-frame-drop-design-system-span-53">
                     Live Component Drop
                   </span>
                 </div>
 
                 {/* Dynamic Title */}
-                <h4 className="font-heading text-3xl sm:text-4xl font-bold uppercase tracking-tight mb-4 leading-tight">
+                <h4 className="x-frame-drop-design-system-h4-54">
                   Engineered with Liquid Precision.
                 </h4>
 
-                <p className="text-sm sm:text-base leading-relaxed opacity-80 mb-8 max-w-lg">
+                <p className="x-frame-drop-design-system-p-55">
                   Every micro-interaction, drop shadow, and translucent border is mathematically calibrated to reflect optical refraction across all modern displays.
                 </p>
 
                 {/* Mockup Metric Bento Row Inside Live Card */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
+                <div className="x-frame-drop-design-system-div-56">
                   <div
                     className={cn(
-                      'rounded-2xl p-4 border backdrop-blur-md',
+                      'x-frame-drop-design-system-div-57',
                       activeTheme === 'obsidian'
-                        ? 'bg-white/5 border-white/10'
-                        : 'bg-white/80 border-[#141915]/10'
+                        ? 'x-frame-drop-design-system-div-58'
+                        : 'x-frame-drop-design-system-div-59'
                     )}
                   >
-                    <span className="font-mono text-xl sm:text-2xl font-bold block">4.8:1</span>
-                    <span className="text-[11px] opacity-70">Contrast Score</span>
+                    <span className="x-frame-drop-design-system-span-60">4.8:1</span>
+                    <span className="x-frame-drop-design-system-span-61">Contrast Score</span>
                   </div>
                   <div
                     className={cn(
-                      'rounded-2xl p-4 border backdrop-blur-md',
+                      'x-frame-drop-design-system-div-57',
                       activeTheme === 'obsidian'
-                        ? 'bg-white/5 border-white/10'
-                        : 'bg-white/80 border-[#141915]/10'
+                        ? 'x-frame-drop-design-system-div-58'
+                        : 'x-frame-drop-design-system-div-59'
                     )}
                   >
-                    <span className="font-mono text-xl sm:text-2xl font-bold text-[#CCFF00] block">
+                    <span className="x-frame-drop-design-system-span-62">
                       0ms
                     </span>
-                    <span className="text-[11px] opacity-70">Overhead Latency</span>
+                    <span className="x-frame-drop-design-system-span-61">Overhead Latency</span>
                   </div>
                   <div
                     className={cn(
-                      'col-span-2 sm:col-span-1 rounded-2xl p-4 border backdrop-blur-md',
+                      'x-frame-drop-design-system-div-63',
                       activeTheme === 'obsidian'
-                        ? 'bg-white/5 border-white/10'
-                        : 'bg-white/80 border-[#141915]/10'
+                        ? 'x-frame-drop-design-system-div-58'
+                        : 'x-frame-drop-design-system-div-59'
                     )}
                   >
-                    <span className="font-mono text-xl sm:text-2xl font-bold block">100%</span>
-                    <span className="text-[11px] opacity-70">React Native</span>
+                    <span className="x-frame-drop-design-system-span-60">100%</span>
+                    <span className="x-frame-drop-design-system-span-61">React Native</span>
                   </div>
                 </div>
 
                 {/* Mock CTA Buttons */}
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="x-frame-drop-design-system-div-64">
                   <span
                     className={cn(
-                      'inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider shadow-sm',
+                      'x-frame-drop-design-system-span-65',
                       activeTheme === 'obsidian'
-                        ? 'bg-[#CCFF00] text-[#141915]'
-                        : 'bg-[#0C3823] text-white'
+                        ? 'x-frame-drop-design-system-span-66'
+                        : 'x-frame-drop-design-system-span-67'
                     )}
                   >
                     Primary Action
                   </span>
                   <span
                     className={cn(
-                      'inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium border backdrop-blur-sm',
+                      'x-frame-drop-design-system-span-68',
                       activeTheme === 'obsidian'
-                        ? 'border-white/20 text-white'
-                        : 'border-[#141915]/20 text-[#141915]'
+                        ? 'x-frame-drop-design-system-span-69'
+                        : 'x-frame-drop-design-system-span-70'
                     )}
                   >
                     Secondary Button

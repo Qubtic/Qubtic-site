@@ -1,4 +1,5 @@
 'use client';
+import './ServiceDetail.styles.css';
 
 import { useState } from 'react';
 import { CheckCircle2, ChevronDown, ArrowUpRight } from 'lucide-react';
@@ -38,36 +39,36 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
   };
 
   return (
-    <div className="pt-32 pb-24 md:pt-40 md:pb-32">
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+    <div className="x-service-detail-div-1">
+      <div className="x-service-detail-div-2">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#666C64] mb-8">
-          <Link href="/" className="hover:text-[#141915] transition-colors">
+        <div className="x-service-detail-div-3">
+          <Link href="/" className="x-service-detail-link-4">
             Home
           </Link>
           <span>/</span>
-          <Link href="/services" className="hover:text-[#141915] transition-colors">
+          <Link href="/services" className="x-service-detail-link-4">
             Services
           </Link>
           <span>/</span>
-          <span className="text-[#0C3823] font-bold">{service.title}</span>
+          <span className="x-service-detail-span-5">{service.title}</span>
         </div>
 
         {/* Hero Section */}
-        <div className="max-w-3xl mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0C3823] block mb-3">
+        <div className="x-service-detail-div-6">
+          <span className="x-service-detail-span-7">
             CAPABILITY DEEP DIVE
           </span>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-[#141915] font-heading mb-6 leading-tight">
+          <h1 className="x-service-detail-h1-8">
             {service.title}
           </h1>
-          <p className="text-base sm:text-lg text-[#666C64] leading-relaxed mb-8">
+          <p className="x-service-detail-p-9">
             {service.subtitle}
           </p>
-          <div className="flex flex-wrap gap-4">
+          <div className="x-service-detail-div-10">
             <Button href="/contact" variant="forest" size="md">
               <span>Request Scoping Call</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="x-service-detail-arrow-up-right-11" />
             </Button>
             <Button href="/pricing" variant="outline" size="md">
               <span>View Pricing Plans</span>
@@ -76,11 +77,11 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         </div>
 
         {/* Long Description Overview */}
-        <div className="bg-white border border-[#E5E0D8] rounded-[28px] md:rounded-[36px] p-8 sm:p-12 mb-20 shadow-sm">
-          <h2 className="text-2xl font-bold uppercase font-heading text-[#141915] mb-6">
+        <div className="x-service-detail-div-12">
+          <h2 className="x-service-detail-h2-13">
             Overview &amp; Architecture
           </h2>
-          <div className="space-y-4 text-[#666C64] text-base leading-relaxed">
+          <div className="x-service-detail-div-14">
             {service.longDescription.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -88,30 +89,30 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         </div>
 
         {/* Process Timeline Section */}
-        <div className="mb-20">
-          <div className="mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0C3823] block mb-2">
+        <div className="x-service-detail-div-15">
+          <div className="x-service-detail-div-16">
+            <span className="x-service-detail-span-17">
               OUR STEP-BY-STEP WORKFLOW
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[#141915] font-heading">
+            <h2 className="x-service-detail-h2-18">
               Delivery Process
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="x-service-detail-div-19">
             {service.process.map((step, idx) => (
               <div
                 key={idx}
-                className="bg-white border border-[#E5E0D8] rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:shadow-md transition-shadow"
+                className="x-service-detail-div-20"
               >
                 <div>
-                  <span className="text-xs font-mono font-bold tracking-widest text-[#0C3823] bg-[#0C3823]/10 px-2.5 py-1 rounded-full inline-block mb-4">
+                  <span className="x-service-detail-span-21">
                     STAGE 0{idx + 1}
                   </span>
-                  <h3 className="text-xl font-bold text-[#141915] font-heading mb-2">
+                  <h3 className="x-service-detail-h3-22">
                     {step.title}
                   </h3>
-                  <p className="text-sm text-[#666C64] leading-relaxed">
+                  <p className="x-service-detail-p-23">
                     {step.description}
                   </p>
                 </div>
@@ -121,23 +122,23 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         </div>
 
         {/* Features Grid */}
-        <div className="mb-20">
-          <div className="mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0C3823] block mb-2">
+        <div className="x-service-detail-div-15">
+          <div className="x-service-detail-div-16">
+            <span className="x-service-detail-span-17">
               WHAT YOU RECEIVE
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[#141915] font-heading">
+            <h2 className="x-service-detail-h2-18">
               Core Deliverables
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="x-service-detail-div-24">
             {service.features.map((feature, idx) => (
               <div
                 key={idx}
-                className="bg-[#F0EDE5] border border-[#E5E0D8] rounded-xl p-4 flex items-center gap-3 text-[#141915] font-semibold text-sm"
+                className="x-service-detail-div-25"
               >
-                <CheckCircle2 className="w-5 h-5 text-[#0C3823] shrink-0" />
+                <CheckCircle2 className="x-service-detail-check-circle2-26" />
                 <span>{feature}</span>
               </div>
             ))}
@@ -145,18 +146,18 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         </div>
 
         {/* Tech Stack */}
-        <div className="bg-[#0C3823] text-white rounded-[28px] md:rounded-[36px] p-8 sm:p-12 mb-20 shadow-xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#CCFF00] block mb-3">
+        <div className="x-service-detail-div-27">
+          <span className="x-service-detail-span-28">
             TECHNICAL FOUNDATION
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold uppercase font-heading mb-6">
+          <h2 className="x-service-detail-h2-29">
             Technologies &amp; Frameworks
           </h2>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="x-service-detail-div-30">
             {service.techStack.map((tech, idx) => (
               <span
                 key={idx}
-                className="px-4 py-2 rounded-full bg-white/10 text-white text-xs font-bold uppercase tracking-wider border border-white/15"
+                className="x-service-detail-span-31"
               >
                 {tech}
               </span>
@@ -165,35 +166,35 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         </div>
 
         {/* FAQ */}
-        <div className="mb-20">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0C3823] block mb-2">
+        <div className="x-service-detail-div-15">
+          <div className="x-service-detail-div-32">
+            <span className="x-service-detail-span-17">
               QUESTIONS &amp; ANSWERS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[#141915] font-heading">
+            <h2 className="x-service-detail-h2-18">
               Service FAQ
             </h2>
           </div>
 
-          <div className="max-w-3xl mx-auto divide-y divide-[#E5E0D8] border-y border-[#E5E0D8]">
+          <div className="x-service-detail-div-33">
             {service.faq.map((item, idx) => {
               const isOpen = openFaqIndex === idx;
               return (
-                <div key={idx} className="py-6">
+                <div key={idx} className="x-service-detail-div-34">
                   <button
                     onClick={() => toggleFaq(idx)}
-                    className="flex justify-between items-center w-full text-left font-heading text-lg font-bold text-[#141915] gap-4 cursor-pointer"
+                    className="x-service-detail-button-35"
                   >
                     <span>{item.question}</span>
                     <ChevronDown
                       className={cn(
-                        'w-5 h-5 text-[#0C3823] transition-transform duration-200 shrink-0',
-                        isOpen && 'rotate-180'
+                        'x-service-detail-chevron-down-36',
+                        isOpen && 'x-service-detail-chevron-down-37'
                       )}
                     />
                   </button>
                   {isOpen && (
-                    <div className="pt-3 text-[#666C64] leading-relaxed text-sm animate-in fade-in duration-200">
+                    <div className="animate-in fade-in x-service-detail-div-38">
                       {item.answer}
                     </div>
                   )}
@@ -204,16 +205,16 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         </div>
 
         {/* Bottom CTA */}
-        <div className="text-center bg-white border border-[#E5E0D8] rounded-[28px] md:rounded-[36px] p-10 sm:p-14 shadow-sm">
-          <h3 className="text-2xl sm:text-3xl font-bold uppercase font-heading text-[#141915] mb-4">
+        <div className="x-service-detail-div-39">
+          <h3 className="x-service-detail-h3-40">
             Ready to Build Your {service.title}?
           </h3>
-          <p className="text-[#666C64] max-w-md mx-auto mb-8 text-sm sm:text-base">
+          <p className="x-service-detail-p-41">
             Let&apos;s evaluate your project requirements and prepare a milestone-driven plan.
           </p>
           <Button href="/contact" variant="forest" size="lg">
             <span>Start Your Project Today</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="x-service-detail-arrow-up-right-11" />
           </Button>
         </div>
       </div>

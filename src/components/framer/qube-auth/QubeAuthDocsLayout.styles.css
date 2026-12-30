@@ -1,0 +1,930 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-qube-auth-docs-layout-div-1 {
+    min-height: 100vh;
+    padding-top: calc(var(--spacing) * 24);
+    color: var(--color-white);
+    background-color: #070d09;
+  }
+
+  @media (min-width: 40rem) {
+    .x-qube-auth-docs-layout-div-1 {
+      padding-top: calc(var(--spacing) * 28);
+    }
+  }
+
+  .x-qube-auth-docs-layout-div-2 {
+    top: calc(var(--spacing) * 20);
+    z-index: 30;
+    border-bottom-style: var(--tw-border-style);
+    border-color: #ffffff1a;
+    border-bottom-width: 1px;
+    position: sticky;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-div-2 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-div-2 {
+    --tw-backdrop-blur: blur(var(--blur-xl));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    background-color: oklab(18.438% -.0164984 .00767455 / .9);
+  }
+
+  @media (min-width: 40rem) {
+    .x-qube-auth-docs-layout-div-2 {
+      top: calc(var(--spacing) * 24);
+    }
+  }
+
+  .x-qube-auth-docs-layout-div-3 {
+    max-width: 1720px;
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
+    justify-content: space-between;
+    align-items: center;
+    margin-inline: auto;
+    display: flex;
+  }
+
+  @media (min-width: 40rem) {
+    .x-qube-auth-docs-layout-div-3 {
+      padding-inline: calc(var(--spacing) * 8);
+    }
+  }
+
+  .x-qube-auth-docs-layout-div-4 {
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    display: flex;
+  }
+
+  .x-qube-auth-docs-layout-button-5 {
+    border-radius: var(--radius-lg);
+    padding: calc(var(--spacing) * 1.5);
+    color: #ffffffb3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-button-5 {
+      color: color-mix(in oklab, var(--color-white) 70%, transparent);
+    }
+  }
+
+  @media (hover: hover) {
+    .x-qube-auth-docs-layout-button-5:hover {
+      background-color: #ffffff1a;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .x-qube-auth-docs-layout-button-5:hover {
+        background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+      }
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .x-qube-auth-docs-layout-button-5 {
+      display: none;
+    }
+  }
+
+  .x-qube-auth-docs-layout-x-6 {
+    height: calc(var(--spacing) * 5);
+    width: calc(var(--spacing) * 5);
+  }
+
+  .x-qube-auth-docs-layout-link-7 {
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-white);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    display: flex;
+  }
+
+  @media (hover: hover) {
+    .x-qube-auth-docs-layout-link-7:hover {
+      color: #a6ff00;
+    }
+  }
+
+  .x-qube-auth-docs-layout-div-8 {
+    height: calc(var(--spacing) * 7);
+    width: calc(var(--spacing) * 7);
+    border-radius: var(--radius-lg);
+    border-style: var(--tw-border-style);
+    padding: var(--spacing);
+    background-color: #142318;
+    border-width: 1px;
+    border-color: oklab(90.8231% -.160193 .187284 / .3);
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+
+  .x-qube-auth-docs-layout-image-9 {
+    height: calc(var(--spacing) * 5);
+    width: calc(var(--spacing) * 5);
+    object-fit: contain;
+  }
+
+  .x-qube-auth-docs-layout-span-10 {
+    border-style: var(--tw-border-style);
+    padding-inline: calc(var(--spacing) * 2);
+    padding-block: calc(var(--spacing) * .5);
+    font-family: var(--font-mono);
+    color: #a6ff00;
+    background-color: oklab(90.8231% -.160193 .187284 / .1);
+    border-width: 1px;
+    border-color: oklab(90.8231% -.160193 .187284 / .2);
+    border-radius: 3.40282e38px;
+    font-size: 10px;
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .x-qube-auth-docs-layout-span-10 {
+      display: inline;
+    }
+  }
+
+  .x-qube-auth-docs-layout-button-11 {
+    cursor: pointer;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 1.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+    color: #0c3823;
+    text-transform: uppercase;
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-shadow-color: #a6ff0033;
+    background-color: #a6ff00;
+    border-radius: 3.40282e38px;
+    display: inline-flex;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-button-11 {
+      --tw-shadow-color: color-mix(in oklab, oklab(90.8231% -.160193 .187284 / .2) var(--tw-shadow-alpha), transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-button-11 {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+
+  @media (hover: hover) {
+    .x-qube-auth-docs-layout-button-11:hover {
+      background-color: #b8ff26;
+    }
+  }
+
+  .x-qube-auth-docs-layout-arrow-up-right-12 {
+    height: calc(var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 3.5);
+  }
+
+  .x-qube-auth-docs-layout-div-13 {
+    max-width: 1720px;
+    padding-inline: calc(var(--spacing) * 4);
+    margin-inline: auto;
+    display: flex;
+  }
+
+  @media (min-width: 40rem) {
+    .x-qube-auth-docs-layout-div-13 {
+      padding-inline: calc(var(--spacing) * 8);
+    }
+  }
+
+  .x-qube-auth-docs-layout-aside-14 {
+    z-index: 50;
+    width: calc(var(--spacing) * 72);
+    transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+    border-right-style: var(--tw-border-style);
+    inset-block: 0;
+    border-color: #ffffff1a;
+    border-right-width: 1px;
+    position: fixed;
+    left: 0;
+    overflow-y: auto;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-aside-14 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-aside-14 {
+    padding: calc(var(--spacing) * 6);
+    background-color: #09110b;
+  }
+
+  @media (min-width: 64rem) {
+    .x-qube-auth-docs-layout-aside-14 {
+      width: calc(var(--spacing) * 80);
+      padding: calc(var(--spacing) * 8);
+      background-color: #0000;
+      display: block;
+      position: static;
+      transform: none;
+    }
+  }
+
+  .x-qube-auth-docs-layout-aside-15 {
+    --tw-translate-x: 0px;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+
+  .x-qube-auth-docs-layout-aside-16 {
+    --tw-translate-x: -100%;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+
+  @media (min-width: 64rem) {
+    .x-qube-auth-docs-layout-aside-16 {
+      --tw-translate-x: 0px;
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
+  }
+
+  .x-qube-auth-docs-layout-div-17 {
+    margin-bottom: calc(var(--spacing) * 6);
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+  }
+
+  @media (min-width: 64rem) {
+    .x-qube-auth-docs-layout-div-17 {
+      display: none;
+    }
+  }
+
+  .x-qube-auth-docs-layout-span-18 {
+    font-family: var(--font-sora);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-white);
+    text-transform: uppercase;
+  }
+
+  .x-qube-auth-docs-layout-button-19 {
+    padding: var(--spacing);
+    color: #fff9;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-button-19 {
+      color: color-mix(in oklab, var(--color-white) 60%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-div-20 {
+    margin-bottom: calc(var(--spacing) * 6);
+    position: relative;
+  }
+
+  .x-qube-auth-docs-layout-search-21 {
+    top: calc(var(--spacing) * 2.5);
+    left: calc(var(--spacing) * 3.5);
+    height: calc(var(--spacing) * 4);
+    width: calc(var(--spacing) * 4);
+    color: #fff6;
+    position: absolute;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-search-21 {
+      color: color-mix(in oklab, var(--color-white) 40%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-input-22 {
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+    width: 100%;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-input-22 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-input-22 {
+    background-color: #ffffff0d;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-input-22 {
+      background-color: color-mix(in oklab, var(--color-white) 5%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-input-22 {
+    padding-block: calc(var(--spacing) * 2);
+    padding-right: calc(var(--spacing) * 3);
+    padding-left: calc(var(--spacing) * 9);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--color-white);
+  }
+
+  .x-qube-auth-docs-layout-input-22::placeholder {
+    color: #fff6;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-input-22::placeholder {
+      color: color-mix(in oklab, var(--color-white) 40%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-input-22:focus {
+    --tw-outline-style: none;
+    border-color: #a6ff00;
+    outline-style: none;
+  }
+
+  @media (forced-colors: active) {
+    .x-qube-auth-docs-layout-input-22:focus {
+      outline-offset: 2px;
+      outline: 2px solid #0000;
+    }
+  }
+
+  .x-qube-auth-docs-layout-span-24 {
+    margin-bottom: calc(var(--spacing) * 2);
+    padding-inline: calc(var(--spacing) * 3);
+    font-family: var(--font-mono);
+    --tw-font-weight: var(--font-weight-bold);
+    font-size: 11px;
+    font-weight: var(--font-weight-bold);
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+    color: #fff6;
+    display: block;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-span-24 {
+      color: color-mix(in oklab, var(--color-white) 40%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-span-24 {
+    text-transform: uppercase;
+  }
+
+  .x-qube-auth-docs-layout-a-26 {
+    border-radius: var(--radius-xl);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: #ffffffb3;
+    display: block;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-a-26 {
+      color: color-mix(in oklab, var(--color-white) 70%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-a-26 {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+
+  @media (hover: hover) {
+    .x-qube-auth-docs-layout-a-26:hover {
+      background-color: #ffffff0d;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .x-qube-auth-docs-layout-a-26:hover {
+        background-color: color-mix(in oklab, var(--color-white) 5%, transparent);
+      }
+    }
+
+    .x-qube-auth-docs-layout-a-26:hover {
+      color: var(--color-white);
+    }
+  }
+
+  .x-qube-auth-docs-layout-main-27 {
+    max-width: var(--container-4xl);
+    min-width: 0;
+    padding-block: calc(var(--spacing) * 8);
+    flex: 1;
+  }
+
+  @media (min-width: 40rem) {
+    .x-qube-auth-docs-layout-main-27 {
+      padding-block: calc(var(--spacing) * 12);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .x-qube-auth-docs-layout-main-27 {
+      padding-inline: calc(var(--spacing) * 12);
+    }
+  }
+
+  .x-qube-auth-docs-layout-section-28 {
+    margin-bottom: calc(var(--spacing) * 16);
+    scroll-margin-top: calc(var(--spacing) * 32);
+  }
+
+  .x-qube-auth-docs-layout-span-29 {
+    margin-bottom: calc(var(--spacing) * 2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    --tw-tracking: var(--tracking-widest);
+    letter-spacing: var(--tracking-widest);
+    color: #a6ff00;
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .x-qube-auth-docs-layout-h1-30 {
+    margin-bottom: calc(var(--spacing) * 6);
+    font-family: var(--font-sora);
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+    --tw-font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-black);
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-white);
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 40rem) {
+    .x-qube-auth-docs-layout-h1-30 {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .x-qube-auth-docs-layout-h1-30 {
+      font-size: var(--text-5xl);
+      line-height: var(--tw-leading, var(--text-5xl--line-height));
+    }
+  }
+
+  .x-qube-auth-docs-layout-p-31 {
+    margin-bottom: calc(var(--spacing) * 6);
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+    color: #fffc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-p-31 {
+      color: color-mix(in oklab, var(--color-white) 80%, transparent);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .x-qube-auth-docs-layout-p-31 {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+  }
+
+  .x-qube-auth-docs-layout-div-32 {
+    margin-bottom: calc(var(--spacing) * 8);
+    gap: calc(var(--spacing) * 4);
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    display: grid;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-div-32 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-div-32 {
+    background-color: #ffffff08;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-div-32 {
+      background-color: color-mix(in oklab, var(--color-white) 3%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-div-32 {
+    padding: calc(var(--spacing) * 5);
+  }
+
+  @media (min-width: 40rem) {
+    .x-qube-auth-docs-layout-div-32 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .x-qube-auth-docs-layout-span-33 {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: #ffffff80;
+    display: block;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-span-33 {
+      color: color-mix(in oklab, var(--color-white) 50%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-strong-34 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: var(--color-white);
+  }
+
+  .x-qube-auth-docs-layout-strong-35 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: #a6ff00;
+  }
+
+  .x-qube-auth-docs-layout-section-36 {
+    margin-bottom: calc(var(--spacing) * 16);
+    scroll-margin-top: calc(var(--spacing) * 32);
+    border-top-style: var(--tw-border-style);
+    border-color: #ffffff1a;
+    border-top-width: 1px;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-section-36 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-section-36 {
+    padding-top: calc(var(--spacing) * 10);
+  }
+
+  .x-qube-auth-docs-layout-h2-37 {
+    margin-bottom: calc(var(--spacing) * 4);
+    font-family: var(--font-sora);
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-white);
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 40rem) {
+    .x-qube-auth-docs-layout-h2-37 {
+      font-size: var(--text-3xl);
+      line-height: var(--tw-leading, var(--text-3xl--line-height));
+    }
+  }
+
+  .x-qube-auth-docs-layout-p-38 {
+    margin-bottom: calc(var(--spacing) * 6);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    color: #ffffffb3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-p-38 {
+      color: color-mix(in oklab, var(--color-white) 70%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-ol-39 {
+    margin-bottom: calc(var(--spacing) * 8);
+  }
+
+  :where(.x-qube-auth-docs-layout-ol-39 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  .x-qube-auth-docs-layout-li-40 {
+    align-items: flex-start;
+    gap: calc(var(--spacing) * 3.5);
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+    display: flex;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-li-40 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-li-40 {
+    background-color: #ffffff08;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-li-40 {
+      background-color: color-mix(in oklab, var(--color-white) 3%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-li-40 {
+    padding: calc(var(--spacing) * 4);
+  }
+
+  .x-qube-auth-docs-layout-span-41 {
+    height: calc(var(--spacing) * 7);
+    width: calc(var(--spacing) * 7);
+    border-radius: var(--radius-xl);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: #0c3823;
+    background-color: #a6ff00;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+
+  .x-qube-auth-docs-layout-h3-42 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-white);
+    text-transform: uppercase;
+  }
+
+  .x-qube-auth-docs-layout-p-43 {
+    margin-top: var(--spacing);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: #ffffffb3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-p-43 {
+      color: color-mix(in oklab, var(--color-white) 70%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-kbd-44 {
+    background-color: #ffffff1a;
+    border-radius: .25rem;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-kbd-44 {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-kbd-44 {
+    padding-inline: calc(var(--spacing) * 1.5);
+    padding-block: calc(var(--spacing) * .5);
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+
+  .x-qube-auth-docs-layout-code-45 {
+    color: #a6ff00;
+  }
+
+  .x-qube-auth-docs-layout-div-46 {
+    margin-bottom: calc(var(--spacing) * 4);
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+  }
+
+  .x-qube-auth-docs-layout-span-47 {
+    margin-bottom: var(--spacing);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: #a6ff00;
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .x-qube-auth-docs-layout-h2-48 {
+    font-family: var(--font-sora);
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-white);
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 40rem) {
+    .x-qube-auth-docs-layout-h2-48 {
+      font-size: var(--text-3xl);
+      line-height: var(--tw-leading, var(--text-3xl--line-height));
+    }
+  }
+
+  .x-qube-auth-docs-layout-button-49 {
+    cursor: pointer;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: #a6ff00;
+    display: flex;
+  }
+
+  @media (hover: hover) {
+    .x-qube-auth-docs-layout-button-49:hover {
+      text-decoration-line: underline;
+    }
+  }
+
+  .x-qube-auth-docs-layout-p-50 {
+    margin-bottom: calc(var(--spacing) * 4);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    color: #ffffffb3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-p-50 {
+      color: color-mix(in oklab, var(--color-white) 70%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-pre-51 {
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+    overflow-x: auto;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-pre-51 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-pre-51 {
+    background-color: #0009;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-pre-51 {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-pre-51 {
+    padding: calc(var(--spacing) * 5);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    color: #ffffffd9;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-pre-51 {
+      color: color-mix(in oklab, var(--color-white) 85%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-pre-52 {
+    margin-bottom: calc(var(--spacing) * 6);
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+    overflow-x: auto;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-pre-52 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-pre-52 {
+    background-color: #0009;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-pre-52 {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-pre-52 {
+    padding: calc(var(--spacing) * 5);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    color: #ffffffd9;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-pre-52 {
+      color: color-mix(in oklab, var(--color-white) 85%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-div-53 {
+    align-items: flex-start;
+    gap: calc(var(--spacing) * 3);
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    padding: calc(var(--spacing) * 4);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: #ffffffd9;
+    background-color: oklab(90.8231% -.160193 .187284 / .1);
+    border-width: 1px;
+    border-color: oklab(90.8231% -.160193 .187284 / .25);
+    display: flex;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qube-auth-docs-layout-div-53 {
+      color: color-mix(in oklab, var(--color-white) 85%, transparent);
+    }
+  }
+
+  .x-qube-auth-docs-layout-sparkles-54 {
+    margin-top: calc(var(--spacing) * .5);
+    height: calc(var(--spacing) * 4);
+    width: calc(var(--spacing) * 4);
+    color: #a6ff00;
+    flex-shrink: 0;
+  }
+
+  .x-qube-auth-docs-layout-strong-55 {
+    margin-bottom: calc(var(--spacing) * .5);
+    color: #a6ff00;
+    display: block;
+  }
+}

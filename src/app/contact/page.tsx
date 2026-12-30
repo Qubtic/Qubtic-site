@@ -1,4 +1,5 @@
 'use client';
+import './page.styles.css';
 
 import { useState } from 'react';
 import Image from 'next/image';
@@ -102,60 +103,60 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="pt-32 pb-24 md:pt-36 md:pb-32 relative overflow-hidden">
+    <div className="x-contact-page-div-1">
       {/* Ambient background glows */}
-      <div className="pointer-events-none absolute -left-40 top-0 h-[34rem] w-[34rem] rounded-full bg-[#164E33]/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 top-20 h-[34rem] w-[34rem] rounded-full bg-[#CCFF00]/15 blur-[120px]" />
+      <div className="x-contact-page-div-2" />
+      <div className="x-contact-page-div-3" />
 
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 relative z-10">
+      <div className="x-contact-page-div-4">
         
         {/* Hero Section Header with 3D Animated GIF Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16 lg:mb-20">
-          <div className="lg:col-span-7 flex flex-col items-start">
-            <div className="mb-4 flex items-center justify-start gap-3 select-none">
-              <span className="h-px w-10 bg-[#164E33]/30" />
-              <span className="font-heading text-xs font-bold uppercase tracking-[0.25em] text-[#164E33]">
+        <div className="x-contact-page-div-5">
+          <div className="x-contact-page-div-6">
+            <div className="x-contact-page-div-7">
+              <span className="x-contact-page-span-8" />
+              <span className="x-contact-page-span-9">
                 START A CONVERSATION
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-[#141915] font-heading leading-[1.04] mb-6">
-              Let&apos;s Build Something <span className="text-[#164E33]">Exceptional Together</span>
+            <h1 className="x-contact-page-h1-10">
+              Let&apos;s Build Something <span className="x-contact-page-span-11">Exceptional Together</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#666C64] leading-relaxed max-w-2xl">
+            <p className="x-contact-page-p-12">
               Have a project in mind or need senior engineering guidance? Fill out the brief form below and our leadership team will respond within 24 business hours with a clear scoping roadmap.
             </p>
           </div>
 
           {/* Animated 3D Contact GIF Showcase */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[420px] aspect-square flex items-center justify-center p-4">
+          <div className="x-contact-page-div-13">
+            <div className="x-contact-page-div-14">
               {/* Soft Ambient Radial Glow behind the GIF */}
-              <div className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#164E33]/15 blur-3xl sm:h-72 sm:w-72" />
-              <div className="pointer-events-none absolute h-48 w-48 rounded-full bg-[#CCFF00]/25 blur-2xl sm:h-56 sm:w-56" />
+              <div className="x-contact-page-div-15" />
+              <div className="x-contact-page-div-16" />
 
-              <div className="relative z-10 w-full h-full">
+              <div className="x-contact-page-div-17">
                 <Image
                   src="/images/support-agent-with-headset-on-smartphone-customer-service-assistance.gif"
                   alt="Customer Support & Assistance 3D Animation"
                   fill
                   unoptimized
                   priority
-                  className="object-contain drop-shadow-[0_20px_45px_rgba(22,78,51,0.25)]"
+                  className="x-contact-page-image-18"
                   sizes="(max-width: 768px) 100vw, 420px"
                 />
               </div>
 
               {/* Floating Pill Badge */}
-              <div className="absolute top-2 right-2 sm:right-4 z-20 flex items-center gap-2 rounded-full border border-white/70 bg-white/85 px-4 py-2 text-xs font-semibold text-[#164E33] shadow-lg backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#CCFF00] shadow-[0_0_0_3px_rgba(204,255,0,0.4)]" />
+              <div className="x-contact-page-div-19">
+                <span className="x-contact-page-span-20" />
                 <span>Direct Access to Engineers</span>
               </div>
 
               {/* Bottom Badge */}
-              <div className="absolute bottom-2 left-2 sm:left-4 z-20 flex items-center gap-2 rounded-full border border-[#164E33]/20 bg-[#164E33] px-4 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-md">
-                <ShieldCheck className="h-4 w-4 text-[#CCFF00]" />
+              <div className="x-contact-page-div-21">
+                <ShieldCheck className="x-contact-page-shield-check-22" />
                 <span>24h Response Guaranteed</span>
               </div>
             </div>
@@ -163,32 +164,32 @@ export default function ContactPage() {
         </div>
 
         {/* Main Grid: Form + Contact Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="x-contact-page-div-23">
           {/* Left Column: Form */}
-          <div className="lg:col-span-7 bg-white border border-[#E5E0D8] rounded-[28px] md:rounded-[36px] p-8 sm:p-12 shadow-sm relative z-10">
-            <div className="flex items-center gap-3 mb-8 pb-6 border-b border-[#E5E0D8]">
-              <div className="w-10 h-10 rounded-xl bg-[#164E33]/10 text-[#164E33] flex items-center justify-center shrink-0">
-                <MessageSquare className="w-5 h-5" />
+          <div className="x-contact-page-div-24">
+            <div className="x-contact-page-div-25">
+              <div className="x-contact-page-div-26">
+                <MessageSquare className="x-contact-page-message-square-27" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-[#141915] font-heading">
+                <h2 className="x-contact-page-h2-28">
                   Send Us a Message
                 </h2>
-                <p className="text-xs text-[#666C64]">
+                <p className="x-contact-page-p-29">
                   Tell us about your project scope, targets, and timeline.
                 </p>
               </div>
             </div>
 
             {submitStatus === 'success' ? (
-              <div className="text-center py-12">
-                <div className="w-16 h-16 rounded-full bg-[#0C3823]/10 text-[#0C3823] flex items-center justify-center mx-auto mb-6">
-                  <CheckCircle2 className="w-8 h-8" />
+              <div className="x-contact-page-div-30">
+                <div className="x-contact-page-div-31">
+                  <CheckCircle2 className="x-contact-page-check-circle2-32" />
                 </div>
-                <h3 className="text-2xl font-bold text-[#141915] font-heading mb-3">
+                <h3 className="x-contact-page-h3-33">
                   Message Received!
                 </h3>
-                <p className="text-[#666C64] max-w-md mx-auto mb-8 text-sm">
+                <p className="x-contact-page-p-34">
                   Thank you for reaching out to Qubtic. We have received your inquiry and will be in touch within 24 business hours.
                 </p>
                 <Button onClick={() => setSubmitStatus('idle')} variant="dark">
@@ -196,51 +197,51 @@ export default function ContactPage() {
                 </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={handleSubmit(onSubmit)} className="x-contact-page-form-35">
                 {submitStatus === 'error' && (
-                  <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
-                    Failed to send your request. Please verify your internet connection or email us directly at <a href="mailto:hello@qubtic.tech" className="underline font-bold">hello@qubtic.tech</a>.
+                  <div className="x-contact-page-div-36">
+                    Failed to send your request. Please verify your internet connection or email us directly at <a href="mailto:hello@qubtic.tech" className="x-contact-page-a-37">hello@qubtic.tech</a>.
                   </div>
                 )}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="x-contact-page-div-38">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+                    <label className="x-contact-page-label-39">
                       Your Name *
                     </label>
                     <input
                       {...register('name')}
                       placeholder="e.g. Alex Morgan"
-                      className="w-full px-4 py-3 rounded-xl bg-[#F8F7F2] border border-[#E5E0D8] text-[#141915] placeholder:text-[#9EA39C] focus:outline-none focus:border-[#0C3823] transition-colors duration-200 text-sm"
+                      className="x-contact-page-input-40"
                     />
                     {errors.name && (
-                      <p className="text-red-600 text-xs mt-1">{errors.name.message}</p>
+                      <p className="x-contact-page-p-41">{errors.name.message}</p>
                     )}
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+                    <label className="x-contact-page-label-39">
                       Work Email *
                     </label>
                     <input
                       {...register('email')}
                       type="email"
                       placeholder="alex@company.com"
-                      className="w-full px-4 py-3 rounded-xl bg-[#F8F7F2] border border-[#E5E0D8] text-[#141915] placeholder:text-[#9EA39C] focus:outline-none focus:border-[#0C3823] transition-colors duration-200 text-sm"
+                      className="x-contact-page-input-40"
                     />
                     {errors.email && (
-                      <p className="text-red-600 text-xs mt-1">{errors.email.message}</p>
+                      <p className="x-contact-page-p-41">{errors.email.message}</p>
                     )}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="x-contact-page-div-38">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+                    <label className="x-contact-page-label-39">
                       Company / Organization
                     </label>
                     <input
                       {...register('company')}
                       placeholder="e.g. Acme Corp"
-                      className="w-full px-4 py-3 rounded-xl bg-[#F8F7F2] border border-[#E5E0D8] text-[#141915] placeholder:text-[#9EA39C] focus:outline-none focus:border-[#0C3823] transition-colors duration-200 text-sm"
+                      className="x-contact-page-input-40"
                     />
                   </div>
                   <div>
@@ -277,17 +278,17 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+                  <label className="x-contact-page-label-39">
                     Project Overview &amp; Goals *
                   </label>
                   <textarea
                     {...register('message')}
                     rows={4}
                     placeholder="Tell us about what you want to build, desired timeline, or key technical goals..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#F8F7F2] border border-[#E5E0D8] text-[#141915] placeholder:text-[#9EA39C] focus:outline-none focus:border-[#0C3823] transition-colors duration-200 text-sm"
+                    className="x-contact-page-input-40"
                   />
                   {errors.message && (
-                    <p className="text-red-600 text-xs mt-1">{errors.message.message}</p>
+                    <p className="x-contact-page-p-41">{errors.message.message}</p>
                   )}
                 </div>
 
@@ -296,14 +297,14 @@ export default function ContactPage() {
                   disabled={isSubmitting}
                   variant="forest"
                   size="lg"
-                  className="w-full justify-center group"
+                  className="group x-contact-page-button-42"
                 >
                   {isSubmitting ? (
                     <TechLoader size="inline" text="Sending Project Inquiry..." />
                   ) : (
                     <>
                       <span>Send Project Inquiry</span>
-                      <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <ArrowUpRight className="x-contact-page-arrow-up-right-43" />
                     </>
                   )}
                 </Button>
@@ -312,30 +313,30 @@ export default function ContactPage() {
           </div>
 
           {/* Right Column: Contact Details Cards */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="bg-[#0C3823] text-white rounded-[28px] md:rounded-[36px] p-8 sm:p-10 shadow-lg flex flex-col gap-8">
+          <div className="x-contact-page-div-44">
+            <div className="x-contact-page-div-45">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#CCFF00] block mb-2">
+                <span className="x-contact-page-span-46">
                   DIRECT CHANNELS
                 </span>
-                <h3 className="text-2xl font-bold font-heading">
+                <h3 className="x-contact-page-h3-47">
                   Let&apos;s Connect Directly
                 </h3>
               </div>
 
-              <div className="flex flex-col gap-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#CCFF00] shrink-0">
-                      <Mail className="w-5 h-5" />
+              <div className="x-contact-page-div-48">
+                <div className="x-contact-page-div-49">
+                  <div className="x-contact-page-div-50">
+                    <div className="x-contact-page-div-51">
+                      <Mail className="x-contact-page-message-square-27" />
                     </div>
                     <div>
-                      <span className="text-xs text-white/60 uppercase tracking-wider block font-medium">
+                      <span className="x-contact-page-span-52">
                         Email Us
                       </span>
                       <a
                         href="mailto:hello@qubtic.tech"
-                        className="text-base font-semibold text-white hover:text-[#CCFF00] transition-colors"
+                        className="x-contact-page-a-53"
                       >
                         hello@qubtic.tech
                       </a>
@@ -344,63 +345,63 @@ export default function ContactPage() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition-colors cursor-pointer text-xs flex items-center gap-1.5"
+                    className="x-contact-page-button-54"
                     title="Copy email to clipboard"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#CCFF00]" />
-                        <span className="text-[11px] text-[#CCFF00] font-bold">Copied!</span>
+                        <Check className="x-contact-page-check-55" />
+                        <span className="x-contact-page-span-56">Copied!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span className="text-[11px]">Copy</span>
+                        <Copy className="x-contact-page-copy-57" />
+                        <span className="x-contact-page-span-58">Copy</span>
                       </>
                     )}
                   </button>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#CCFF00] shrink-0">
-                    <Phone className="w-5 h-5" />
+                <div className="x-contact-page-div-50">
+                  <div className="x-contact-page-div-51">
+                    <Phone className="x-contact-page-message-square-27" />
                   </div>
                   <div>
-                    <span className="text-xs text-white/60 uppercase tracking-wider block font-medium">
+                    <span className="x-contact-page-span-52">
                       Call Us
                     </span>
                     <a
                       href="tel:+15551234567"
-                      className="text-base font-semibold text-white hover:text-[#CCFF00] transition-colors"
+                      className="x-contact-page-a-53"
                     >
                       +1 (555) 123-4567
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#CCFF00] shrink-0">
-                    <MapPin className="w-5 h-5" />
+                <div className="x-contact-page-div-50">
+                  <div className="x-contact-page-div-51">
+                    <MapPin className="x-contact-page-message-square-27" />
                   </div>
                   <div>
-                    <span className="text-xs text-white/60 uppercase tracking-wider block font-medium">
+                    <span className="x-contact-page-span-52">
                       Studio Location
                     </span>
-                    <span className="text-base font-semibold text-white">
+                    <span className="x-contact-page-span-59">
                       Remote-First · Worldwide Delivery
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#CCFF00] shrink-0">
-                    <Clock className="w-5 h-5" />
+                <div className="x-contact-page-div-50">
+                  <div className="x-contact-page-div-51">
+                    <Clock className="x-contact-page-message-square-27" />
                   </div>
                   <div>
-                    <span className="text-xs text-white/60 uppercase tracking-wider block font-medium">
+                    <span className="x-contact-page-span-52">
                       Working Hours
                     </span>
-                    <span className="text-base font-semibold text-white">
+                    <span className="x-contact-page-span-59">
                       Mon – Fri, 9:00 AM – 6:00 PM EST
                     </span>
                   </div>
@@ -409,43 +410,43 @@ export default function ContactPage() {
             </div>
 
             {/* Instant Calendar Booking Box - Elevated Premium Card */}
-            <div className="relative overflow-hidden rounded-[28px] md:rounded-[32px] border border-[#E5E0D8] bg-gradient-to-br from-white via-[#FAF8F5] to-[#F4EFE6] p-7 md:p-8 shadow-md group transition-all duration-300 hover:shadow-xl hover:border-[#164E33]/30 flex flex-col gap-5">
+            <div className="group x-contact-page-div-60">
               {/* Subtle Ambient Radial Glow */}
-              <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#164E33]/10 blur-2xl group-hover:bg-[#CCFF00]/20 transition-all duration-500" />
+              <div className="x-contact-page-div-61" />
 
-              <div className="flex items-start gap-4 relative z-10">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0C3823] text-[#CCFF00] shadow-[0_8px_20px_rgba(12,56,35,0.25)] shrink-0 transition-transform duration-300 group-hover:scale-105">
-                  <Calendar className="h-6 w-6" />
+              <div className="x-contact-page-div-62">
+                <div className="x-contact-page-div-63">
+                  <Calendar className="x-contact-page-calendar-64" />
                 </div>
-                <div className="flex-1">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0C3823]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0C3823] mb-1.5 font-mono">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#164E33] opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#164E33]" />
+                <div className="x-contact-page-div-65">
+                  <div className="x-contact-page-div-66">
+                    <span className="x-contact-page-span-67">
+                      <span className="x-contact-page-span-68" />
+                      <span className="x-contact-page-span-69" />
                     </span>
                     <span>LIVE CALENDAR</span>
                   </div>
-                  <h4 className="text-base sm:text-lg font-bold text-[#141915] font-heading tracking-tight">
+                  <h4 className="x-contact-page-h4-70">
                     Prefer an Instant Scoping Call?
                   </h4>
-                  <p className="text-xs sm:text-sm text-[#666C64] leading-relaxed mt-1">
+                  <p className="x-contact-page-p-71">
                     Skip the email queue and reserve a slot directly with our Lead Solutions Architect.
                   </p>
                 </div>
               </div>
 
               {/* Quick Pillars */}
-              <div className="grid grid-cols-3 gap-2 py-3 px-3.5 rounded-2xl bg-white/80 border border-[#E5E0D8]/70 text-[11px] font-semibold text-[#0C3823] relative z-10">
-                <span className="flex items-center gap-1.5 justify-center">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#164E33] shrink-0" />
+              <div className="x-contact-page-div-72">
+                <span className="x-contact-page-span-73">
+                  <CheckCircle2 className="x-contact-page-check-circle2-74" />
                   <span>20-Min Call</span>
                 </span>
-                <span className="flex items-center gap-1.5 justify-center border-x border-[#E5E0D8]/60">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#164E33] shrink-0" />
+                <span className="x-contact-page-span-75">
+                  <CheckCircle2 className="x-contact-page-check-circle2-74" />
                   <span>Zero Obligation</span>
                 </span>
-                <span className="flex items-center gap-1.5 justify-center">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#164E33] shrink-0" />
+                <span className="x-contact-page-span-73">
+                  <CheckCircle2 className="x-contact-page-check-circle2-74" />
                   <span>Direct Tech Lead</span>
                 </span>
               </div>
@@ -455,23 +456,23 @@ export default function ContactPage() {
                 href="https://calendly.com"
                 target="_blank"
                 rel="noreferrer"
-                className="group/btn relative z-10 inline-flex items-center justify-center gap-3 w-full rounded-full bg-[#164E33] hover:bg-[#0C3823] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_25px_rgba(22,78,51,0.2)] hover:shadow-[0_14px_30px_rgba(22,78,51,0.3)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+                className="group/btn x-contact-page-a-76"
               >
                 <span>Schedule a 20-Minute Scoping Call</span>
-                <ArrowUpRight className="w-4 h-4 text-[#CCFF00] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight className="x-contact-page-arrow-up-right-77" />
               </a>
             </div>
 
             {/* SLA Badge */}
-            <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-[24px] p-5 sm:p-6 flex items-center gap-4 shadow-2xs">
-              <div className="w-11 h-11 rounded-2xl bg-[#0C3823] text-[#CCFF00] flex items-center justify-center font-heading font-black text-sm shrink-0 shadow-sm">
+            <div className="x-contact-page-div-78">
+              <div className="x-contact-page-div-79">
                 24h
               </div>
               <div>
-                <p className="text-xs sm:text-sm font-bold text-[#141915]">
+                <p className="x-contact-page-p-80">
                   Guaranteed Fast Discovery Response
                 </p>
-                <p className="text-xs text-[#666C64] leading-relaxed mt-0.5">
+                <p className="x-contact-page-p-81">
                   All submitted inquiries receive a comprehensive scoping roadmap within one business day.
                 </p>
               </div>

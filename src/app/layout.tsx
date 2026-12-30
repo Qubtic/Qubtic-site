@@ -1,3 +1,4 @@
+import './layout.styles.css';
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
@@ -271,7 +272,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-screen bg-[#F4EFE6] warm-ambient-bg text-[#141915] flex flex-col antialiased selection:bg-[#0C3823] selection:text-white"
+        className="warm-ambient-bg x-layout-body-1"
         suppressHydrationWarning
       >
         <Script id="google-tag" strategy="afterInteractive">{`

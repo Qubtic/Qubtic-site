@@ -1,4 +1,5 @@
 'use client';
+import './AdminLogin.styles.css';
 
 import { useState } from 'react';
 import Image from 'next/image';
@@ -42,71 +43,71 @@ export default function AdminLogin({ onSuccess }: AdminLoginProps) {
   };
 
   return (
-    <div className="min-h-screen pt-32 pb-24 flex items-center justify-center px-4 bg-[#F8F6F0]">
-      <div className="w-full max-w-md bg-white border border-[#E5E0D8] rounded-[28px] p-8 sm:p-10 shadow-2xl relative overflow-hidden">
+    <div className="x-admin-login-div-1">
+      <div className="x-admin-login-div-2">
         {/* Decorative Top Accent Bar */}
-        <div className="absolute top-0 left-0 right-0 h-2 bg-[#0C3823]" />
+        <div className="x-admin-login-div-3" />
 
-        <div className="text-center mb-8">
-          <div className="relative h-12 w-44 mx-auto overflow-hidden mb-3">
+        <div className="x-admin-login-div-4">
+          <div className="x-admin-login-div-5">
             <Image
               src="/images/brand/qubtic-green.png"
               alt="Qubtic Studio"
               width={1672}
               height={941}
               priority
-              className="h-[76px] w-44 max-w-none -translate-y-[16px] object-contain mx-auto"
+              className="x-admin-login-image-6"
             />
           </div>
-          <span className="text-[11px] font-bold uppercase tracking-widest text-[#0C3823] block mb-1">
+          <span className="x-admin-login-span-7">
             MANAGEMENT PORTAL
           </span>
-          <h1 className="text-2xl font-bold uppercase tracking-tight text-[#141915] font-heading">
+          <h1 className="x-admin-login-h1-8">
             Admin Access
           </h1>
-          <p className="text-xs text-[#666C64] mt-2">
+          <p className="x-admin-login-p-9">
             Sign in to manage projects, services, pricing, blog posts, and site customizations.
           </p>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 flex items-center gap-3 text-red-700 text-xs font-medium">
-            <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
+          <div className="x-admin-login-div-10">
+            <AlertCircle className="x-admin-login-alert-circle-11" />
             <span>{error}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="x-admin-login-form-12">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+            <label className="x-admin-login-label-13">
               Email / Username
             </label>
-            <div className="relative">
-              <Mail className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#666C64]" />
+            <div className="x-admin-login-div-14">
+              <Mail className="x-admin-login-mail-15" />
               <input
                 type="text"
                 required
                 placeholder="name@example.com"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 bg-[#F8F6F0] border border-[#E5E0D8] rounded-xl text-sm font-medium text-[#141915] placeholder:text-[#666C64]/60 focus:outline-none focus:border-[#0C3823] focus:ring-3 focus:ring-[#0C3823]/15 transition-all duration-200"
+                className="x-admin-login-input-16"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+            <label className="x-admin-login-label-13">
               Password
             </label>
-            <div className="relative">
-              <Lock className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#666C64]" />
+            <div className="x-admin-login-div-14">
+              <Lock className="x-admin-login-mail-15" />
               <input
                 type="password"
                 required
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 bg-[#F8F6F0] border border-[#E5E0D8] rounded-xl text-sm font-medium text-[#141915] focus:outline-none focus:border-[#0C3823] focus:ring-3 focus:ring-[#0C3823]/15 transition-all duration-200"
+                className="x-admin-login-input-17"
               />
             </div>
           </div>
@@ -116,10 +117,10 @@ export default function AdminLogin({ onSuccess }: AdminLoginProps) {
             disabled={loading}
             variant="primary"
             size="lg"
-            className="w-full justify-center bg-[#0C3823] text-white hover:bg-[#164E33] py-3.5 font-bold"
+            className="x-admin-login-button-18"
           >
             <span>{loading ? 'Authenticating...' : 'Sign In to Portal'}</span>
-            {!loading && <ArrowRight className="w-4 h-4" />}
+            {!loading && <ArrowRight className="x-admin-login-arrow-right-19" />}
           </Button>
         </form>
       </div>

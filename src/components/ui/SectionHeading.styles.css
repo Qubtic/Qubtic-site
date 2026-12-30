@@ -1,0 +1,100 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .x-section-heading-left-1 {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .x-section-heading-center-2 {
+    text-align: center;
+    align-items: center;
+    margin-inline: auto;
+  }
+
+  .x-section-heading-right-3 {
+    text-align: right;
+    align-items: flex-end;
+    margin-left: auto;
+  }
+
+  .x-section-heading-div-4 {
+    margin-bottom: calc(var(--spacing) * 10);
+    gap: calc(var(--spacing) * 3);
+    flex-direction: column;
+    display: flex;
+  }
+
+  @media (min-width: 48rem) {
+    .x-section-heading-div-4 {
+      margin-bottom: calc(var(--spacing) * 14);
+    }
+  }
+
+  .x-section-heading-badge-5 {
+    margin-bottom: var(--spacing);
+  }
+
+  .x-section-heading-h2-6 {
+    font-family: var(--font-sora);
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 40rem) {
+    .x-section-heading-h2-6 {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .x-section-heading-h2-6 {
+      font-size: var(--text-5xl);
+      line-height: var(--tw-leading, var(--text-5xl--line-height));
+    }
+  }
+
+  .x-section-heading-h2-7 {
+    color: var(--color-white);
+  }
+
+  .x-section-heading-h2-8 {
+    color: #141915;
+  }
+
+  .x-section-heading-p-9 {
+    max-width: var(--container-2xl);
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+
+  @media (min-width: 48rem) {
+    .x-section-heading-p-9 {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+  }
+
+  .x-section-heading-p-10 {
+    color: #fffc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-section-heading-p-10 {
+      color: color-mix(in oklab, var(--color-white) 80%, transparent);
+    }
+  }
+
+  .x-section-heading-p-11 {
+    color: #666c64;
+  }
+}

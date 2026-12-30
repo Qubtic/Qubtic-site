@@ -1,3 +1,4 @@
+import './page.styles.css';
 import type { Metadata } from 'next';
 import FramerAuthBridgeSimulator from '@/components/framer/auth/FramerAuthBridgeSimulator';
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function FramerAuthBridgePage() {
   return (
-    <div className="min-h-screen bg-[#070D09] text-white pt-28 sm:pt-32 pb-20 px-4 sm:px-6 relative overflow-hidden">
+    <div className="x-framer-auth-bridge-page-div-1">
       <FramerAuthBridgeSimulator />
     </div>
   );

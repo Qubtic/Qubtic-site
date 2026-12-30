@@ -1,3 +1,4 @@
+import './GradientBlob.styles.css';
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 
@@ -13,21 +14,21 @@ export function GradientBlob({
   ...props
 }: GradientBlobProps) {
   const colors = {
-    blue: 'bg-blue-500',
-    purple: 'bg-purple-500',
-    cyan: 'bg-cyan-500',
+    blue: 'x-gradient-blob-blue-1',
+    purple: 'x-gradient-blob-purple-2',
+    cyan: 'x-gradient-blob-cyan-3',
   };
 
   const sizes = {
-    sm: 'w-64 h-64',
-    md: 'w-96 h-96',
-    lg: 'w-[500px] h-[500px]',
+    sm: 'x-gradient-blob-sm-4',
+    md: 'x-gradient-blob-md-5',
+    lg: 'x-gradient-blob-lg-6',
   };
 
   return (
     <div
       className={cn(
-        'absolute rounded-full opacity-20 blur-3xl animate-pulse-slow',
+        'animate-pulse-slow x-gradient-blob-div-7',
         colors[color],
         sizes[size],
         className

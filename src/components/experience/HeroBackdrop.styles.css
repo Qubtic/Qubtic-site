@@ -1,0 +1,13 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-hero-backdrop-canvas-1 {
+    pointer-events: none;
+    inset-inline: 0;
+    width: 100%;
+    height: 760px;
+    position: absolute;
+    top: 0;
+    -webkit-mask-image: linear-gradient(#000 60%, #0000);
+    mask-image: linear-gradient(#000 60%, #0000);
+  }
+}

@@ -1,0 +1,22 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .x-luma-spin-div-1 {
+    pointer-events: none;
+    aspect-ratio: 1;
+    -webkit-user-select: none;
+    user-select: none;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    position: relative;
+  }
+
+  .x-luma-spin-span-2 {
+    color: #0c3823;
+    --tw-shadow: inset 0 0 0 3px var(--tw-shadow-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    border-radius: 50px;
+    position: absolute;
+  }
+}

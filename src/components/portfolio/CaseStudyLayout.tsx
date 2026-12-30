@@ -1,4 +1,5 @@
 'use client';
+import './CaseStudyLayout.styles.css';
 
 import Link from 'next/link';
 import Image from 'next/image';
@@ -41,34 +42,34 @@ interface CaseStudyLayoutProps {
 
 export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStudyLayoutProps) {
   return (
-    <div className="pt-32 pb-24 md:pt-40 md:pb-32">
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+    <div className="x-case-study-layout-div-1">
+      <div className="x-case-study-layout-div-2">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#666C64] mb-8">
-          <Link href="/" className="hover:text-[#141915] transition-colors">
+        <div className="x-case-study-layout-div-3">
+          <Link href="/" className="x-case-study-layout-link-4">
             Home
           </Link>
           <span>/</span>
-          <Link href="/portfolio" className="hover:text-[#141915] transition-colors">
+          <Link href="/portfolio" className="x-case-study-layout-link-4">
             Our Work
           </Link>
           <span>/</span>
-          <span className="text-[#0C3823] font-bold">{project.title}</span>
+          <span className="x-case-study-layout-span-5">{project.title}</span>
         </div>
 
         {/* Hero Meta Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="max-w-4xl">
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="px-3 py-1 rounded-full bg-[#F0EDE5] border border-[#E5E0D8] text-[11px] font-bold uppercase tracking-wider text-[#0C3823]">
+        <div className="x-case-study-layout-div-6">
+          <div className="x-case-study-layout-div-7">
+            <div className="x-case-study-layout-div-8">
+              <span className="x-case-study-layout-span-9">
                 {project.category}
               </span>
-              <span className="text-xs text-[#666C64] font-semibold">
+              <span className="x-case-study-layout-span-10">
                 Client: {project.client} · Year {project.year}
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-[#141915] font-heading leading-tight">
+            <h1 className="x-case-study-layout-h1-11">
               {project.title}
             </h1>
           </div>
@@ -78,23 +79,23 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#0C3823] text-white hover:bg-[#CCFF00] hover:text-[#0C3823] text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md shrink-0 group"
+              className="group x-case-study-layout-a-12"
             >
-              <Globe className="w-4 h-4 text-[#CCFF00] group-hover:text-[#0C3823] transition-colors" />
+              <Globe className="x-case-study-layout-globe-13" />
               <span>Live Preview</span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <ExternalLink className="x-case-study-layout-external-link-14" />
             </a>
           )}
         </div>
 
         {/* Visual Showcase Banner */}
-        <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-[28px] md:rounded-[36px] overflow-hidden border border-[#E5E0D8] mb-20 bg-[#F0EDE5] shadow-lg group">
+        <div className="group x-case-study-layout-div-15">
           <CloudImage
             src={project.image || '/images/hero-banner.jpg'}
             alt={project.title}
             fill
             priority
-            className="object-cover object-center"
+            className="x-case-study-layout-cloud-image-16"
             sizes="(max-width: 1280px) 100vw, 1280px"
             crop={{ type: 'auto', source: true }}
           />
@@ -104,72 +105,72 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="absolute bottom-6 right-6 z-20 inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#082417]/90 backdrop-blur-md border border-[#CCFF00]/40 text-white hover:bg-[#CCFF00] hover:text-[#082417] text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-xl hover:scale-105"
+              className="x-case-study-layout-a-17"
             >
-              <span className="h-2 w-2 rounded-full bg-[#CCFF00] group-hover:bg-[#082417] animate-pulse" />
+              <span className="x-case-study-layout-span-18" />
               <span>Launch Live Demo ↗</span>
             </a>
           )}
         </div>
 
         {/* 2-Column Challenge & Solution */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 mb-20">
-          <div className="bg-white border border-[#E5E0D8] rounded-[28px] p-8 sm:p-10 shadow-sm">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0C3823] block mb-3">
+        <div className="x-case-study-layout-div-19">
+          <div className="x-case-study-layout-div-20">
+            <span className="x-case-study-layout-span-21">
               THE PROBLEM
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold uppercase font-heading text-[#141915] mb-4">
+            <h2 className="x-case-study-layout-h2-22">
               The Challenge
             </h2>
-            <p className="text-base text-[#666C64] leading-relaxed font-normal">
+            <p className="x-case-study-layout-p-23">
               {project.challenge}
             </p>
           </div>
 
-          <div className="bg-white border border-[#E5E0D8] rounded-[28px] p-8 sm:p-10 shadow-sm">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0C3823] block mb-3">
+          <div className="x-case-study-layout-div-20">
+            <span className="x-case-study-layout-span-21">
               ENGINEERING APPROACH
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold uppercase font-heading text-[#141915] mb-4">
+            <h2 className="x-case-study-layout-h2-22">
               Our Solution
             </h2>
-            <p className="text-base text-[#666C64] leading-relaxed font-normal">
+            <p className="x-case-study-layout-p-23">
               {project.solution}
             </p>
           </div>
         </div>
 
         {/* Key Measurable Results with footer-bg.jpg texture overlay */}
-        <div className="relative overflow-hidden rounded-[32px] md:rounded-[40px] bg-[#002B18] border border-[#164E33]/60 p-8 sm:p-12 md:p-16 mb-20 shadow-2xl">
+        <div className="x-case-study-layout-div-24">
           {/* Visible Ambient Background Image matching Footer */}
-          <div className="absolute inset-0 z-0 pointer-events-none">
+          <div className="x-case-study-layout-div-25">
             <Image
               src="/images/footer-bg.jpg"
               alt="Studio Texture Background"
               fill
               priority
-              className="object-cover object-center opacity-85 mix-blend-screen"
+              className="x-case-study-layout-image-26"
               sizes="100vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#001D10]/95 via-[#002B18]/60 to-[#001D10]/90" />
+            <div className="x-case-study-layout-div-27" />
           </div>
 
-          <div className="relative z-10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-white/10">
+          <div className="x-case-study-layout-div-28">
+            <div className="x-case-study-layout-div-29">
               <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#CCFF00] block mb-2">
+                <span className="x-case-study-layout-span-30">
                   BUSINESS IMPACT &amp; METRICS
                 </span>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase font-heading text-white tracking-tight">
+                <h2 className="x-case-study-layout-h2-31">
                   Measurable Results
                 </h2>
               </div>
-              <span className="text-xs font-mono text-white/60 tracking-wider">
+              <span className="x-case-study-layout-span-32">
                 VERIFIED CASE METRICS
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="x-case-study-layout-div-33">
               {project.results.map((res: ResultItem | string, idx: number) => {
                 const isObject = typeof res === 'object' && res !== null;
                 const text = isObject ? res.label || res.value : String(res);
@@ -179,27 +180,27 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
                 return (
                   <div
                     key={idx}
-                    className="group relative overflow-hidden rounded-[24px] bg-[#082417]/80 backdrop-blur-xl border border-white/15 p-7 flex flex-col justify-between hover:border-[#CCFF00] hover:bg-[#082417]/95 transition-all duration-500 shadow-xl hover:-translate-y-1"
+                    className="group x-case-study-layout-div-34"
                   >
                     {/* Top Accent Line on hover */}
-                    <span className="absolute inset-x-0 top-0 h-1 bg-[#CCFF00] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" />
+                    <span className="x-case-study-layout-span-35" />
 
-                    <div className="flex items-center justify-between mb-6">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#CCFF00] text-[#0C3823] font-bold shadow-[0_0_15px_rgba(204,255,0,0.3)] group-hover:scale-110 transition-transform duration-300">
-                        <TrendingUp className="w-5 h-5" />
+                    <div className="x-case-study-layout-div-36">
+                      <span className="x-case-study-layout-span-37">
+                        <TrendingUp className="x-case-study-layout-trending-up-38" />
                       </span>
-                      <span className="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-mono font-bold tracking-widest text-[#CCFF00] uppercase">
+                      <span className="x-case-study-layout-span-39">
                         KEY RESULT 0{idx + 1}
                       </span>
                     </div>
 
-                    <div className="space-y-2">
+                    <div className="x-case-study-layout-div-40">
                       {val && (
-                        <span className="text-3xl sm:text-4xl font-black font-heading tracking-tight text-[#CCFF00] block">
+                        <span className="x-case-study-layout-span-41">
                           {val}
                         </span>
                       )}
-                      <p className="text-sm sm:text-base leading-relaxed text-white/95 font-medium group-hover:text-white transition-colors">
+                      <p className="x-case-study-layout-p-42">
                         {text}
                       </p>
                     </div>
@@ -211,22 +212,22 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
         </div>
 
         {/* Tech Stack & Testimonial */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-20">
-          <div className="lg:col-span-5 bg-white border border-[#E5E0D8] rounded-3xl p-8 flex flex-col justify-between shadow-sm">
+        <div className="x-case-study-layout-div-43">
+          <div className="x-case-study-layout-div-44">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#0C3823] block mb-3">
+              <span className="x-case-study-layout-span-21">
                 STACK
               </span>
-              <h3 className="text-xl font-bold font-heading text-[#141915] mb-6">
+              <h3 className="x-case-study-layout-h3-45">
                 Technologies Used
               </h3>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="x-case-study-layout-div-46">
                 {project.techStack.map((tech, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0EDE5] border border-[#E5E0D8] text-xs font-bold text-[#141915] shadow-2xs"
+                    className="x-case-study-layout-span-47"
                   >
-                    <TechIcon name={tech} className="w-4 h-4 shrink-0" />
+                    <TechIcon name={tech} className="x-case-study-layout-tech-icon-48" />
                     <span>{tech}</span>
                   </span>
                 ))}
@@ -234,15 +235,15 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-[#F0EDE5] border border-[#E5E0D8] rounded-3xl p-8 sm:p-10 flex flex-col justify-between">
-            <p className="text-lg font-normal text-[#141915] italic leading-relaxed mb-6">
+          <div className="x-case-study-layout-div-49">
+            <p className="x-case-study-layout-p-50">
               &ldquo;{project.testimonial.quote}&rdquo;
             </p>
             <div>
-              <span className="text-sm font-bold text-[#141915] font-heading block">
+              <span className="x-case-study-layout-span-51">
                 {project.testimonial.author}
               </span>
-              <span className="text-xs text-[#666C64]">
+              <span className="x-case-study-layout-span-52">
                 {project.testimonial.role}, {project.client}
               </span>
             </div>
@@ -250,13 +251,13 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
         </div>
 
         {/* Navigation Between Projects */}
-        <div className="flex items-center justify-between pt-8 border-t border-[#E5E0D8]">
+        <div className="x-case-study-layout-div-53">
           {prevSlug ? (
             <Link
               href={`/portfolio/${prevSlug}`}
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0C3823] hover:text-[#164E33]"
+              className="x-case-study-layout-link-54"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="x-case-study-layout-arrow-left-55" />
               <span>Previous Project</span>
             </Link>
           ) : <div />}
@@ -268,10 +269,10 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
           {nextSlug ? (
             <Link
               href={`/portfolio/${nextSlug}`}
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0C3823] hover:text-[#164E33]"
+              className="x-case-study-layout-link-54"
             >
               <span>Next Project</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="x-case-study-layout-arrow-left-55" />
             </Link>
           ) : <div />}
         </div>

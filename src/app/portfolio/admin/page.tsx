@@ -1,4 +1,5 @@
 'use client';
+import './page.styles.css';
 
 import { useState, useEffect } from 'react';
 import AdminLogin from '@/components/admin/AdminLogin';
@@ -40,7 +41,7 @@ export default function PortfolioAdminPage() {
 
   if (isAuthenticated === null) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8F6F0]">
+      <div className="x-portfolio-admin-page-div-1">
         <TechLoader size="md" text="Verifying Admin Session..." />
       </div>
     );

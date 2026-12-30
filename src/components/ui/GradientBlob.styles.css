@@ -1,0 +1,37 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .x-gradient-blob-blue-1 {
+    background-color: var(--color-blue-500);
+  }
+
+  .x-gradient-blob-purple-2 {
+    background-color: var(--color-purple-500);
+  }
+
+  .x-gradient-blob-cyan-3 {
+    background-color: var(--color-cyan-500);
+  }
+
+  .x-gradient-blob-sm-4 {
+    height: calc(var(--spacing) * 64);
+    width: calc(var(--spacing) * 64);
+  }
+
+  .x-gradient-blob-md-5 {
+    height: calc(var(--spacing) * 96);
+    width: calc(var(--spacing) * 96);
+  }
+
+  .x-gradient-blob-lg-6 {
+    width: 500px;
+    height: 500px;
+  }
+
+  .x-gradient-blob-div-7 {
+    opacity: .2;
+    --tw-blur: blur(var(--blur-3xl));
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+    border-radius: 3.40282e38px;
+    position: absolute;
+  }
+}

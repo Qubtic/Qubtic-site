@@ -1,4 +1,5 @@
 'use client';
+import './CloudinaryUploader.styles.css';
 
 import React, { useState, useRef, useId } from 'react';
 import { UploadCloud, Image as ImageIcon, Trash2, FolderOpen, AlertCircle } from 'lucide-react';
@@ -106,22 +107,22 @@ export function CloudinaryUploader({
 
   return (
     <>
-      <div className="space-y-4 p-5 bg-[#FDFBF7] border border-[#E5E0D8] rounded-[24px] shadow-2xs">
+      <div className="x-cloudinary-uploader-div-1">
         {/* Header Bar */}
-        <div className="flex items-center justify-between">
-          <label className="text-xs font-bold uppercase tracking-wider text-[#0C3823] flex items-center gap-2">
-            <ImageIcon className="w-4 h-4 text-[#0C3823]" />
+        <div className="x-cloudinary-uploader-div-2">
+          <label className="x-cloudinary-uploader-label-3">
+            <ImageIcon className="x-cloudinary-uploader-image-icon-4" />
             <span>{label}</span>
           </label>
 
-          <div className="flex items-center gap-2">
+          <div className="x-cloudinary-uploader-div-5">
             {isCloudinary && (
-              <span className="px-2.5 py-0.5 rounded-full bg-[#0C3823] text-[#CCFF00] text-[10px] font-extrabold uppercase tracking-wider">
+              <span className="x-cloudinary-uploader-span-6">
                 Cloudinary Asset
               </span>
             )}
             {isLocalFile && (
-              <span className="px-2.5 py-0.5 rounded-full bg-[#F0EDE5] text-[#666C64] text-[10px] font-bold uppercase tracking-wider">
+              <span className="x-cloudinary-uploader-span-7">
                 Local Static Asset
               </span>
             )}
@@ -129,38 +130,38 @@ export function CloudinaryUploader({
               <button
                 type="button"
                 onClick={() => onChange('')}
-                className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors text-xs font-bold flex items-center gap-1"
+                className="x-cloudinary-uploader-button-8"
                 title="Clear image"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="x-cloudinary-uploader-trash2-9" />
                 <span>Remove</span>
               </button>
             )}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <div className="x-cloudinary-uploader-div-10">
           {/* Action Buttons & Input */}
-          <div className="md:col-span-8 space-y-3">
-            <div className="flex flex-wrap items-center gap-2.5">
+          <div className="x-cloudinary-uploader-div-11">
+            <div className="x-cloudinary-uploader-div-12">
               <input
                 type="file"
                 ref={fileInputRef}
                 accept="image/*"
                 onChange={handleFileUpload}
-                className="hidden"
+                className="x-cloudinary-uploader-input-13"
               />
               <button
                 type="button"
                 disabled={uploading}
                 onClick={() => fileInputRef.current?.click()}
-                className="px-4 py-2.5 rounded-xl bg-[#0C3823] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#164E33] transition-all inline-flex items-center gap-2 disabled:opacity-50 shadow-xs"
+                className="x-cloudinary-uploader-button-14"
               >
                 {uploading ? (
                   <TechLoader size="inline" text="Uploading File" />
                 ) : (
                   <>
-                    <UploadCloud className="w-4 h-4 text-[#CCFF00]" />
+                    <UploadCloud className="x-cloudinary-uploader-upload-cloud-15" />
                     <span>Upload New Image</span>
                   </>
                 )}
@@ -169,9 +170,9 @@ export function CloudinaryUploader({
               <button
                 type="button"
                 onClick={() => setIsMediaModalOpen(true)}
-                className="px-4 py-2.5 rounded-xl border border-[#0C3823] bg-white text-[#0C3823] text-xs font-bold uppercase tracking-wider hover:bg-[#0C3823] hover:text-white transition-all inline-flex items-center gap-2"
+                className="x-cloudinary-uploader-button-16"
               >
-                <FolderOpen className="w-4 h-4" />
+                <FolderOpen className="x-cloudinary-uploader-folder-open-17" />
                 <span>Browse Media Library</span>
               </button>
             </div>
@@ -182,24 +183,24 @@ export function CloudinaryUploader({
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder="e.g. qubtic_uploads/sample_image or /images/work-1.jpg"
-                className="w-full px-4 py-2.5 bg-white border border-[#E5E0D8] rounded-xl text-xs font-mono text-[#141915] focus:outline-none focus:border-[#0C3823]"
+                className="x-cloudinary-uploader-input-18"
               />
             </div>
 
-            {error && <p className="text-xs font-semibold text-rose-600">{error}</p>}
+            {error && <p className="x-cloudinary-uploader-p-19">{error}</p>}
           </div>
 
           {/* Live Preview Box */}
-          <div className="md:col-span-4">
-            <div className="relative w-full h-32 rounded-2xl overflow-hidden bg-white border border-[#E5E0D8] flex items-center justify-center shadow-2xs">
+          <div className="x-cloudinary-uploader-div-20">
+            <div className="x-cloudinary-uploader-div-21">
               {value && !imageError ? (
-                <div className="relative w-full h-full">
+                <div className="x-cloudinary-uploader-div-22">
                   {isLocalFile ? (
                     <Image
                       src={value}
                       alt="Local asset preview"
                       fill
-                      className="object-cover"
+                      className="x-cloudinary-uploader-image-23"
                       onError={() => setImageError(true)}
                     />
                   ) : (
@@ -207,24 +208,24 @@ export function CloudinaryUploader({
                       src={value}
                       alt="Cloudinary asset preview"
                       fill
-                      className="object-cover"
+                      className="x-cloudinary-uploader-image-23"
                       crop={{ type: 'auto', source: true }}
                     />
                   )}
                 </div>
               ) : (
-                <div className="text-center p-3 text-[#666C64] space-y-1">
+                <div className="x-cloudinary-uploader-div-24">
                   {imageError ? (
                     <>
-                      <AlertCircle className="w-6 h-6 mx-auto text-amber-500" />
-                      <span className="text-[11px] font-bold text-amber-800 block">Invalid Image Path</span>
-                      <span className="text-[9px] text-[#666C64]">Click &quot;Browse Media Library&quot; to pick an asset</span>
+                      <AlertCircle className="x-cloudinary-uploader-alert-circle-25" />
+                      <span className="x-cloudinary-uploader-span-26">Invalid Image Path</span>
+                      <span className="x-cloudinary-uploader-span-27">Click &quot;Browse Media Library&quot; to pick an asset</span>
                     </>
                   ) : (
                     <>
-                      <ImageIcon className="w-6 h-6 mx-auto opacity-30 text-[#0C3823]" />
-                      <span className="text-[11px] font-bold block text-[#141915]">No Image Selected</span>
-                      <span className="text-[9px] text-[#666C64]">Upload a file or pick from Cloudinary</span>
+                      <ImageIcon className="x-cloudinary-uploader-image-icon-28" />
+                      <span className="x-cloudinary-uploader-span-29">No Image Selected</span>
+                      <span className="x-cloudinary-uploader-span-27">Upload a file or pick from Cloudinary</span>
                     </>
                   )}
                 </div>

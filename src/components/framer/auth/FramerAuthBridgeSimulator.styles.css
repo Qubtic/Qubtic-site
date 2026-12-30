@@ -1,0 +1,1068 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-framer-auth-bridge-simulator-div-1 {
+    width: 100%;
+    max-width: var(--container-5xl);
+    margin-inline: auto;
+  }
+
+  :where(.x-framer-auth-bridge-simulator-div-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 8) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  .x-framer-auth-bridge-simulator-div-2 {
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-2 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-2 {
+    padding: calc(var(--spacing) * 6);
+    --tw-backdrop-blur: blur(var(--blur-xl));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    background-color: oklab(30.4443% -.0567835 .0225257 / .3);
+  }
+
+  @media (min-width: 40rem) {
+    .x-framer-auth-bridge-simulator-div-2 {
+      padding: calc(var(--spacing) * 8);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-3 {
+    pointer-events: none;
+    height: calc(var(--spacing) * 80);
+    width: calc(var(--spacing) * 80);
+    --tw-blur: blur(var(--blur-3xl));
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+    background-color: oklab(90.8231% -.160193 .187284 / .1);
+    border-radius: 3.40282e38px;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  .x-framer-auth-bridge-simulator-div-4 {
+    z-index: 10;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 6);
+    flex-direction: column;
+    display: flex;
+    position: relative;
+  }
+
+  @media (min-width: 48rem) {
+    .x-framer-auth-bridge-simulator-div-4 {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-5 {
+    margin-bottom: calc(var(--spacing) * 3);
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    border-style: var(--tw-border-style);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: var(--spacing);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: #a6ff00;
+    background-color: oklab(90.8231% -.160193 .187284 / .1);
+    border-width: 1px;
+    border-color: oklab(90.8231% -.160193 .187284 / .3);
+    border-radius: 3.40282e38px;
+    display: inline-flex;
+  }
+
+  .x-framer-auth-bridge-simulator-zap-6 {
+    height: calc(var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 3.5);
+  }
+
+  .x-framer-auth-bridge-simulator-h2-7 {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-white);
+  }
+
+  @media (min-width: 40rem) {
+    .x-framer-auth-bridge-simulator-h2-7 {
+      font-size: var(--text-3xl);
+      line-height: var(--tw-leading, var(--text-3xl--line-height));
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-p-8 {
+    margin-top: calc(var(--spacing) * 2);
+    max-width: var(--container-2xl);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    color: var(--color-zinc-300);
+  }
+
+  .x-framer-auth-bridge-simulator-div-9 {
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    display: flex;
+  }
+
+  .x-framer-auth-bridge-simulator-link-10 {
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-link-10 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-link-10 {
+    background-color: #ffffff0d;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-link-10 {
+      background-color: color-mix(in oklab, var(--color-white) 5%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-link-10 {
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 2.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+
+  @media (hover: hover) {
+    .x-framer-auth-bridge-simulator-link-10:hover {
+      background-color: #ffffff1a;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .x-framer-auth-bridge-simulator-link-10:hover {
+        background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+      }
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-link-11 {
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 2.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: #a6ff00;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    background-color: #0c3823;
+    border-width: 1px;
+    border-color: oklab(90.8231% -.160193 .187284 / .3);
+    display: flex;
+  }
+
+  @media (hover: hover) {
+    .x-framer-auth-bridge-simulator-link-11:hover {
+      background-color: oklab(30.4443% -.0567835 .0225257 / .8);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-12 {
+    gap: calc(var(--spacing) * 6);
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    display: grid;
+  }
+
+  @media (min-width: 64rem) {
+    .x-framer-auth-bridge-simulator-div-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-14 {
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-14 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-14 {
+    background-color: #0006;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-14 {
+      background-color: color-mix(in oklab, var(--color-black) 40%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-14 {
+    padding: calc(var(--spacing) * 6);
+    --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
+  .x-framer-auth-bridge-simulator-h3-15 {
+    margin-bottom: calc(var(--spacing) * 4);
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+    color: var(--color-white);
+    text-transform: uppercase;
+    display: flex;
+  }
+
+  .x-framer-auth-bridge-simulator-laptop-16 {
+    height: calc(var(--spacing) * 4);
+    width: calc(var(--spacing) * 4);
+    color: #a6ff00;
+  }
+
+  .x-framer-auth-bridge-simulator-div-17 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+
+  :where(.x-framer-auth-bridge-simulator-div-17 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  .x-framer-auth-bridge-simulator-button-18 {
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    width: 100%;
+    padding: calc(var(--spacing) * 3.5);
+    text-align: left;
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    border-width: 1px;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+  }
+
+  .x-framer-auth-bridge-simulator-button-19 {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, #0000001a), 0 4px 6px -4px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    background-color: oklab(30.4443% -.0567835 .0225257 / .7);
+    border-color: oklab(90.8231% -.160193 .187284 / .5);
+  }
+
+  .x-framer-auth-bridge-simulator-button-20 {
+    border-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-button-20 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-button-20 {
+    background-color: #ffffff08;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-button-20 {
+      background-color: color-mix(in oklab, var(--color-white) 3%, transparent);
+    }
+  }
+
+  @media (hover: hover) {
+    .x-framer-auth-bridge-simulator-button-20:hover {
+      background-color: #ffffff0f;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .x-framer-auth-bridge-simulator-button-20:hover {
+        background-color: color-mix(in oklab, var(--color-white) 6%, transparent);
+      }
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-21 {
+    height: calc(var(--spacing) * 10);
+    width: calc(var(--spacing) * 10);
+    border-radius: var(--radius-lg);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-21 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-21 {
+    background-color: #0006;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-21 {
+      background-color: color-mix(in oklab, var(--color-black) 40%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-21 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+
+  .x-framer-auth-bridge-simulator-image-22 {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+  }
+
+  .x-framer-auth-bridge-simulator-div-23 {
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-white);
+    display: flex;
+  }
+
+  .x-framer-auth-bridge-simulator-span-24 {
+    background-color: #ffffff1a;
+    border-radius: .25rem;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-span-24 {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-span-24 {
+    padding-inline: calc(var(--spacing) * 1.5);
+    padding-block: calc(var(--spacing) * .5);
+    font-family: var(--font-mono);
+    color: var(--color-zinc-300);
+    font-size: 10px;
+  }
+
+  .x-framer-auth-bridge-simulator-p-25 {
+    margin-top: calc(var(--spacing) * .5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--color-zinc-400);
+  }
+
+  .x-framer-auth-bridge-simulator-check-circle2-26 {
+    height: calc(var(--spacing) * 5);
+    width: calc(var(--spacing) * 5);
+    color: #a6ff00;
+    flex-shrink: 0;
+  }
+
+  .x-framer-auth-bridge-simulator-span-27 {
+    padding-inline: calc(var(--spacing) * 1.5);
+    padding-block: calc(var(--spacing) * .5);
+    font-family: var(--font-mono);
+    color: #a6ff00;
+    background-color: oklab(90.8231% -.160193 .187284 / .2);
+    border-radius: .25rem;
+    font-size: 10px;
+  }
+
+  .x-framer-auth-bridge-simulator-div-28 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+
+  .x-framer-auth-bridge-simulator-label-29 {
+    margin-bottom: var(--spacing);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-zinc-400);
+    display: block;
+  }
+
+  .x-framer-auth-bridge-simulator-input-30 {
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff26;
+    width: 100%;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-input-30 {
+      border-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-input-30 {
+    background-color: #0009;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-input-30 {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-input-30 {
+    padding-inline: calc(var(--spacing) * 3.5);
+    padding-block: calc(var(--spacing) * 2.5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: var(--color-white);
+  }
+
+  .x-framer-auth-bridge-simulator-input-30::placeholder {
+    color: var(--color-zinc-500);
+  }
+
+  .x-framer-auth-bridge-simulator-input-30:focus {
+    --tw-outline-style: none;
+    border-color: #a6ff00;
+    outline-style: none;
+  }
+
+  .x-framer-auth-bridge-simulator-button-31 {
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    border-radius: var(--radius-xl);
+    width: 100%;
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3.5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: #070d09;
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, #0000001a), 0 8px 10px -6px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-shadow-color: #a6ff001a;
+    background-color: #a6ff00;
+    display: flex;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-button-31 {
+      --tw-shadow-color: color-mix(in oklab, oklab(90.8231% -.160193 .187284 / .1) var(--tw-shadow-alpha), transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-button-31 {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+
+  @media (hover: hover) {
+    .x-framer-auth-bridge-simulator-button-31:hover {
+      background-color: #b8ff33;
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-play-32 {
+    height: calc(var(--spacing) * 4);
+    width: calc(var(--spacing) * 4);
+    fill: currentColor;
+  }
+
+  .x-framer-auth-bridge-simulator-p-33 {
+    margin-top: calc(var(--spacing) * 3);
+    text-align: center;
+    color: var(--color-zinc-500);
+    font-size: 11px;
+  }
+
+  .x-framer-auth-bridge-simulator-code-34 {
+    color: var(--color-zinc-400);
+  }
+
+  .x-framer-auth-bridge-simulator-div-36 {
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    display: flex;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-36 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-36 {
+    background-color: #0009;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-36 {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-36 {
+    padding: calc(var(--spacing) * 6);
+    --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
+  .x-framer-auth-bridge-simulator-div-37 {
+    margin-bottom: calc(var(--spacing) * 4);
+    border-bottom-style: var(--tw-border-style);
+    border-color: #ffffff1a;
+    border-bottom-width: 1px;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-37 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-37 {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
+
+  .x-framer-auth-bridge-simulator-h3-38 {
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+    color: var(--color-white);
+    text-transform: uppercase;
+    display: flex;
+  }
+
+  .x-framer-auth-bridge-simulator-div-39 {
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    display: flex;
+  }
+
+  .x-framer-auth-bridge-simulator-span-40 {
+    height: calc(var(--spacing) * 2.5);
+    width: calc(var(--spacing) * 2.5);
+    border-radius: 3.40282e38px;
+    display: inline-block;
+  }
+
+  .x-framer-auth-bridge-simulator-span-41 {
+    background-color: #a6ff00;
+  }
+
+  .x-framer-auth-bridge-simulator-span-42 {
+    animation: var(--animate-ping);
+    background-color: var(--color-amber-400);
+  }
+
+  .x-framer-auth-bridge-simulator-span-43 {
+    background-color: var(--color-zinc-600);
+  }
+
+  .x-framer-auth-bridge-simulator-span-44 {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--color-zinc-300);
+    text-transform: capitalize;
+  }
+
+  .x-framer-auth-bridge-simulator-div-45 {
+    padding-block: calc(var(--spacing) * 12);
+    text-align: center;
+    color: var(--color-zinc-500);
+  }
+
+  .x-framer-auth-bridge-simulator-laptop-46 {
+    margin-inline: auto;
+    margin-bottom: calc(var(--spacing) * 3);
+    height: calc(var(--spacing) * 12);
+    width: calc(var(--spacing) * 12);
+    color: var(--color-zinc-400);
+    opacity: .3;
+  }
+
+  .x-framer-auth-bridge-simulator-p-47 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-zinc-400);
+  }
+
+  .x-framer-auth-bridge-simulator-p-48 {
+    margin-inline: auto;
+    margin-top: var(--spacing);
+    max-width: var(--container-sm);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--color-zinc-600);
+  }
+
+  .x-framer-auth-bridge-simulator-div-49 {
+    animation: var(--animate-pulse);
+    padding-block: calc(var(--spacing) * 12);
+    text-align: center;
+    color: var(--color-zinc-300);
+  }
+
+  .x-framer-auth-bridge-simulator-refresh-cw-50 {
+    margin-inline: auto;
+    margin-bottom: calc(var(--spacing) * 3);
+    height: calc(var(--spacing) * 10);
+    width: calc(var(--spacing) * 10);
+    animation: var(--animate-spin);
+    color: var(--color-amber-400);
+  }
+
+  .x-framer-auth-bridge-simulator-p-51 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+  }
+
+  .x-framer-auth-bridge-simulator-code-52 {
+    color: #a6ff00;
+  }
+
+  .x-framer-auth-bridge-simulator-p-53 {
+    margin-top: var(--spacing);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--color-zinc-400);
+  }
+
+  .x-framer-auth-bridge-simulator-div-55 {
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    padding: calc(var(--spacing) * 3.5);
+    background-color: oklab(30.4443% -.0567835 .0225257 / .5);
+    border-width: 1px;
+    border-color: oklab(90.8231% -.160193 .187284 / .3);
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+  }
+
+  .x-framer-auth-bridge-simulator-check-circle2-56 {
+    height: calc(var(--spacing) * 5);
+    width: calc(var(--spacing) * 5);
+    color: #a6ff00;
+  }
+
+  .x-framer-auth-bridge-simulator-div-57 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-white);
+  }
+
+  .x-framer-auth-bridge-simulator-div-58 {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--color-zinc-300);
+  }
+
+  .x-framer-auth-bridge-simulator-span-59 {
+    border-style: var(--tw-border-style);
+    background-color: #0006;
+    border-width: 1px;
+    border-color: oklab(90.8231% -.160193 .187284 / .2);
+    border-radius: .25rem;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-span-59 {
+      background-color: color-mix(in oklab, var(--color-black) 40%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-span-59 {
+    padding-inline: calc(var(--spacing) * 2);
+    padding-block: var(--spacing);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: #a6ff00;
+  }
+
+  .x-framer-auth-bridge-simulator-div-60 {
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-60 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-60 {
+    background-color: #0006;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-60 {
+      background-color: color-mix(in oklab, var(--color-black) 40%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-60 {
+    padding: calc(var(--spacing) * 3.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+
+  .x-framer-auth-bridge-simulator-div-61 {
+    margin-bottom: calc(var(--spacing) * 2);
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+  }
+
+  .x-framer-auth-bridge-simulator-span-62 {
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-zinc-400);
+    display: flex;
+  }
+
+  .x-framer-auth-bridge-simulator-database-63 {
+    height: calc(var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 3.5);
+    color: #3ecf8e;
+  }
+
+  .x-framer-auth-bridge-simulator-span-64 {
+    align-items: center;
+    gap: var(--spacing);
+    color: var(--color-amber-400);
+    display: flex;
+  }
+
+  .x-framer-auth-bridge-simulator-refresh-cw-65 {
+    height: calc(var(--spacing) * 3);
+    width: calc(var(--spacing) * 3);
+    animation: var(--animate-spin);
+  }
+
+  .x-framer-auth-bridge-simulator-span-66 {
+    align-items: center;
+    gap: var(--spacing);
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: #a6ff00;
+    display: flex;
+  }
+
+  .x-framer-auth-bridge-simulator-span-67 {
+    color: var(--color-red-400);
+  }
+
+  .x-framer-auth-bridge-simulator-div-68 {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    color: var(--color-zinc-400);
+    font-size: 11px;
+    overflow: hidden;
+  }
+
+  .x-framer-auth-bridge-simulator-span-69 {
+    color: var(--color-white);
+  }
+
+  .x-framer-auth-bridge-simulator-div-70 {
+    margin-bottom: var(--spacing);
+    font-family: var(--font-mono);
+    color: var(--color-zinc-400);
+    font-size: 11px;
+  }
+
+  .x-framer-auth-bridge-simulator-pre-71 {
+    max-height: calc(var(--spacing) * 48);
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+    overflow-x: auto;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-pre-71 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-pre-71 {
+    background-color: #000c;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-pre-71 {
+      background-color: color-mix(in oklab, var(--color-black) 80%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-pre-71 {
+    padding: calc(var(--spacing) * 3);
+    font-family: var(--font-mono);
+    color: var(--color-zinc-300);
+    font-size: 11px;
+  }
+
+  .x-framer-auth-bridge-simulator-button-72 {
+    margin-top: calc(var(--spacing) * 4);
+    text-align: center;
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--color-zinc-400);
+    text-decoration-line: underline;
+  }
+
+  @media (hover: hover) {
+    .x-framer-auth-bridge-simulator-button-72:hover {
+      color: var(--color-white);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-73 {
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-73 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-73 {
+    background-color: #0009;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-73 {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-73 {
+    padding: calc(var(--spacing) * 6);
+    --tw-backdrop-blur: blur(var(--blur-xl));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
+  @media (min-width: 40rem) {
+    .x-framer-auth-bridge-simulator-div-73 {
+      padding: calc(var(--spacing) * 8);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-74 {
+    margin-bottom: calc(var(--spacing) * 4);
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 4);
+    border-bottom-style: var(--tw-border-style);
+    border-color: #ffffff1a;
+    border-bottom-width: 1px;
+    flex-direction: column;
+    display: flex;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-div-74 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-div-74 {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
+
+  @media (min-width: 40rem) {
+    .x-framer-auth-bridge-simulator-div-74 {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-h3-75 {
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-white);
+    display: flex;
+  }
+
+  .x-framer-auth-bridge-simulator-button-76 {
+    cursor: pointer;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff26;
+    align-self: flex-start;
+    display: flex;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-button-76 {
+      border-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-button-76 {
+    background-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-button-76 {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-button-76 {
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 2);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+
+  @media (hover: hover) {
+    .x-framer-auth-bridge-simulator-button-76:hover {
+      background-color: #ffffff26;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .x-framer-auth-bridge-simulator-button-76:hover {
+        background-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+      }
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .x-framer-auth-bridge-simulator-button-76 {
+      align-self: auto;
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-check-77 {
+    height: calc(var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 3.5);
+    color: #a6ff00;
+  }
+
+  .x-framer-auth-bridge-simulator-pre-78 {
+    max-height: calc(var(--spacing) * 96);
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff1a;
+    overflow-x: auto;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-framer-auth-bridge-simulator-pre-78 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .x-framer-auth-bridge-simulator-pre-78 {
+    padding: calc(var(--spacing) * 4);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    color: var(--color-zinc-300);
+    background-color: #070d09;
+  }
+}

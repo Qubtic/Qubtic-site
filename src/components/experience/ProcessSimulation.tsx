@@ -1,4 +1,5 @@
 'use client';
+import './ProcessSimulation.styles.css';
 
 import * as React from 'react';
 import { Pause, Play } from 'lucide-react';
@@ -101,7 +102,7 @@ function StepScene({ step }: { step: number }) {
   if (step === 1) return <ServiceScene index={1} />;
   const Scene = [Discover, Discover, Build, Launch, Grow][step];
   return (
-    <svg key={step} viewBox="0 0 480 480" role="img" aria-label={`${steps[step].title} stage illustration`} className="absolute inset-0 h-full w-full">
+    <svg key={step} viewBox="0 0 480 480" role="img" aria-label={`${steps[step].title} stage illustration`} className="x-process-simulation-svg-1">
       <Scene />
     </svg>
   );
@@ -118,43 +119,43 @@ export function ProcessSimulation() {
   const running = playing && inView;
 
   return (
-    <section className="px-3 py-3 sm:px-5 sm:py-5">
-      <div ref={ref} className={`relative overflow-hidden rounded-[28px] bg-[#082417] px-5 py-14 text-white sm:rounded-[40px] sm:px-10 md:py-20 ${running ? '' : 'scene-paused'}`}>
-        <div className="mx-auto max-w-7xl">
-          <h2 className="max-w-2xl font-heading text-4xl font-semibold tracking-[-0.05em] sm:text-5xl md:text-6xl">
+    <section className="x-process-simulation-section-2">
+      <div ref={ref} className={`x-process-simulation-div-3 ${running ? '' : 'scene-paused'}`}>
+        <div className="x-process-simulation-div-4">
+          <h2 className="x-process-simulation-h2-5">
             Watch an idea ship.
           </h2>
-          <p className="mt-4 max-w-xl text-sm leading-6 text-white/60">Five stages, from the first conversation to steady growth.</p>
+          <p className="x-process-simulation-p-6">Five stages, from the first conversation to steady growth.</p>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-            <div className="relative aspect-square max-h-[540px] w-full overflow-hidden rounded-[24px] bg-gradient-to-br from-[#164E33] to-[#0A2A1B] sm:aspect-[4/3]">
-              <div className="absolute inset-x-0 bottom-24 top-2">
+          <div className="x-process-simulation-div-7">
+            <div className="x-process-simulation-div-8">
+              <div className="x-process-simulation-div-9">
                 <StepScene step={step} />
               </div>
-              <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-2xl bg-[#06170F]/75 p-3 backdrop-blur-md">
-                <button type="button" onClick={() => setChoice(!playing)} aria-label={playing ? 'Pause walkthrough' : 'Play walkthrough'} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#CCFF00] text-[#082417]">
-                  {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              <div className="x-process-simulation-div-10">
+                <button type="button" onClick={() => setChoice(!playing)} aria-label={playing ? 'Pause walkthrough' : 'Play walkthrough'} className="x-process-simulation-button-11">
+                  {playing ? <Pause className="x-process-simulation-pause-12" /> : <Play className="x-process-simulation-pause-12" />}
                 </button>
-                <QubiFace className="h-9 w-9 shrink-0" />
-                <p className="text-xs leading-5 text-white/85 sm:text-sm">{steps[step].line}</p>
+                <QubiFace className="x-process-simulation-qubi-face-13" />
+                <p className="x-process-simulation-p-14">{steps[step].line}</p>
               </div>
             </div>
 
-            <ol className="flex flex-col justify-center gap-2">
+            <ol className="x-process-simulation-ol-15">
               {steps.map((item, index) => {
                 const active = index === step;
                 return (
                   <li key={item.title}>
-                    <button type="button" onClick={() => setStep(index)} aria-current={active ? 'step' : undefined} className={`w-full rounded-2xl border px-5 py-4 text-left transition-colors ${active ? 'border-white/25 bg-white/10' : 'border-transparent text-white/45 hover:text-white'}`}>
-                      <span className="flex items-baseline gap-4">
-                        <span className="font-mono text-xs">0{index + 1}</span>
-                        <span className="font-heading text-2xl font-semibold tracking-[-0.04em]">{item.title}</span>
+                    <button type="button" onClick={() => setStep(index)} aria-current={active ? 'step' : undefined} className={`x-process-simulation-button-16 ${active ? 'x-process-simulation-button-17' : 'x-process-simulation-button-18'}`}>
+                      <span className="x-process-simulation-span-19">
+                        <span className="x-process-simulation-span-20">0{index + 1}</span>
+                        <span className="x-process-simulation-span-21">{item.title}</span>
                       </span>
-                      <span className="mt-3 block h-1 overflow-hidden rounded-full bg-white/10">
+                      <span className="x-process-simulation-span-22">
                         {active && (
                           <span
                             key={step}
-                            className="scene-progress block h-full origin-left bg-[#CCFF00]"
+                            className="scene-progress x-process-simulation-span-23"
                             style={{ animationDuration: `${STEP_MS}ms` }}
                             onAnimationEnd={() => setStep((current) => (current + 1) % steps.length)}
                           />

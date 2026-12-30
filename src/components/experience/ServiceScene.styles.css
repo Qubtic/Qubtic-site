@@ -1,0 +1,9 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-service-scene-svg-1 {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+}

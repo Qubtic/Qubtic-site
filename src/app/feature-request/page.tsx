@@ -1,4 +1,5 @@
 'use client';
+import './page.styles.css';
 
 import { useState } from 'react';
 import Image from 'next/image';
@@ -112,135 +113,135 @@ export default function FeatureRequestPage() {
   };
 
   return (
-    <div className="pt-32 pb-24 md:pt-36 md:pb-32 relative overflow-hidden">
+    <div className="x-feature-request-page-div-1">
       {/* Ambient background glows */}
-      <div className="pointer-events-none absolute -left-40 top-0 h-[34rem] w-[34rem] rounded-full bg-[#164E33]/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 top-20 h-[34rem] w-[34rem] rounded-full bg-[#CCFF00]/15 blur-[120px]" />
+      <div className="x-feature-request-page-div-2" />
+      <div className="x-feature-request-page-div-3" />
 
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 relative z-10">
+      <div className="x-feature-request-page-div-4">
         
         {/* Breadcrumb Navigation */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#666C64]">
-            <Link href="/" className="hover:text-[#141915] transition-colors">
+        <div className="x-feature-request-page-div-5">
+          <div className="x-feature-request-page-div-6">
+            <Link href="/" className="x-feature-request-page-link-7">
               Home
             </Link>
             <span>/</span>
-            <Link href="/framer/frame-drop" className="hover:text-[#141915] transition-colors">
+            <Link href="/framer/frame-drop" className="x-feature-request-page-link-7">
               Framer
             </Link>
             <span>/</span>
-            <Link href="/framer/frame-drop" className="hover:text-[#141915] transition-colors inline-flex items-center gap-1.5">
+            <Link href="/framer/frame-drop" className="x-feature-request-page-link-8">
               <Image
                 src="/images/brand/frame-drop-icon-transparent.png"
                 alt="Frame Drop"
                 width={14}
                 height={14}
-                className="h-3.5 w-3.5 object-contain"
+                className="x-feature-request-page-image-9"
               />
               <span>Frame Drop</span>
             </Link>
             <span>/</span>
-            <span className="text-[#0C3823] font-bold">Feature Request</span>
+            <span className="x-feature-request-page-span-10">Feature Request</span>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#0C3823]/15 bg-white/80 px-3.5 py-1 text-xs font-semibold text-[#0C3823] shadow-2xs backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-[#CCFF00] animate-pulse" />
+          <div className="x-feature-request-page-div-11">
+            <span className="x-feature-request-page-span-12">
+              <span className="x-feature-request-page-span-13" />
               v0.3.0 Sprint Backlog Open
             </span>
             <Link
               href="/framer/frame-drop/docs"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#141915]/10 bg-white/70 px-3 py-1 text-xs font-medium text-[#141915] hover:bg-white transition-colors"
+              className="x-feature-request-page-link-14"
             >
               <span>Explore 34+ Drops</span>
-              <ChevronRight className="h-3 w-3" />
+              <ChevronRight className="x-feature-request-page-chevron-right-15" />
             </Link>
           </div>
         </div>
 
         {/* Hero Section Header with Showcase Card */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16 lg:mb-20">
-          <div className="lg:col-span-7 flex flex-col items-start">
-            <div className="mb-4 flex items-center justify-start gap-3 select-none">
-              <span className="h-px w-10 bg-[#164E33]/30" />
-              <span className="font-heading text-xs font-bold uppercase tracking-[0.25em] text-[#164E33]">
+        <div className="x-feature-request-page-div-16">
+          <div className="x-feature-request-page-div-17">
+            <div className="x-feature-request-page-div-18">
+              <span className="x-feature-request-page-span-19" />
+              <span className="x-feature-request-page-span-20">
                 FRAME DROP &bull; COMMUNITY ROADMAP &amp; WISHLIST
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-[#141915] font-heading leading-[1.04] mb-6">
-              Request A Feature for <span className="text-[#164E33]">Frame Drop</span>
+            <h1 className="x-feature-request-page-h1-21">
+              Request A Feature for <span className="x-feature-request-page-span-22">Frame Drop</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#666C64] leading-relaxed max-w-2xl">
+            <p className="x-feature-request-page-p-23">
               Have an idea for a high-converting landing section, liquid glass token, or workflow automation for our native Framer plugin? Submit your wishlist below. Our core engineering team reviews every request and prioritizes high-demand drops in our bi-weekly release cycle.
             </p>
 
             {/* Quick Feature Badges */}
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C3823]/5 border border-[#0C3823]/15 px-3 py-1 text-xs font-semibold text-[#0C3823]">
-                <Sparkles className="w-3.5 h-3.5 text-[#0C3823]" />
+            <div className="x-feature-request-page-div-24">
+              <span className="x-feature-request-page-span-25">
+                <Sparkles className="x-feature-request-page-sparkles-26" />
                 100% Native Framer Canvas
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C3823]/5 border border-[#0C3823]/15 px-3 py-1 text-xs font-semibold text-[#0C3823]">
-                <Zap className="w-3.5 h-3.5 text-[#0C3823]" />
+              <span className="x-feature-request-page-span-25">
+                <Zap className="x-feature-request-page-sparkles-26" />
                 Bi-Weekly Release Cadence
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C3823]/5 border border-[#0C3823]/15 px-3 py-1 text-xs font-semibold text-[#0C3823]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#0C3823]" />
+              <span className="x-feature-request-page-span-25">
+                <ShieldCheck className="x-feature-request-page-sparkles-26" />
                 WCAG AA Compliant
               </span>
             </div>
           </div>
 
           {/* Hero Visual Showcase */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[480px] flex items-center justify-center p-2">
+          <div className="x-feature-request-page-div-27">
+            <div className="x-feature-request-page-div-28">
               {/* Soft Ambient Radial Glow behind showcase */}
-              <div className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#0066FF]/15 blur-3xl sm:h-72 sm:w-72" />
-              <div className="pointer-events-none absolute h-48 w-48 rounded-full bg-[#00D2FF]/20 blur-2xl sm:h-56 sm:w-56" />
+              <div className="x-feature-request-page-div-29" />
+              <div className="x-feature-request-page-div-30" />
 
               {/* Showcase Container */}
-              <div className="relative z-10 w-full rounded-[28px] overflow-hidden border border-[#E5E0D8] bg-white shadow-xl flex flex-col">
+              <div className="x-feature-request-page-div-31">
                 {/* Window header */}
-                <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#141915]/10 bg-[#FAF8F5]">
-                  <div className="flex items-center gap-1.5">
-                    <div className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
+                <div className="x-feature-request-page-div-32">
+                  <div className="x-feature-request-page-div-33">
+                    <div className="x-feature-request-page-div-34" />
+                    <div className="x-feature-request-page-div-35" />
+                    <div className="x-feature-request-page-div-36" />
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] font-mono font-medium text-[#141915]">
+                  <div className="x-feature-request-page-div-37">
                     <Image
                       src="/images/brand/frame-drop-icon-transparent.png"
                       alt="Frame Drop"
                       width={14}
                       height={14}
-                      className="h-3.5 w-3.5 object-contain"
+                      className="x-feature-request-page-image-9"
                     />
                     <span>Frame Drop Studio</span>
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#0066FF] bg-[#0066FF]/10 px-2 py-0.5 rounded-full">
+                  <span className="x-feature-request-page-span-38">
                     v0.2.1
                   </span>
                 </div>
 
                 {/* Banner Image */}
-                <div className="relative aspect-[1024/461] w-full bg-[#040D1A] overflow-hidden">
+                <div className="x-feature-request-page-div-39">
                   <Image
                     src="/images/framedrop-banner.png"
                     alt="Frame Drop Framer Plugin by Qubtic"
                     fill
                     priority
-                    className="object-contain object-center"
+                    className="x-feature-request-page-image-40"
                     sizes="(max-width: 768px) 100vw, 480px"
                   />
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="px-4 py-2.5 bg-[#F8F7F2] border-t border-[#E5E0D8] flex items-center justify-between text-xs text-[#666C64]">
+                <div className="x-feature-request-page-div-41">
                   <span>34+ Native Framer Sections</span>
-                  <Link href="/framer/frame-drop" className="text-[#0066FF] font-bold hover:underline inline-flex items-center gap-1">
+                  <Link href="/framer/frame-drop" className="x-feature-request-page-link-42">
                     Explore Studio &rarr;
                   </Link>
                 </div>
@@ -250,33 +251,33 @@ export default function FeatureRequestPage() {
         </div>
 
         {/* Main Grid: Form + Feature Details Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="x-feature-request-page-div-43">
           
           {/* Left Column: Feature Request Form */}
-          <div className="lg:col-span-7 bg-white border border-[#E5E0D8] rounded-[28px] md:rounded-[36px] p-8 sm:p-12 shadow-sm relative z-10">
-            <div className="flex items-center gap-3 mb-8 pb-6 border-b border-[#E5E0D8]">
-              <div className="w-10 h-10 rounded-xl bg-[#164E33]/10 text-[#164E33] flex items-center justify-center shrink-0">
-                <Sparkles className="w-5 h-5" />
+          <div className="x-feature-request-page-div-44">
+            <div className="x-feature-request-page-div-45">
+              <div className="x-feature-request-page-div-46">
+                <Sparkles className="x-feature-request-page-sparkles-47" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-[#141915] font-heading">
+                <h2 className="x-feature-request-page-h2-48">
                   Submit a Component or Feature Wish
                 </h2>
-                <p className="text-xs text-[#666C64]">
+                <p className="x-feature-request-page-p-49">
                   Tell our Framer plugin architects what section layout or tool you need next.
                 </p>
               </div>
             </div>
 
             {submitStatus === 'success' ? (
-              <div className="text-center py-12">
-                <div className="w-16 h-16 rounded-full bg-[#0C3823]/10 text-[#0C3823] flex items-center justify-center mx-auto mb-6">
-                  <CheckCircle2 className="w-8 h-8" />
+              <div className="x-feature-request-page-div-50">
+                <div className="x-feature-request-page-div-51">
+                  <CheckCircle2 className="x-feature-request-page-check-circle2-52" />
                 </div>
-                <h3 className="text-2xl font-bold text-[#141915] font-heading mb-3">
+                <h3 className="x-feature-request-page-h3-53">
                   Feature Request Logged!
                 </h3>
-                <p className="text-[#666C64] max-w-md mx-auto mb-8 text-sm">
+                <p className="x-feature-request-page-p-54">
                   Thank you for contributing to Frame Drop. Your idea has been submitted to the product triage queue. We&apos;ll notify you via email when it enters active development or ships in a release!
                 </p>
                 <Button onClick={() => setSubmitStatus('idle')} variant="dark">
@@ -284,54 +285,54 @@ export default function FeatureRequestPage() {
                 </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={handleSubmit(onSubmit)} className="x-feature-request-page-form-55">
                 {submitStatus === 'error' && (
-                  <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
-                    Failed to submit your request. Please verify your internet connection or email us directly at <a href="mailto:framedrop@qubtic.tech" className="underline font-bold">framedrop@qubtic.tech</a>.
+                  <div className="x-feature-request-page-div-56">
+                    Failed to submit your request. Please verify your internet connection or email us directly at <a href="mailto:framedrop@qubtic.tech" className="x-feature-request-page-a-57">framedrop@qubtic.tech</a>.
                   </div>
                 )}
 
                 {/* Row 1: Name and Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="x-feature-request-page-div-58">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+                    <label className="x-feature-request-page-label-59">
                       Your Name *
                     </label>
                     <input
                       {...register('name')}
                       placeholder="e.g. Alex Morgan"
-                      className="w-full px-4 py-3 rounded-xl bg-[#F8F7F2] border border-[#E5E0D8] text-[#141915] placeholder:text-[#9EA39C] focus:outline-none focus:border-[#0C3823] transition-colors duration-200 text-sm"
+                      className="x-feature-request-page-input-60"
                     />
                     {errors.name && (
-                      <p className="text-red-600 text-xs mt-1">{errors.name.message}</p>
+                      <p className="x-feature-request-page-p-61">{errors.name.message}</p>
                     )}
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+                    <label className="x-feature-request-page-label-59">
                       Framer / Work Email *
                     </label>
                     <input
                       {...register('email')}
                       type="email"
                       placeholder="alex@studio.design"
-                      className="w-full px-4 py-3 rounded-xl bg-[#F8F7F2] border border-[#E5E0D8] text-[#141915] placeholder:text-[#9EA39C] focus:outline-none focus:border-[#0C3823] transition-colors duration-200 text-sm"
+                      className="x-feature-request-page-input-60"
                     />
                     {errors.email && (
-                      <p className="text-red-600 text-xs mt-1">{errors.email.message}</p>
+                      <p className="x-feature-request-page-p-61">{errors.email.message}</p>
                     )}
                   </div>
                 </div>
 
                 {/* Row 2: Studio Name & Feature Category */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="x-feature-request-page-div-58">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+                    <label className="x-feature-request-page-label-59">
                       Studio / Framer Handle (Optional)
                     </label>
                     <input
                       {...register('company')}
                       placeholder="e.g. Acme Agency or @alexdesign"
-                      className="w-full px-4 py-3 rounded-xl bg-[#F8F7F2] border border-[#E5E0D8] text-[#141915] placeholder:text-[#9EA39C] focus:outline-none focus:border-[#0C3823] transition-colors duration-200 text-sm"
+                      className="x-feature-request-page-input-60"
                     />
                   </div>
                   <div>
@@ -352,7 +353,7 @@ export default function FeatureRequestPage() {
                 </div>
 
                 {/* Row 3: Target Use Case & Priority Level */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="x-feature-request-page-div-58">
                   <div>
                     <Controller
                       name="useCase"
@@ -387,44 +388,44 @@ export default function FeatureRequestPage() {
 
                 {/* Row 4: Feature Title */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+                  <label className="x-feature-request-page-label-59">
                     Feature / Component Title *
                   </label>
                   <input
                     {...register('title')}
                     placeholder="e.g. Liquid Glass Interactive Pricing Matrix with Yearly Toggle"
-                    className="w-full px-4 py-3 rounded-xl bg-[#F8F7F2] border border-[#E5E0D8] text-[#141915] placeholder:text-[#9EA39C] focus:outline-none focus:border-[#0C3823] transition-colors duration-200 text-sm font-medium"
+                    className="x-feature-request-page-input-62"
                   />
                   {errors.title && (
-                    <p className="text-red-600 text-xs mt-1">{errors.title.message}</p>
+                    <p className="x-feature-request-page-p-61">{errors.title.message}</p>
                   )}
                 </div>
 
                 {/* Row 5: Detailed Description */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+                  <label className="x-feature-request-page-label-59">
                     Detailed Requirements &amp; Behavior *
                   </label>
                   <textarea
                     {...register('description')}
                     rows={4}
                     placeholder="Describe how you envision this component behaving on the Framer canvas. What layout options or props should be editable? What responsive breakpoints are important?"
-                    className="w-full px-4 py-3 rounded-xl bg-[#F8F7F2] border border-[#E5E0D8] text-[#141915] placeholder:text-[#9EA39C] focus:outline-none focus:border-[#0C3823] transition-colors duration-200 text-sm"
+                    className="x-feature-request-page-input-60"
                   />
                   {errors.description && (
-                    <p className="text-red-600 text-xs mt-1">{errors.description.message}</p>
+                    <p className="x-feature-request-page-p-61">{errors.description.message}</p>
                   )}
                 </div>
 
                 {/* Row 6: Reference Link */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+                  <label className="x-feature-request-page-label-59">
                     Reference URL / Figma Link / Live Preview (Optional)
                   </label>
                   <input
                     {...register('referenceUrl')}
                     placeholder="https://figma.com/... or https://example.com"
-                    className="w-full px-4 py-3 rounded-xl bg-[#F8F7F2] border border-[#E5E0D8] text-[#141915] placeholder:text-[#9EA39C] focus:outline-none focus:border-[#0C3823] transition-colors duration-200 text-sm"
+                    className="x-feature-request-page-input-60"
                   />
                 </div>
 
@@ -434,14 +435,14 @@ export default function FeatureRequestPage() {
                   disabled={isSubmitting}
                   variant="forest"
                   size="lg"
-                  className="w-full justify-center group"
+                  className="group x-feature-request-page-button-63"
                 >
                   {isSubmitting ? (
                     <TechLoader size="inline" text="Submitting Feature Request..." />
                   ) : (
                     <>
                       <span>Submit Feature Request</span>
-                      <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <ArrowUpRight className="x-feature-request-page-arrow-up-right-64" />
                     </>
                   )}
                 </Button>
@@ -450,74 +451,74 @@ export default function FeatureRequestPage() {
           </div>
 
           {/* Right Column: Contact & Roadmap Details Cards */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
+          <div className="x-feature-request-page-div-65">
             
             {/* Dark Forest Card */}
-            <div className="bg-[#0C3823] text-white rounded-[28px] md:rounded-[36px] p-8 sm:p-10 shadow-lg flex flex-col gap-8">
+            <div className="x-feature-request-page-div-66">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#CCFF00] block mb-2">
+                <span className="x-feature-request-page-span-67">
                   DIRECT ENGINEERING LABS
                 </span>
-                <h3 className="text-2xl font-bold font-heading">
+                <h3 className="x-feature-request-page-h3-68">
                   How Feature Requests Work
                 </h3>
               </div>
 
-              <div className="flex flex-col gap-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#CCFF00] shrink-0">
-                    <Layers className="w-5 h-5" />
+              <div className="x-feature-request-page-div-69">
+                <div className="x-feature-request-page-div-70">
+                  <div className="x-feature-request-page-div-71">
+                    <Layers className="x-feature-request-page-sparkles-47" />
                   </div>
                   <div>
-                    <span className="text-xs text-white/60 uppercase tracking-wider block font-medium">
+                    <span className="x-feature-request-page-span-72">
                       1. Weekly Triage
                     </span>
-                    <p className="text-sm text-white/90 leading-relaxed mt-0.5">
+                    <p className="x-feature-request-page-p-73">
                       Our lead Framer architects inspect every submission for canvas safety, responsive fluidity, and reusability.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#CCFF00] shrink-0">
-                    <Zap className="w-5 h-5" />
+                <div className="x-feature-request-page-div-70">
+                  <div className="x-feature-request-page-div-71">
+                    <Zap className="x-feature-request-page-sparkles-47" />
                   </div>
                   <div>
-                    <span className="text-xs text-white/60 uppercase tracking-wider block font-medium">
+                    <span className="x-feature-request-page-span-72">
                       2. Bi-Weekly Release Cadence
                     </span>
-                    <p className="text-sm text-white/90 leading-relaxed mt-0.5">
+                    <p className="x-feature-request-page-p-73">
                       Top-requested components enter rapid prototyping, WCAG AA contrast audits, and deploy directly into the plugin library.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#CCFF00] shrink-0">
-                    <ShieldCheck className="w-5 h-5" />
+                <div className="x-feature-request-page-div-70">
+                  <div className="x-feature-request-page-div-71">
+                    <ShieldCheck className="x-feature-request-page-sparkles-47" />
                   </div>
                   <div>
-                    <span className="text-xs text-white/60 uppercase tracking-wider block font-medium">
+                    <span className="x-feature-request-page-span-72">
                       3. Zero Code Lock-in
                     </span>
-                    <p className="text-sm text-white/90 leading-relaxed mt-0.5">
+                    <p className="x-feature-request-page-p-73">
                       Every dropped section generates clean, native Framer frames with full layer hierarchy and zero external runtime code.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start justify-between gap-4 pt-4 border-t border-white/10">
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#CCFF00] shrink-0">
-                      <Mail className="w-5 h-5" />
+                <div className="x-feature-request-page-div-74">
+                  <div className="x-feature-request-page-div-70">
+                    <div className="x-feature-request-page-div-71">
+                      <Mail className="x-feature-request-page-sparkles-47" />
                     </div>
                     <div>
-                      <span className="text-xs text-white/60 uppercase tracking-wider block font-medium">
+                      <span className="x-feature-request-page-span-72">
                         Plugin Team Direct Line
                       </span>
                       <a
                         href="mailto:framedrop@qubtic.tech"
-                        className="text-base font-semibold text-white hover:text-[#CCFF00] transition-colors"
+                        className="x-feature-request-page-a-75"
                       >
                         framedrop@qubtic.tech
                       </a>
@@ -526,18 +527,18 @@ export default function FeatureRequestPage() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition-colors cursor-pointer text-xs flex items-center gap-1.5"
+                    className="x-feature-request-page-button-76"
                     title="Copy email to clipboard"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#CCFF00]" />
-                        <span className="text-[11px] text-[#CCFF00] font-bold">Copied!</span>
+                        <Check className="x-feature-request-page-check-77" />
+                        <span className="x-feature-request-page-span-78">Copied!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span className="text-[11px]">Copy</span>
+                        <Copy className="x-feature-request-page-copy-79" />
+                        <span className="x-feature-request-page-span-80">Copy</span>
                       </>
                     )}
                   </button>
@@ -546,67 +547,67 @@ export default function FeatureRequestPage() {
             </div>
 
             {/* Live Roadmap Box - Matching the Instant Calendar card on Contact page */}
-            <div className="relative overflow-hidden rounded-[28px] md:rounded-[32px] border border-[#E5E0D8] bg-gradient-to-br from-white via-[#FAF8F5] to-[#F4EFE6] p-7 md:p-8 shadow-md group transition-all duration-300 hover:shadow-xl hover:border-[#164E33]/30 flex flex-col gap-5">
+            <div className="group x-feature-request-page-div-81">
               {/* Subtle Ambient Radial Glow */}
-              <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#164E33]/10 blur-2xl group-hover:bg-[#CCFF00]/20 transition-all duration-500" />
+              <div className="x-feature-request-page-div-82" />
 
-              <div className="flex items-start gap-4 relative z-10">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0C3823] text-[#CCFF00] shadow-[0_8px_20px_rgba(12,56,35,0.25)] shrink-0 transition-transform duration-300 group-hover:scale-105">
-                  <Rocket className="h-6 w-6" />
+              <div className="x-feature-request-page-div-83">
+                <div className="x-feature-request-page-div-84">
+                  <Rocket className="x-feature-request-page-rocket-85" />
                 </div>
-                <div className="flex-1">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0C3823]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0C3823] mb-1.5 font-mono">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#164E33] opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#164E33]" />
+                <div className="x-feature-request-page-div-86">
+                  <div className="x-feature-request-page-div-87">
+                    <span className="x-feature-request-page-span-88">
+                      <span className="x-feature-request-page-span-89" />
+                      <span className="x-feature-request-page-span-90" />
                     </span>
                     <span>LIVE SPRINT &bull; v0.3.0</span>
                   </div>
-                  <h4 className="text-base sm:text-lg font-bold text-[#141915] font-heading tracking-tight">
+                  <h4 className="x-feature-request-page-h4-91">
                     What We&apos;re Building Right Now
                   </h4>
-                  <p className="text-xs sm:text-sm text-[#666C64] leading-relaxed mt-1">
+                  <p className="x-feature-request-page-p-92">
                     Features currently undergoing QA testing for our next major Frame Drop plugin release:
                   </p>
                 </div>
               </div>
 
               {/* Quick Status Pillars */}
-              <div className="grid grid-cols-3 gap-2 py-3 px-3.5 rounded-2xl bg-white/80 border border-[#E5E0D8]/70 text-[11px] font-semibold text-[#0C3823] relative z-10">
-                <div className="flex flex-col items-center text-center">
-                  <span className="text-[#141915] font-bold">3D Shaders</span>
-                  <span className="text-[10px] text-[#164E33] bg-[#164E33]/10 px-1.5 py-0.5 rounded-md mt-0.5">In Testing</span>
+              <div className="x-feature-request-page-div-93">
+                <div className="x-feature-request-page-div-94">
+                  <span className="x-feature-request-page-span-95">3D Shaders</span>
+                  <span className="x-feature-request-page-span-96">In Testing</span>
                 </div>
-                <div className="flex flex-col items-center text-center border-x border-[#E5E0D8]/60">
-                  <span className="text-[#141915] font-bold">CMS Bento</span>
-                  <span className="text-[10px] text-[#0C3823] bg-[#CCFF00]/40 px-1.5 py-0.5 rounded-md mt-0.5 font-bold">In Progress</span>
+                <div className="x-feature-request-page-div-97">
+                  <span className="x-feature-request-page-span-95">CMS Bento</span>
+                  <span className="x-feature-request-page-span-98">In Progress</span>
                 </div>
-                <div className="flex flex-col items-center text-center">
-                  <span className="text-[#141915] font-bold">Crystal Light</span>
-                  <span className="text-[10px] text-[#666C64] bg-[#666C64]/10 px-1.5 py-0.5 rounded-md mt-0.5">Queued</span>
+                <div className="x-feature-request-page-div-94">
+                  <span className="x-feature-request-page-span-95">Crystal Light</span>
+                  <span className="x-feature-request-page-span-99">Queued</span>
                 </div>
               </div>
 
               {/* Action Button */}
               <Link
                 href="/framer/frame-drop/docs"
-                className="group/btn relative z-10 inline-flex items-center justify-center gap-3 w-full rounded-full bg-[#164E33] hover:bg-[#0C3823] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_25px_rgba(22,78,51,0.2)] hover:shadow-[0_14px_30px_rgba(22,78,51,0.3)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+                className="group/btn x-feature-request-page-link-100"
               >
                 <span>Explore Current Component Catalog</span>
-                <ArrowUpRight className="w-4 h-4 text-[#CCFF00] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight className="x-feature-request-page-arrow-up-right-101" />
               </Link>
             </div>
 
             {/* SLA Badge */}
-            <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-[24px] p-5 sm:p-6 flex items-center gap-4 shadow-2xs">
-              <div className="w-11 h-11 rounded-2xl bg-[#0C3823] text-[#CCFF00] flex items-center justify-center font-heading font-black text-sm shrink-0 shadow-sm">
+            <div className="x-feature-request-page-div-102">
+              <div className="x-feature-request-page-div-103">
                 48h
               </div>
               <div>
-                <p className="text-xs sm:text-sm font-bold text-[#141915]">
+                <p className="x-feature-request-page-p-104">
                   Guaranteed Triage Notification
                 </p>
-                <p className="text-xs text-[#666C64] leading-relaxed mt-0.5">
+                <p className="x-feature-request-page-p-105">
                   All submitted feature requests receive a status review and email update within 48 business hours.
                 </p>
               </div>

@@ -1,4 +1,5 @@
 'use client';
+import './InteractiveCostEstimator.styles.css';
 
 import * as React from 'react';
 import { useState } from 'react';
@@ -51,31 +52,31 @@ export default function InteractiveCostEstimator() {
   const highEstimate = Math.round(finalTotal * 1.15);
 
   return (
-    <div className="bg-white border border-[#E5E0D8] rounded-[28px] sm:rounded-[36px] md:rounded-[44px] p-6 sm:p-10 md:p-14 shadow-md">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E5E0D8] mb-10">
+    <div className="x-interactive-cost-estimator-div-1">
+      <div className="x-interactive-cost-estimator-div-2">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0C3823]/10 text-[#0C3823] text-xs font-bold uppercase tracking-wider mb-3">
-            <Calculator className="w-3.5 h-3.5" />
+          <div className="x-interactive-cost-estimator-div-3">
+            <Calculator className="x-interactive-cost-estimator-calculator-4" />
             <span>INSTANT PROJECT SCOPING</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#141915] font-heading">
+          <h2 className="x-interactive-cost-estimator-h2-5">
             Interactive Cost Estimator
           </h2>
         </div>
-        <p className="text-xs sm:text-sm text-[#666C64] max-w-sm">
+        <p className="x-interactive-cost-estimator-p-6">
           Select your requirements below to calculate a transparent ballpark estimate and scope breakdown.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div className="x-interactive-cost-estimator-div-7">
         {/* Left Controls */}
-        <div className="lg:col-span-7 flex flex-col gap-8">
+        <div className="x-interactive-cost-estimator-div-8">
           {/* Step 1: Project Type */}
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-[#141915] block mb-3">
+            <label className="x-interactive-cost-estimator-label-9">
               1. Select Project Type
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="x-interactive-cost-estimator-div-10">
               {(Object.keys(basePrices) as ProjectType[]).map((key) => {
                 const isSelected = projectType === key;
                 return (
@@ -83,16 +84,16 @@ export default function InteractiveCostEstimator() {
                     key={key}
                     type="button"
                     onClick={() => setProjectType(key)}
-                    className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between ${
+                    className={`x-interactive-cost-estimator-button-11 ${
                       isSelected
-                        ? 'border-[#0C3823] bg-[#0C3823]/5 shadow-xs'
-                        : 'border-[#E5E0D8] bg-[#F8F7F2] hover:bg-white hover:border-[#0C3823]/30'
+                        ? 'x-interactive-cost-estimator-button-12'
+                        : 'x-interactive-cost-estimator-button-13'
                     }`}
                   >
-                    <span className="text-sm font-bold text-[#141915] font-heading block mb-1">
+                    <span className="x-interactive-cost-estimator-span-14">
                       {basePrices[key].label}
                     </span>
-                    <span className="text-xs text-[#0C3823] font-semibold">
+                    <span className="x-interactive-cost-estimator-span-15">
                       From ${basePrices[key].base.toLocaleString()} · {basePrices[key].weeks}
                     </span>
                   </button>
@@ -103,10 +104,10 @@ export default function InteractiveCostEstimator() {
 
           {/* Step 2: Add-On Capabilities */}
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-[#141915] block mb-3">
+            <label className="x-interactive-cost-estimator-label-9">
               2. Add Desired Features &amp; Modules
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="x-interactive-cost-estimator-div-10">
               {featureList.map((feat) => {
                 const isChecked = selectedFeatures.includes(feat.id);
                 return (
@@ -114,29 +115,29 @@ export default function InteractiveCostEstimator() {
                     key={feat.id}
                     type="button"
                     onClick={() => toggleFeature(feat.id)}
-                    className={`p-3.5 rounded-xl border text-left transition-all duration-150 cursor-pointer flex items-center justify-between gap-3 ${
+                    className={`x-interactive-cost-estimator-button-16 ${
                       isChecked
-                        ? 'border-[#0C3823] bg-[#0C3823] text-white shadow-xs'
-                        : 'border-[#E5E0D8] bg-white text-[#141915] hover:bg-[#F8F7F2]'
+                        ? 'x-interactive-cost-estimator-button-17'
+                        : 'x-interactive-cost-estimator-button-18'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5">
+                    <div className="x-interactive-cost-estimator-div-19">
                       <div
-                        className={`w-4 h-4 rounded-md flex items-center justify-center border ${
+                        className={`x-interactive-cost-estimator-div-20 ${
                           isChecked
-                            ? 'bg-[#CCFF00] text-[#0C3823] border-transparent'
-                            : 'border-[#D5CEBF] bg-white'
+                            ? 'x-interactive-cost-estimator-div-21'
+                            : 'x-interactive-cost-estimator-div-22'
                         }`}
                       >
-                        {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
+                        {isChecked && <Check className="x-interactive-cost-estimator-check-23" />}
                       </div>
-                      <span className="text-xs font-medium leading-snug">
+                      <span className="x-interactive-cost-estimator-span-24">
                         {feat.label}
                       </span>
                     </div>
                     <span
-                      className={`text-xs font-bold whitespace-nowrap ${
-                        isChecked ? 'text-[#CCFF00]' : 'text-[#0C3823]'
+                      className={`x-interactive-cost-estimator-span-25 ${
+                        isChecked ? 'x-interactive-cost-estimator-span-26' : 'x-interactive-cost-estimator-span-27'
                       }`}
                     >
                       +${feat.price}
@@ -149,44 +150,44 @@ export default function InteractiveCostEstimator() {
 
           {/* Step 3: Delivery Velocity */}
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-[#141915] block mb-3">
+            <label className="x-interactive-cost-estimator-label-9">
               3. Delivery Velocity
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="x-interactive-cost-estimator-div-10">
               <button
                 type="button"
                 onClick={() => setIsRush(false)}
-                className={`p-4 rounded-2xl border text-left cursor-pointer transition-all ${
+                className={`x-interactive-cost-estimator-button-28 ${
                   !isRush
-                    ? 'border-[#0C3823] bg-[#0C3823]/5'
-                    : 'border-[#E5E0D8] bg-[#F8F7F2]'
+                    ? 'x-interactive-cost-estimator-button-29'
+                    : 'x-interactive-cost-estimator-button-30'
                 }`}
               >
-                <span className="text-xs font-bold text-[#141915] uppercase tracking-wider block mb-1">
+                <span className="x-interactive-cost-estimator-span-31">
                   Standard Velocity
                 </span>
-                <span className="text-xs text-[#666C64]">
+                <span className="x-interactive-cost-estimator-span-32">
                   Thorough sprint cycles ({basePrices[projectType].weeks})
                 </span>
               </button>
               <button
                 type="button"
                 onClick={() => setIsRush(true)}
-                className={`p-4 rounded-2xl border text-left cursor-pointer transition-all ${
+                className={`x-interactive-cost-estimator-button-28 ${
                   isRush
-                    ? 'border-[#0C3823] bg-[#0C3823]/5'
-                    : 'border-[#E5E0D8] bg-[#F8F7F2]'
+                    ? 'x-interactive-cost-estimator-button-29'
+                    : 'x-interactive-cost-estimator-button-30'
                 }`}
               >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-bold text-[#141915] uppercase tracking-wider block">
+                <div className="x-interactive-cost-estimator-div-33">
+                  <span className="x-interactive-cost-estimator-span-34">
                     Fast-Track Sprint
                   </span>
-                  <span className="text-[10px] font-bold text-[#0C3823] bg-[#0C3823]/10 px-2 py-0.5 rounded-full">
+                  <span className="x-interactive-cost-estimator-span-35">
                     PRIORITY
                   </span>
                 </div>
-                <span className="text-xs text-[#666C64]">
+                <span className="x-interactive-cost-estimator-span-32">
                   Dedicated double-velocity sprint squads
                 </span>
               </button>
@@ -195,42 +196,42 @@ export default function InteractiveCostEstimator() {
         </div>
 
         {/* Right Summary Card */}
-        <div className="lg:col-span-5 bg-[#0C3823] text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between h-full">
+        <div className="x-interactive-cost-estimator-div-36">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#CCFF00] block mb-2">
+            <span className="x-interactive-cost-estimator-span-37">
               ESTIMATED PROJECT INVESTMENT
             </span>
-            <div className="mb-6">
-              <span className="text-4xl sm:text-5xl font-black font-heading tracking-tight text-white block">
+            <div className="x-interactive-cost-estimator-div-38">
+              <span className="x-interactive-cost-estimator-span-39">
                 ${lowEstimate.toLocaleString()} – ${highEstimate.toLocaleString()}
               </span>
-              <span className="text-xs text-white/70 mt-1 block">
+              <span className="x-interactive-cost-estimator-span-40">
                 Estimated milestone delivery: {isRush ? 'Accelerated Sprint' : basePrices[projectType].weeks}
               </span>
             </div>
 
             {/* Inclusions summary */}
-            <div className="pt-6 border-t border-white/15 space-y-3 mb-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-white/80 block">
+            <div className="x-interactive-cost-estimator-div-41">
+              <span className="x-interactive-cost-estimator-span-42">
                 Included in This Estimate:
               </span>
-              <ul className="space-y-2 text-xs text-white/90">
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#CCFF00]" />
+              <ul className="x-interactive-cost-estimator-ul-43">
+                <li className="x-interactive-cost-estimator-li-44">
+                  <Check className="x-interactive-cost-estimator-check-45" />
                   <span>{basePrices[projectType].label} Core Architecture</span>
                 </li>
                 {selectedFeatures.map((featId) => {
                   const feat = featureList.find((f) => f.id === featId);
                   if (!feat) return null;
                   return (
-                    <li key={featId} className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#CCFF00]" />
+                    <li key={featId} className="x-interactive-cost-estimator-li-44">
+                      <Check className="x-interactive-cost-estimator-check-45" />
                       <span>{feat.label}</span>
                     </li>
                   );
                 })}
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#CCFF00]" />
+                <li className="x-interactive-cost-estimator-li-44">
+                  <Check className="x-interactive-cost-estimator-check-45" />
                   <span>100% Code Ownership &amp; IP Transfer Upon Final Payment</span>
                 </li>
               </ul>
@@ -242,12 +243,12 @@ export default function InteractiveCostEstimator() {
               href={`/contact?service=${encodeURIComponent(basePrices[projectType].label)}`}
               variant="lime"
               size="lg"
-              className="w-full justify-center group"
+              className="group x-interactive-cost-estimator-button-46"
             >
               <span>Book Discovery Call With This Scope</span>
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUpRight className="x-interactive-cost-estimator-arrow-up-right-47" />
             </Button>
-            <p className="text-[11px] text-white/60 text-center mt-3">
+            <p className="x-interactive-cost-estimator-p-48">
               No obligation · Full proposal &amp; timeline returned in 24h
             </p>
           </div>

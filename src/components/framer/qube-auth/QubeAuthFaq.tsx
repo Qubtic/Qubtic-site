@@ -1,4 +1,5 @@
 'use client';
+import './QubeAuthFaq.styles.css';
 
 import * as React from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
@@ -51,7 +52,7 @@ export function QubeAuthFaq() {
         {/* Header */}
         <div className="qube-section-header center">
           <span className="qube-section-tag">
-            <HelpCircle className="w-3.5 h-3.5" />
+            <HelpCircle className="x-qube-auth-faq-help-circle-1" />
             FREQUENTLY ASKED QUESTIONS
           </span>
           <h2 className="qube-section-title">

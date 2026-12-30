@@ -1,4 +1,5 @@
 'use client';
+import './SitePreloader.styles.css';
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -39,7 +40,7 @@ export function SitePreloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.04, filter: 'blur(12px)' }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[999999] pointer-events-auto"
+          className="x-site-preloader-div-1"
         >
           <TechLoader size="fullscreen" text="INITIALIZING QUBTIC STUDIO..." />
         </motion.div>

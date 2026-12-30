@@ -1,3 +1,4 @@
+import './page.styles.css';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -75,96 +76,96 @@ export default function PrivacyPolicyPage() {
   };
 
   return (
-    <div className="pb-24 md:pb-32">
+    <div className="x-privacy-policy-page-div-1">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Hero Header Section with 3D Animated Shield */}
-      <section className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24 bg-[#FAF8F5]">
+      <section className="x-privacy-policy-page-section-2">
         {/* Background Glows */}
-        <div className="pointer-events-none absolute -left-40 top-0 h-[32rem] w-[32rem] rounded-full bg-[#164E33]/10 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-40 top-10 h-[32rem] w-[32rem] rounded-full bg-[#CCFF00]/20 blur-[120px]" />
+        <div className="x-privacy-policy-page-div-3" />
+        <div className="x-privacy-policy-page-div-4" />
 
-        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 relative z-10">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="x-privacy-policy-page-div-5">
+          <div className="x-privacy-policy-page-div-6">
             {/* Left Column: Text & CTAs */}
-            <div className="flex flex-col items-start text-left lg:col-span-6 xl:col-span-6">
+            <div className="x-privacy-policy-page-div-7">
               {/* Watermark Tag */}
-              <div className="mb-6 flex items-center justify-start gap-3 select-none">
-                <span className="h-px w-10 bg-[#164E33]/30" />
-                <span className="font-heading text-xs font-bold uppercase tracking-[0.25em] text-[#164E33]">
+              <div className="x-privacy-policy-page-div-8">
+                <span className="x-privacy-policy-page-span-9" />
+                <span className="x-privacy-policy-page-span-10">
                   DATA GOVERNANCE &amp; PRIVACY
                 </span>
               </div>
 
-              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold uppercase tracking-tight text-[#141915] leading-[1.02] mb-6">
-                Privacy &amp; Data <span className="text-[#164E33]">Protection</span>
+              <h1 className="x-privacy-policy-page-h1-11">
+                Privacy &amp; Data <span className="x-privacy-policy-page-span-12">Protection</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#666C64] leading-relaxed max-w-2xl mb-8">
+              <p className="x-privacy-policy-page-p-13">
                 We are strictly committed to safeguarding your personal data, client project specifications, and proprietary intellectual assets with zero data monetization, strict code isolation, and military-grade AES-256 encryption.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 mb-10">
+              <div className="x-privacy-policy-page-div-14">
                 <a
                   href="#introduction"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#164E33] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(22,78,51,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#0C3823]"
+                  className="group x-privacy-policy-page-a-15"
                 >
                   <span>Read Privacy Policy</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="x-privacy-policy-page-arrow-up-right-16" />
                 </a>
                 <a
                   href="mailto:hello@qubtic.tech?subject=Privacy%20Inquiry"
-                  className="group inline-flex items-center gap-3 rounded-full border border-[#164E33]/25 bg-white px-7 py-3.5 text-sm font-semibold text-[#164E33] transition-all duration-300 hover:-translate-y-1 hover:border-[#164E33] hover:shadow-md"
+                  className="group x-privacy-policy-page-a-17"
                 >
                   <span>Contact Privacy Officer</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="x-privacy-policy-page-arrow-up-right-16" />
                 </a>
               </div>
 
               {/* Quick Metrics & Compliance Pills */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-[#164E33]/15 w-full">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#164E33]/10 text-[#164E33] shrink-0">
-                    <ShieldCheck className="h-4 w-4" />
+              <div className="x-privacy-policy-page-div-18">
+                <div className="x-privacy-policy-page-div-19">
+                  <div className="x-privacy-policy-page-div-20">
+                    <ShieldCheck className="x-privacy-policy-page-shield-check-21" />
                   </div>
                   <div>
-                    <p className="font-heading text-lg font-bold text-[#141915] leading-none">GDPR / CCPA</p>
-                    <p className="text-[11px] text-[#666C64] mt-0.5">Compliant</p>
+                    <p className="x-privacy-policy-page-p-22">GDPR / CCPA</p>
+                    <p className="x-privacy-policy-page-p-23">Compliant</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#164E33]/10 text-[#164E33] shrink-0">
-                    <Lock className="h-4 w-4" />
+                <div className="x-privacy-policy-page-div-19">
+                  <div className="x-privacy-policy-page-div-20">
+                    <Lock className="x-privacy-policy-page-shield-check-21" />
                   </div>
                   <div>
-                    <p className="font-heading text-lg font-bold text-[#141915] leading-none">AES-256</p>
-                    <p className="text-[11px] text-[#666C64] mt-0.5">Data Encryption</p>
+                    <p className="x-privacy-policy-page-p-22">AES-256</p>
+                    <p className="x-privacy-policy-page-p-23">Data Encryption</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5 col-span-2 sm:col-span-1">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#164E33]/10 text-[#164E33] shrink-0">
-                    <CheckCircle2 className="h-4 w-4" />
+                <div className="x-privacy-policy-page-div-24">
+                  <div className="x-privacy-policy-page-div-20">
+                    <CheckCircle2 className="x-privacy-policy-page-shield-check-21" />
                   </div>
                   <div>
-                    <p className="font-heading text-lg font-bold text-[#141915] leading-none">100%</p>
-                    <p className="text-[11px] text-[#666C64] mt-0.5">Code Isolation</p>
+                    <p className="x-privacy-policy-page-p-22">100%</p>
+                    <p className="x-privacy-policy-page-p-23">Code Isolation</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Right Column: 3D Animated Shield Graphic with glowing effects and badges */}
-            <div className="relative flex items-center justify-center lg:col-span-6 xl:col-span-6">
-              <div className="relative w-full max-w-[560px] aspect-[4/3] flex items-center justify-center">
+            <div className="x-privacy-policy-page-div-25">
+              <div className="x-privacy-policy-page-div-26">
                 {/* Ambient Radial Glows behind Shield */}
-                <div className="pointer-events-none absolute h-72 w-72 rounded-full bg-[#164E33]/20 blur-3xl sm:h-96 sm:w-96" />
-                <div className="pointer-events-none absolute h-60 w-60 rounded-full bg-[#CCFF00]/25 blur-2xl sm:h-80 sm:w-80" />
+                <div className="x-privacy-policy-page-div-27" />
+                <div className="x-privacy-policy-page-div-28" />
 
                 {/* 3D Animated Shield Graphic */}
-                <div className="relative z-10 w-full h-full flex items-center justify-center">
+                <div className="x-privacy-policy-page-div-29">
                   <Image
                     src="/images/3d-casual-life-shield-with-lock.gif"
                     alt="Qubtic Privacy and Security Shield"
@@ -172,19 +173,19 @@ export default function PrivacyPolicyPage() {
                     height={500}
                     unoptimized
                     priority
-                    className="object-contain max-h-[440px] drop-shadow-[0_20px_45px_rgba(22,78,51,0.22)]"
+                    className="x-privacy-policy-page-image-30"
                   />
                 </div>
 
                 {/* Glassmorphism Badge 1 - Top Right */}
-                <div className="absolute top-4 right-2 sm:right-6 z-20 hidden sm:flex items-center gap-2.5 rounded-full border border-white/60 bg-white/80 px-4 py-2 text-xs font-semibold text-[#164E33] shadow-lg backdrop-blur-md">
-                  <span className="h-2 w-2 rounded-full bg-[#CCFF00] shadow-[0_0_0_3px_rgba(204,255,0,0.4)]" />
+                <div className="x-privacy-policy-page-div-31">
+                  <span className="x-privacy-policy-page-span-32" />
                   AES-256 Vault Encryption
                 </div>
 
                 {/* Glassmorphism Badge 2 - Bottom Left */}
-                <div className="absolute bottom-6 left-2 sm:left-6 z-20 hidden sm:flex items-center gap-2.5 rounded-full border border-white/60 bg-white/80 px-4 py-2 text-xs font-semibold text-[#164E33] shadow-lg backdrop-blur-md">
-                  <KeyRound className="h-3.5 w-3.5 text-[#164E33]" />
+                <div className="x-privacy-policy-page-div-33">
+                  <KeyRound className="x-privacy-policy-page-key-round-34" />
                   Zero Data Selling Guaranteed
                 </div>
               </div>
@@ -194,113 +195,113 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* Main Content Area */}
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-12 md:pt-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div className="x-privacy-policy-page-div-35">
+        <div className="x-privacy-policy-page-div-36">
           
           {/* Sticky Table of Contents & Quick Summary Sidebar */}
-          <aside className="lg:col-span-4 sticky top-28 hidden lg:flex flex-col gap-6">
+          <aside className="x-privacy-policy-page-aside-37">
             {/* Quick Navigation Card */}
-            <div className="bg-white border border-[#E5E0D8] rounded-[28px] p-6 shadow-sm">
-              <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-[#E5E0D8]">
-                <FileText className="w-4 h-4 text-[#164E33]" />
-                <h2 className="text-xs font-bold uppercase tracking-wider text-[#141915]">
+            <div className="x-privacy-policy-page-div-38">
+              <div className="x-privacy-policy-page-div-39">
+                <FileText className="x-privacy-policy-page-file-text-40" />
+                <h2 className="x-privacy-policy-page-h2-41">
                   Policy Table of Contents
                 </h2>
               </div>
 
-              <nav className="flex flex-col space-y-1 text-[13px] sm:text-sm font-medium max-h-[50vh] overflow-y-auto pr-1 no-scrollbar">
+              <nav className="no-scrollbar x-privacy-policy-page-nav-42">
                 {sections.map((section) => (
                   <a
                     key={section.id}
                     href={`#${section.id}`}
-                    className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-[#4A5046] hover:text-[#0C3823] hover:bg-[#F0EDE5] transition-all"
+                    className="x-privacy-policy-page-a-43"
                   >
-                    <section.icon className="w-4 h-4 text-[#164E33] shrink-0" />
-                    <span className="truncate">{section.title}</span>
+                    <section.icon className="x-privacy-policy-page-section-icon-44" />
+                    <span className="x-privacy-policy-page-span-45">{section.title}</span>
                   </a>
                 ))}
               </nav>
             </div>
 
             {/* Privacy Pillars Summary Box */}
-            <div className="bg-[#164E33] text-white rounded-[28px] p-6 shadow-md">
-              <div className="flex items-center gap-2 mb-3">
-                <Sparkles className="w-4 h-4 text-[#CCFF00]" />
-                <h3 className="text-sm font-bold uppercase font-heading text-[#CCFF00]">
+            <div className="x-privacy-policy-page-div-46">
+              <div className="x-privacy-policy-page-div-47">
+                <Sparkles className="x-privacy-policy-page-sparkles-48" />
+                <h3 className="x-privacy-policy-page-h3-49">
                   Our Privacy Creed
                 </h3>
               </div>
-              <ul className="space-y-3 text-xs sm:text-sm text-white/90 leading-relaxed">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#CCFF00] shrink-0 mt-0.5" />
+              <ul className="x-privacy-policy-page-ul-50">
+                <li className="x-privacy-policy-page-li-51">
+                  <CheckCircle2 className="x-privacy-policy-page-check-circle2-52" />
                   <span><strong>Zero Data Monetization:</strong> We never sell, rent, or trade client information or leads.</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#CCFF00] shrink-0 mt-0.5" />
+                <li className="x-privacy-policy-page-li-51">
+                  <CheckCircle2 className="x-privacy-policy-page-check-circle2-52" />
                   <span><strong>Encrypted In-Transit &amp; At-Rest:</strong> AES-256 and TLS 1.3 encryption across all database records.</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#CCFF00] shrink-0 mt-0.5" />
+                <li className="x-privacy-policy-page-li-51">
+                  <CheckCircle2 className="x-privacy-policy-page-check-circle2-52" />
                   <span><strong>Instant Deletion on Demand:</strong> Full GDPR Right to be Forgotten within 48 hours of request.</span>
                 </li>
               </ul>
             </div>
 
             {/* Privacy Officer Contact */}
-            <div className="bg-[#F8F6F0] border border-[#E5E0D8] rounded-[28px] p-6 text-center">
-              <h3 className="text-sm font-bold uppercase text-[#141915] mb-2">Have Data Inquiries?</h3>
-              <p className="text-xs sm:text-sm text-[#666C64] mb-4">Contact our designated Data Protection Officer directly regarding data access, rectification, or NDA compliance.</p>
+            <div className="x-privacy-policy-page-div-53">
+              <h3 className="x-privacy-policy-page-h3-54">Have Data Inquiries?</h3>
+              <p className="x-privacy-policy-page-p-55">Contact our designated Data Protection Officer directly regarding data access, rectification, or NDA compliance.</p>
               <a 
                 href="mailto:hello@qubtic.tech?subject=Privacy%20Data%20Request"
-                className="inline-flex items-center justify-center gap-2 w-full rounded-full bg-[#164E33] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0C3823] transition-colors"
+                className="x-privacy-policy-page-a-56"
               >
                 <span>Email Privacy Officer</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="x-privacy-policy-page-arrow-up-right-57" />
               </a>
             </div>
           </aside>
 
           {/* Policy Sections Document Body */}
-          <main className="lg:col-span-8 bg-white border border-[#E5E0D8] rounded-[28px] md:rounded-[36px] p-6 sm:p-10 md:p-14 shadow-sm space-y-12 text-[#141915]">
+          <main className="x-privacy-policy-page-main-58">
             
             {/* Notice Callout */}
-            <div className="rounded-2xl border border-[#E5E0D8] bg-[#FAF8F5] p-6 text-[15px] sm:text-base leading-relaxed text-[#333830]">
-              <p className="font-bold text-[#0C3823] mb-1.5 text-base sm:text-lg">Executive Summary:</p>
+            <div className="x-privacy-policy-page-div-59">
+              <p className="x-privacy-policy-page-p-60">Executive Summary:</p>
               Qubtic values transparency and respect for user privacy. This policy articulates exactly what data we collect, how it is secured, and how you can exercise full control over your personal records under international data protection laws.
             </div>
 
             {/* Section 1 */}
-            <section id="introduction" className="scroll-mt-32 space-y-4 pt-2 border-t border-[#E5E0D8] first:border-none first:pt-0">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="introduction" className="x-privacy-policy-page-section-61">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   01
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Introduction &amp; Global Privacy Commitment
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-privacy-policy-page-p-65">
                 Welcome to <strong>Qubtic Digital Product Studio</strong> (&ldquo;Qubtic&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;). We specialize in custom web development, SaaS product engineering, Shopify ecosystem engineering, and Framer development.
               </p>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
-                We operate with the highest ethical data standards, implementing Privacy by Design across our website (<a href="https://qubtic.tech" className="text-[#0C3823] font-semibold underline">qubtic.tech</a>), custom software client portals, inquiry forms, and server infrastructures.
+              <p className="x-privacy-policy-page-p-65">
+                We operate with the highest ethical data standards, implementing Privacy by Design across our website (<a href="https://qubtic.tech" className="x-privacy-policy-page-a-66">qubtic.tech</a>), custom software client portals, inquiry forms, and server infrastructures.
               </p>
             </section>
 
             {/* Section 2 */}
-            <section id="regulations-scope" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="regulations-scope" className="x-privacy-policy-page-section-67">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   02
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Scope &amp; Applicable Data Regulations
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-privacy-policy-page-p-65">
                 This Privacy Policy applies to all interactions with Qubtic, including our public website, client onboarding workflows, and inquiry submissions. Our operations strictly comply with:
               </p>
-              <ul className="list-disc pl-6 text-[15px] sm:text-base text-[#4A5046] space-y-2.5 leading-[1.75]">
+              <ul className="x-privacy-policy-page-ul-68">
                 <li><strong>General Data Protection Regulation (EU/UK GDPR):</strong> European and British data subject protection.</li>
                 <li><strong>California Consumer Privacy Act &amp; CPRA:</strong> Privacy rights for California residents.</li>
                 <li><strong>Personal Data Protection Acts (PDPA):</strong> Asia-Pacific and Commonwealth standards.</li>
@@ -308,31 +309,31 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Section 3 */}
-            <section id="data-collection" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="data-collection" className="x-privacy-policy-page-section-67">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   03
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Categories of Information We Collect
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-privacy-policy-page-p-65">
                 We only collect data strictly necessary to scope, engineer, and deliver high-performance software systems.
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl p-6">
-                  <h4 className="font-bold text-[#0C3823] mb-2.5 text-sm sm:text-base">Directly Provided Information:</h4>
-                  <ul className="text-xs sm:text-sm text-[#4A5046] space-y-2 list-disc pl-4 leading-relaxed">
+              <div className="x-privacy-policy-page-div-69">
+                <div className="x-privacy-policy-page-div-70">
+                  <h4 className="x-privacy-policy-page-h4-71">Directly Provided Information:</h4>
+                  <ul className="x-privacy-policy-page-ul-72">
                     <li>Full Name &amp; Work Email Address</li>
                     <li>Company / Organization Name</li>
                     <li>Project Scope, Target Timeline &amp; Budget Range</li>
                     <li>Technical Specs &amp; RFP Documentation</li>
                   </ul>
                 </div>
-                <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl p-6">
-                  <h4 className="font-bold text-[#0C3823] mb-2.5 text-sm sm:text-base">Automated Technical Telemetry:</h4>
-                  <ul className="text-xs sm:text-sm text-[#4A5046] space-y-2 list-disc pl-4 leading-relaxed">
+                <div className="x-privacy-policy-page-div-70">
+                  <h4 className="x-privacy-policy-page-h4-71">Automated Technical Telemetry:</h4>
+                  <ul className="x-privacy-policy-page-ul-72">
                     <li>IP Address &amp; Approximate Geographic Region</li>
                     <li>Browser Engine, Device Type &amp; OS Version</li>
                     <li>Page Load Times &amp; Interaction Telemetry</li>
@@ -343,19 +344,19 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Section 4 */}
-            <section id="lawful-basis" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="lawful-basis" className="x-privacy-policy-page-section-67">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   04
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Lawful Basis for Data Processing
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-privacy-policy-page-p-65">
                 Under GDPR Article 6, we process personal information pursuant to the following legal grounds:
               </p>
-              <ul className="list-disc pl-6 text-[15px] sm:text-base text-[#4A5046] space-y-2.5 leading-[1.75]">
+              <ul className="x-privacy-policy-page-ul-68">
                 <li><strong>Contractual Performance:</strong> Processing required to prepare estimates, execute Statements of Work, and deliver engineered code.</li>
                 <li><strong>Explicit Consent:</strong> Provided when you submit an inquiry form or subscribe to architectural updates.</li>
                 <li><strong>Legitimate Interests:</strong> Protecting our infrastructure against malicious attacks and maintaining site speed.</li>
@@ -363,79 +364,79 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Section 5 */}
-            <section id="usage-purposes" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="usage-purposes" className="x-privacy-policy-page-section-67">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   05
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Purpose of Data Processing
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-privacy-policy-page-p-65">
                 We use collected information exclusively to:
               </p>
-              <ul className="list-disc pl-6 text-[15px] sm:text-base text-[#4A5046] space-y-2.5 leading-[1.75]">
+              <ul className="x-privacy-policy-page-ul-68">
                 <li>Conduct architectural discovery sessions and deliver commercial proposals.</li>
                 <li>Fulfill agreed milestones, code releases, and software deployments.</li>
                 <li>Send automated project confirmations via Mailgun SMTP.</li>
                 <li>Optimize website performance and prevent automated spam submissions.</li>
               </ul>
-              <p className="text-[15px] sm:text-base font-semibold text-[#0C3823]">
+              <p className="x-privacy-policy-page-p-73">
                 We do not sell, rent, monetize, or disclose your personal data to third-party advertisers.
               </p>
             </section>
 
             {/* Section 6 */}
-            <section id="cookies-analytics" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="cookies-analytics" className="x-privacy-policy-page-section-67">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   06
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Cookies, Telemetry &amp; Tracking Policies
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-privacy-policy-page-p-65">
                 Our site uses strictly necessary session tokens (such as encrypted admin session cookies) and anonymous performance telemetry. We do not employ intrusive behavioral tracking or third-party ad retargeting pixels. You can configure your browser to reject cookies without losing access to our public portfolio.
               </p>
             </section>
 
             {/* Section 7 */}
-            <section id="client-confidentiality" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="client-confidentiality" className="x-privacy-policy-page-section-67">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   07
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Client Confidentiality &amp; Source Code Isolation
                 </h2>
               </div>
-              <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl p-6 text-[15px] sm:text-base space-y-2.5">
-                <p className="font-bold text-[#0C3823] flex items-center gap-2 text-base sm:text-lg">
-                  <KeyRound className="w-5 h-5 text-[#164E33]" />
+              <div className="x-privacy-policy-page-div-74">
+                <p className="x-privacy-policy-page-p-75">
+                  <KeyRound className="x-privacy-policy-page-key-round-76" />
                   Code Isolation Guarantee:
                 </p>
-                <p className="text-[#4A5046] leading-[1.75]">
+                <p className="x-privacy-policy-page-p-77">
                   All client codebases, database models, credentials, and API tokens are strictly isolated in dedicated private environments. We never cross-train models or share code logic across client boundaries.
                 </p>
               </div>
             </section>
 
             {/* Section 8 */}
-            <section id="third-party-processors" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="third-party-processors" className="x-privacy-policy-page-section-67">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   08
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Subprocessors &amp; Cloud Infrastructure
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-privacy-policy-page-p-65">
                 We partner only with industry-leading, SOC2 Type II and ISO 27001 certified cloud infrastructure providers:
               </p>
-              <ul className="list-disc pl-6 text-[15px] sm:text-base text-[#4A5046] space-y-2.5 leading-[1.75]">
+              <ul className="x-privacy-policy-page-ul-68">
                 <li><strong>Supabase:</strong> Managed PostgreSQL storage with encryption at rest and Row-Level Security.</li>
                 <li><strong>Vercel Inc.:</strong> Global edge hosting with automated DDoS mitigation and SSL termination.</li>
                 <li><strong>Cloudinary:</strong> Secure cloud media asset storage with CDN delivery.</li>
@@ -444,91 +445,91 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Section 9 */}
-            <section id="data-transfers-security" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="data-transfers-security" className="x-privacy-policy-page-section-67">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   09
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Data Security &amp; Encryption Standards
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-privacy-policy-page-p-65">
                 We enforce multi-tiered defense protocols, including 256-bit AES database encryption, TLS 1.3 cryptographic protocols for data in transit, strict RBAC permissions, and continuous automated vulnerability monitoring.
               </p>
             </section>
 
             {/* Section 10 */}
-            <section id="retention-purging" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="retention-purging" className="x-privacy-policy-page-section-67">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   10
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Data Retention &amp; Automatic Purging
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-privacy-policy-page-p-65">
                 We retain client project records only for the duration of the engagement plus statutory tax and accounting retention requirements (typically 3 years). Inquiries that do not materialize into projects are automatically purged after twelve (12) months.
               </p>
             </section>
 
             {/* Section 11 */}
-            <section id="user-rights" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="user-rights" className="x-privacy-policy-page-section-67">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   11
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Your Privacy Rights &amp; Data Portability
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-privacy-policy-page-p-65">
                 Regardless of your geographic location, you enjoy full sovereignty over your personal data:
               </p>
-              <ul className="list-disc pl-6 text-[15px] sm:text-base text-[#4A5046] space-y-2.5 leading-[1.75]">
+              <ul className="x-privacy-policy-page-ul-68">
                 <li><strong>Right of Access:</strong> Request a complete machine-readable copy of your personal data.</li>
                 <li><strong>Right to Rectification:</strong> Correct any inaccurate or incomplete records.</li>
                 <li><strong>Right to Erasure (&ldquo;Right to be Forgotten&rdquo;):</strong> Request permanent deletion of all records.</li>
                 <li><strong>Right to Restrict Processing:</strong> Limit how we process your information.</li>
               </ul>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
-                To exercise any of these rights, email our Data Protection Lead at <a href="mailto:hello@qubtic.tech" className="text-[#0C3823] font-semibold underline">hello@qubtic.tech</a>. We respond to all verified requests within forty-eight (48) hours without fee.
+              <p className="x-privacy-policy-page-p-65">
+                To exercise any of these rights, email our Data Protection Lead at <a href="mailto:hello@qubtic.tech" className="x-privacy-policy-page-a-66">hello@qubtic.tech</a>. We respond to all verified requests within forty-eight (48) hours without fee.
               </p>
             </section>
 
             {/* Section 12 */}
-            <section id="children-privacy" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="children-privacy" className="x-privacy-policy-page-section-67">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   12
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Protection of Minors
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-privacy-policy-page-p-65">
                 Our services and commercial products are strictly aimed at businesses, founders, and professionals aged 18 and older. We do not knowingly solicit or collect data from individuals under 16 years of age.
               </p>
             </section>
 
             {/* Section 13 */}
-            <section id="contact-dpo" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="contact-dpo" className="x-privacy-policy-page-section-67">
+              <div className="x-privacy-policy-page-div-62">
+                <span className="x-privacy-policy-page-span-63">
                   13
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-privacy-policy-page-h2-64">
                   Policy Updates &amp; Privacy Officer Contact
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-privacy-policy-page-p-65">
                 We may revise this Privacy Policy periodically to reflect evolving privacy regulations or technological enhancements. Updated versions will be published with a revised timestamp.
               </p>
-              <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl p-6 text-[15px] sm:text-base space-y-1.5">
-                <p className="font-bold text-[#141915] mb-1">Data Protection Officer &amp; Privacy Team:</p>
-                <p className="text-[#4A5046]">Email: <a href="mailto:hello@qubtic.tech" className="text-[#0C3823] font-semibold underline">hello@qubtic.tech</a></p>
-                <p className="text-[#4A5046]">Direct Contact Portal: <Link href="/contact" className="text-[#0C3823] font-semibold underline">qubtic.tech/contact</Link></p>
+              <div className="x-privacy-policy-page-div-78">
+                <p className="x-privacy-policy-page-p-79">Data Protection Officer &amp; Privacy Team:</p>
+                <p className="x-privacy-policy-page-p-80">Email: <a href="mailto:hello@qubtic.tech" className="x-privacy-policy-page-a-66">hello@qubtic.tech</a></p>
+                <p className="x-privacy-policy-page-p-80">Direct Contact Portal: <Link href="/contact" className="x-privacy-policy-page-a-66">qubtic.tech/contact</Link></p>
               </div>
             </section>
 
@@ -536,19 +537,19 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Bottom CTA Block */}
-        <div className="mt-16 bg-[#0C3823] text-white rounded-[28px] md:rounded-[36px] p-10 sm:p-14 text-center shadow-xl">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase font-heading mb-4">
+        <div className="x-privacy-policy-page-div-81">
+          <h2 className="x-privacy-policy-page-h2-82">
             Security &amp; Confidentiality are at Our Core
           </h2>
-          <p className="text-white/80 max-w-xl mx-auto mb-8 text-base sm:text-lg leading-relaxed">
+          <p className="x-privacy-policy-page-p-83">
             Ready to engineer scalable, high-performance software under world-class confidentiality standards?
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Button href="/contact" variant="primary" size="lg" className="bg-[#CCFF00] text-[#0C3823] hover:bg-white">
+          <div className="x-privacy-policy-page-div-84">
+            <Button href="/contact" variant="primary" size="lg" className="x-privacy-policy-page-button-85">
               <span>Start a Project</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="x-privacy-policy-page-arrow-up-right-86" />
             </Button>
-            <Button href="/services" variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-[#0C3823]">
+            <Button href="/services" variant="outline" size="lg" className="x-privacy-policy-page-button-87">
               <span>Explore Engineering Services</span>
             </Button>
           </div>

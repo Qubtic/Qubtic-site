@@ -1,3 +1,4 @@
+import './ServiceScene.styles.css';
 /**
  * Looping illustrations for the home page services, drawn in SVG and animated with
  * CSS (see experience.css). The order matches the list in ServicesOverview.
@@ -181,7 +182,7 @@ const scenes = [
 export function ServiceScene({ index }: { index: number }) {
   const { Scene, label } = scenes[index] ?? scenes[0];
   return (
-    <svg key={index} viewBox="0 0 480 480" role="img" aria-label={label} className="absolute inset-0 h-full w-full">
+    <svg key={index} viewBox="0 0 480 480" role="img" aria-label={label} className="x-service-scene-svg-1">
       <Scene />
     </svg>
   );

@@ -1,3 +1,4 @@
+import './page.styles.css';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -33,41 +34,41 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const relatedPosts = blogPosts.filter((p) => p.slug !== slug).slice(0, 2);
 
   return (
-    <div className="pt-28 pb-24 md:pt-36 md:pb-32">
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+    <div className="x-blog-slug-page-div-1">
+      <div className="x-blog-slug-page-div-2">
         
         {/* Navigation Breadcrumb */}
-        <div className="mb-8">
+        <div className="x-blog-slug-page-div-3">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0C3823] hover:text-[#164E33] transition-colors"
+            className="x-blog-slug-page-link-4"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="x-blog-slug-page-arrow-left-5" />
             <span>Back to Insights</span>
           </Link>
         </div>
 
         {/* Article Header */}
-        <div className="max-w-4xl mx-auto text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0C3823]/5 border border-[#0C3823]/10 text-xs font-bold uppercase tracking-wider text-[#0C3823] mb-6">
+        <div className="x-blog-slug-page-div-6">
+          <div className="x-blog-slug-page-div-7">
             {post.category}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight text-[#141915] font-heading leading-tight mb-6">
+          <h1 className="x-blog-slug-page-h1-8">
             {post.title}
           </h1>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-[#666C64] font-medium">
-            <div className="flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-[#0C3823]" />
+          <div className="x-blog-slug-page-div-9">
+            <div className="x-blog-slug-page-div-10">
+              <Calendar className="x-blog-slug-page-calendar-11" />
               <span>{post.date}</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-[#0C3823]" />
+            <div className="x-blog-slug-page-div-10">
+              <Clock className="x-blog-slug-page-calendar-11" />
               <span>{post.readingTime}</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <User className="w-4 h-4 text-[#0C3823]" />
+            <div className="x-blog-slug-page-div-10">
+              <User className="x-blog-slug-page-calendar-11" />
               <span>{post.author || 'qubtic Team'}</span>
             </div>
           </div>
@@ -75,26 +76,26 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         {/* Featured Image */}
         {post.image && (
-          <div className="max-w-4xl mx-auto mb-12 rounded-[28px] overflow-hidden aspect-[16/9] relative border border-[#E5E0D8] shadow-lg">
+          <div className="x-blog-slug-page-div-12">
             <Image
               src={post.image}
               alt={post.title}
               fill
-              className="object-cover"
+              className="x-blog-slug-page-image-13"
               priority
             />
           </div>
         )}
 
         {/* Content Body */}
-        <div className="max-w-3xl mx-auto">
-          <div className="text-lg text-[#666C64] leading-relaxed mb-8 font-medium border-l-2 border-[#0C3823] pl-6 italic">
+        <div className="x-blog-slug-page-div-14">
+          <div className="x-blog-slug-page-div-15">
             {post.excerpt}
           </div>
 
-          <div className="prose prose-lg max-w-none text-[#141915] space-y-6 leading-relaxed">
+          <div className="prose prose-lg x-blog-slug-page-div-16">
             {post.content ? (
-              <div className="whitespace-pre-line text-base sm:text-lg text-[#333]">
+              <div className="x-blog-slug-page-div-17">
                 {post.content}
               </div>
             ) : (
@@ -107,17 +108,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
 
           {/* Share Section */}
-          <div className="mt-12 pt-8 border-t border-[#E5E0D8] flex items-center justify-between">
-            <span className="text-sm font-bold uppercase tracking-wider text-[#141915]">
+          <div className="x-blog-slug-page-div-18">
+            <span className="x-blog-slug-page-span-19">
               Share this Insight
             </span>
-            <div className="flex items-center gap-3">
+            <div className="x-blog-slug-page-div-20">
               <button
                 type="button"
-                className="p-2.5 rounded-full bg-white border border-[#E5E0D8] text-[#0C3823] hover:bg-[#0C3823] hover:text-white transition-colors"
+                className="x-blog-slug-page-button-21"
                 title="Share Article"
               >
-                <Share2 className="w-4 h-4" />
+                <Share2 className="x-blog-slug-page-arrow-left-5" />
               </button>
             </div>
           </div>
@@ -125,31 +126,31 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         {/* Related Articles */}
         {relatedPosts.length > 0 && (
-          <div className="max-w-5xl mx-auto mt-20 pt-16 border-t border-[#E5E0D8]">
-            <h3 className="text-2xl font-bold uppercase font-heading text-[#141915] mb-8 text-center">
+          <div className="x-blog-slug-page-div-22">
+            <h3 className="x-blog-slug-page-h3-23">
               Related Perspectives
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="x-blog-slug-page-div-24">
               {relatedPosts.map((rPost) => (
                 <Link
                   key={rPost.slug}
                   href={`/blog/${rPost.slug}`}
-                  className="group bg-white border border-[#E5E0D8] rounded-[24px] p-6 hover:shadow-xl hover:border-[#0C3823]/30 transition-all duration-300 flex flex-col justify-between"
+                  className="group x-blog-slug-page-link-25"
                 >
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#0C3823] block mb-2">
+                    <span className="x-blog-slug-page-span-26">
                       {rPost.category}
                     </span>
-                    <h4 className="text-xl font-bold uppercase font-heading text-[#141915] group-hover:text-[#0C3823] transition-colors mb-3 leading-snug">
+                    <h4 className="x-blog-slug-page-h4-27">
                       {rPost.title}
                     </h4>
-                    <p className="text-xs text-[#666C64] line-clamp-2 mb-4 leading-relaxed">
+                    <p className="x-blog-slug-page-p-28">
                       {rPost.excerpt}
                     </p>
                   </div>
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#0C3823] pt-4 border-t border-[#E5E0D8]/60">
+                  <div className="x-blog-slug-page-div-29">
                     <span>{rPost.readingTime}</span>
-                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="x-blog-slug-page-arrow-up-right-30" />
                   </div>
                 </Link>
               ))}

@@ -1,3 +1,4 @@
+import './TechIcon.styles.css';
 import * as React from 'react';
 import {
   SiReact,
@@ -35,7 +36,7 @@ interface TechIconProps extends React.SVGProps<SVGSVGElement> {
   className?: string;
 }
 
-export function TechIcon({ name, className = 'w-4 h-4', ...props }: TechIconProps) {
+export function TechIcon({ name, className = 'x-tech-icon-class-name-1', ...props }: TechIconProps) {
   const normalized = name.toLowerCase().trim();
 
   // REMIX (Official Remix Logo)

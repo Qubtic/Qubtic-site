@@ -1,4 +1,5 @@
 'use client';
+import './CustomSelect.styles.css';
 
 import * as React from 'react';
 import { ChevronDown, Check } from 'lucide-react';
@@ -114,9 +115,9 @@ export function CustomSelect({
   };
 
   return (
-    <div className={cn('relative w-full', className)} ref={containerRef}>
+    <div className={cn('x-custom-select-div-1', className)} ref={containerRef}>
       {label && (
-        <label htmlFor={id} className="block text-xs font-bold uppercase tracking-wider text-[#141915] mb-2">
+        <label htmlFor={id} className="x-custom-select-label-2">
           {label}
         </label>
       )}
@@ -134,21 +135,21 @@ export function CustomSelect({
         onClick={() => setIsOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
         className={cn(
-          'w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#F8F7F2] border transition-all duration-200 text-left text-sm font-medium focus:outline-none cursor-pointer',
+          'x-custom-select-button-3',
           isOpen
-            ? 'border-2 border-[#0C3823] bg-white shadow-sm'
-            : 'border border-[#E5E0D8] hover:border-[#0C3823]/40 hover:bg-[#F3F1EA]',
-          disabled && 'opacity-50 cursor-not-allowed bg-gray-100',
-          error && 'border-red-500 focus:ring-red-500'
+            ? 'x-custom-select-button-4'
+            : 'x-custom-select-button-5',
+          disabled && 'x-custom-select-button-6',
+          error && 'x-custom-select-button-7'
         )}
       >
-        <span className={cn(selectedOption ? 'text-[#141915]' : 'text-[#9EA39C]')}>
+        <span className={cn(selectedOption ? 'x-custom-select-span-8' : 'x-custom-select-span-9')}>
           {selectedOption ? selectedOption.label : placeholder}
         </span>
         <ChevronDown
           className={cn(
-            'w-4 h-4 text-[#0C3823] transition-transform duration-300 ml-2 shrink-0',
-            isOpen && 'rotate-180'
+            'x-custom-select-chevron-down-10',
+            isOpen && 'x-custom-select-chevron-down-11'
           )}
         />
       </button>
@@ -160,7 +161,7 @@ export function CustomSelect({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="absolute left-0 right-0 z-50 mt-1.5 max-h-60 overflow-auto rounded-2xl bg-white border border-[#E5E0D8] p-1.5 shadow-xl shadow-[#0C3823]/10 focus:outline-none backdrop-blur-md"
+            className="x-custom-select-div-12"
             role="listbox"
           >
             {options.map((option, index) => {
@@ -175,28 +176,28 @@ export function CustomSelect({
                   onClick={() => handleSelect(option.value)}
                   onMouseEnter={() => setFocusedIndex(index)}
                   className={cn(
-                    'group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 cursor-pointer select-none',
+                    'group x-custom-select-div-13',
                     isSelected
-                      ? 'bg-[#0C3823] text-white font-semibold shadow-sm'
+                      ? 'x-custom-select-div-14'
                       : isFocused
-                      ? 'bg-[#F8F7F2] text-[#0C3823]'
-                      : 'text-[#141915] hover:bg-[#F8F7F2] hover:text-[#0C3823]'
+                      ? 'x-custom-select-div-15'
+                      : 'x-custom-select-div-16'
                   )}
                 >
-                  <div className="flex flex-col">
+                  <div className="x-custom-select-div-17">
                     <span>{option.label}</span>
                     {option.description && (
                       <span
                         className={cn(
-                          'text-xs transition-colors',
-                          isSelected ? 'text-white/80' : 'text-[#666C64]'
+                          'x-custom-select-span-18',
+                          isSelected ? 'x-custom-select-span-19' : 'x-custom-select-span-20'
                         )}
                       >
                         {option.description}
                       </span>
                     )}
                   </div>
-                  {isSelected && <Check className="w-4 h-4 text-white shrink-0 ml-2" />}
+                  {isSelected && <Check className="x-custom-select-check-21" />}
                 </div>
               );
             })}
@@ -204,7 +205,7 @@ export function CustomSelect({
         )}
       </AnimatePresence>
 
-      {error && <p className="text-red-600 text-xs mt-1">{error}</p>}
+      {error && <p className="x-custom-select-p-22">{error}</p>}
     </div>
   );
 }

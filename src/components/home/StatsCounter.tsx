@@ -1,4 +1,5 @@
 'use client';
+import './StatsCounter.styles.css';
 
 import * as React from 'react';
 import { ArrowUpRight } from 'lucide-react';
@@ -14,52 +15,52 @@ export default function StatsCounter() {
   ];
 
   return (
-    <section className="py-16 md:py-24 border-t border-[#E5E0D8]">
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+    <section className="x-stats-counter-section-1">
+      <div className="x-stats-counter-div-2">
         {/* Top Split About Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start mb-16">
-          <div className="lg:col-span-5">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0C3823] block mb-2">
+        <div className="x-stats-counter-div-3">
+          <div className="x-stats-counter-div-4">
+            <span className="x-stats-counter-span-5">
               WHO WE ARE
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight text-[#141915] font-heading leading-tight">
+            <h2 className="x-stats-counter-h2-6">
               About qubtic
             </h2>
           </div>
-          <div className="lg:col-span-7 flex flex-col gap-4">
-            <p className="text-base sm:text-lg text-[#666C64] leading-relaxed">
+          <div className="x-stats-counter-div-7">
+            <p className="x-stats-counter-p-8">
               At qubtic, we build websites, develop software, and craft scalable apps that help businesses dominate their category. We combine engineering excellence with thoughtful UI/UX to deliver digital experiences that work better, load faster, and convert higher.
             </p>
             <div>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-[#0C3823] hover:text-[#164E33] transition-colors group"
+                className="group x-stats-counter-link-9"
               >
                 <span>Read our full story</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight className="x-stats-counter-arrow-up-right-10" />
               </Link>
             </div>
           </div>
         </div>
 
         {/* 5-Column Metrics Bar Chart Layout - Matches Image 2 */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 sm:gap-6">
+        <div className="x-stats-counter-div-11">
           {metrics.map((metric, idx) => (
             <div
               key={idx}
-              className="bg-[#F0EDE5] border border-[#E5E0D8] rounded-2xl p-5 sm:p-6 flex flex-col justify-between hover:bg-white transition-all duration-200 group shadow-2xs"
+              className="group x-stats-counter-div-12"
             >
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#666C64]">
+              <div className="x-stats-counter-div-13">
+                <span className="x-stats-counter-span-14">
                   {metric.growth}
                 </span>
-                <span className="w-2 h-2 rounded-full bg-[#0C3823] opacity-50 group-hover:opacity-100 transition-opacity" />
+                <span className="x-stats-counter-span-15" />
               </div>
               <div>
-                <span className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141915] font-heading block mb-1">
+                <span className="x-stats-counter-span-16">
                   {metric.value}
                 </span>
-                <span className="text-xs sm:text-sm text-[#666C64] font-medium leading-snug">
+                <span className="x-stats-counter-span-17">
                   {metric.label}
                 </span>
               </div>

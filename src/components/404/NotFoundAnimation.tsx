@@ -1,4 +1,5 @@
 'use client';
+import './NotFoundAnimation.styles.css';
 
 import { useEffect, useRef, useState } from 'react';
 import lottie, { AnimationItem } from 'lottie-web';
@@ -43,13 +44,13 @@ export function NotFoundAnimation() {
   }, []);
 
   return (
-    <div className="relative w-full max-w-[540px] aspect-[4/3] mx-auto flex items-center justify-center">
+    <div className="x-not-found-animation-div-1">
       {loading && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-10 h-10 border-3 border-[#0C3823]/20 border-t-[#0C3823] rounded-full animate-spin" />
+        <div className="x-not-found-animation-div-2">
+          <div className="x-not-found-animation-div-3" />
         </div>
       )}
-      <div ref={containerRef} className="w-full h-full drop-shadow-md" />
+      <div ref={containerRef} className="x-not-found-animation-div-4" />
     </div>
   );
 }

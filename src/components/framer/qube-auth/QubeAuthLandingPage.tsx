@@ -1,4 +1,5 @@
 'use client';
+import './QubeAuthLandingPage.styles.css';
 
 import * as React from 'react';
 import Link from 'next/link';
@@ -84,29 +85,29 @@ export function QubeAuthLandingPage() {
                 className="qube-btn-primary"
               >
                 <span>Open on Framer Free</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="x-qube-auth-landing-page-arrow-up-right-1" />
               </button>
 
               <Link
                 href="/framer/qube-auth/docs"
                 className="qube-btn-secondary"
               >
-                <BookOpen className="h-4 w-4" />
+                <BookOpen className="x-qube-auth-landing-page-arrow-up-right-1" />
                 <span>Read Developer Docs</span>
               </Link>
             </div>
 
             <div className="qube-hero-tech-pills">
               <span className="qube-tech-pill">
-                <CheckCircle2 className="h-4 w-4" />
+                <CheckCircle2 className="x-qube-auth-landing-page-arrow-up-right-1" />
                 Free to Start · No Credit Card Required
               </span>
               <span className="qube-tech-pill">
-                <Database className="h-4 w-4" />
+                <Database className="x-qube-auth-landing-page-arrow-up-right-1" />
                 100% PostgreSQL Database Ownership
               </span>
               <span className="qube-tech-pill">
-                <ShieldCheck className="h-4 w-4" />
+                <ShieldCheck className="x-qube-auth-landing-page-arrow-up-right-1" />
                 Enterprise RLS Ready
               </span>
             </div>

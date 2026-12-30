@@ -1,3 +1,4 @@
+import './page.styles.css';
 import type { Metadata } from 'next';
 import HeroSection from '@/components/home/HeroSection';
 import BestProjectSection from '@/components/home/BestProjectSection';
@@ -30,9 +31,9 @@ export default async function Home() {
       <ToolMarquee />
 
       {/* Editorial Quote Statement Block */}
-      <section className="py-12 md:py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-lg sm:text-xl md:text-2xl text-[#141915] font-normal leading-relaxed">
+      <section className="x-page-section-1">
+        <div className="x-page-div-2">
+          <p className="x-page-p-3">
             &ldquo;People build websites, develop brands, and build shops selling stuff. A better internet, for people, one site at a time. We work better and more efficiently than others.&rdquo;
           </p>
         </div>

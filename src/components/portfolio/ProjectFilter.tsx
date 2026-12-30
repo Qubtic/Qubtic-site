@@ -1,4 +1,5 @@
 'use client';
+import './ProjectFilter.styles.css';
 
 import { cn } from '@/lib/utils';
 
@@ -19,16 +20,16 @@ const filters: { label: string; value: FilterCategory }[] = [
 
 export default function ProjectFilter({ activeFilter, onFilterChange }: ProjectFilterProps) {
   return (
-    <div className="flex gap-3 overflow-x-auto pb-4 scrollbar-hide mb-12">
+    <div className="scrollbar-hide x-project-filter-div-1">
       {filters.map((filter) => (
         <button
           key={filter.value}
           onClick={() => onFilterChange(filter.value)}
           className={cn(
-            "px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300",
+            "x-project-filter-button-2",
             activeFilter === filter.value
-              ? "bg-blue-500 text-white shadow-[0_0_15px_rgba(59,130,246,0.5)]"
-              : "bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white border border-white/5"
+              ? "x-project-filter-button-3"
+              : "x-project-filter-button-4"
           )}
         >
           {filter.label}

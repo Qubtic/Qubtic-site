@@ -1,3 +1,4 @@
+import './page.styles.css';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { 
@@ -69,41 +70,41 @@ export default function RefundPolicyPage() {
   };
 
   return (
-    <div className="pb-24 md:pb-32">
+    <div className="x-refund-policy-page-div-1">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Hero Header Section */}
-      <section className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20 bg-[#FAF8F5]">
+      <section className="x-refund-policy-page-section-2">
         {/* Background Glows */}
-        <div className="pointer-events-none absolute -left-40 top-0 h-[32rem] w-[32rem] rounded-full bg-[#164E33]/10 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-40 top-10 h-[32rem] w-[32rem] rounded-full bg-[#CCFF00]/20 blur-[120px]" />
+        <div className="x-refund-policy-page-div-3" />
+        <div className="x-refund-policy-page-div-4" />
 
-        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
+        <div className="x-refund-policy-page-div-5">
+          <div className="x-refund-policy-page-div-6">
             {/* Tag */}
-            <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-[#164E33]/20 bg-[#164E33]/5 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#164E33]">
-              <RotateCcw className="w-3.5 h-3.5" />
+            <div className="x-refund-policy-page-div-7">
+              <RotateCcw className="x-refund-policy-page-rotate-ccw-8" />
               <span>COMMERCIAL TERMS &amp; CANCELLATION</span>
             </div>
 
-            <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-[#141915] leading-[1.05] mb-6">
-              Refund &amp; Cancellation <span className="text-[#164E33]">Policy</span>
+            <h1 className="x-refund-policy-page-h1-9">
+              Refund &amp; Cancellation <span className="x-refund-policy-page-span-10">Policy</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#666C64] leading-relaxed max-w-2xl mx-auto mb-6">
+            <p className="x-refund-policy-page-p-11">
               Transparent terms explaining how deposits, milestone payments, monthly developer retainers, and quality warranties are managed across all Qubtic engineering agreements.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-[#666C64]">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 border border-[#E5E0D8] shadow-xs">
-                <Clock className="w-3.5 h-3.5 text-[#164E33]" />
+            <div className="x-refund-policy-page-div-12">
+              <span className="x-refund-policy-page-span-13">
+                <Clock className="x-refund-policy-page-clock-14" />
                 Last Updated: August 2026
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 border border-[#E5E0D8] shadow-xs">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#0C3823]" />
+              <span className="x-refund-policy-page-span-13">
+                <ShieldCheck className="x-refund-policy-page-shield-check-15" />
                 Direct Merchant Compliance
               </span>
             </div>
@@ -112,122 +113,122 @@ export default function RefundPolicyPage() {
       </section>
 
       {/* Main Content Area */}
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-12 md:pt-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div className="x-refund-policy-page-div-16">
+        <div className="x-refund-policy-page-div-17">
           
           {/* Sticky Table of Contents & Quick Summary Sidebar */}
-          <aside className="lg:col-span-4 sticky top-28 hidden lg:flex flex-col gap-6">
+          <aside className="x-refund-policy-page-aside-18">
             {/* Quick Navigation Card */}
-            <div className="bg-white border border-[#E5E0D8] rounded-[28px] p-6 shadow-sm">
-              <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-[#E5E0D8]">
-                <FileText className="w-4 h-4 text-[#164E33]" />
-                <h2 className="text-xs font-bold uppercase tracking-wider text-[#141915]">
+            <div className="x-refund-policy-page-div-19">
+              <div className="x-refund-policy-page-div-20">
+                <FileText className="x-refund-policy-page-file-text-21" />
+                <h2 className="x-refund-policy-page-h2-22">
                   Policy Table of Contents
                 </h2>
               </div>
 
-              <nav className="flex flex-col space-y-1 text-[13px] sm:text-sm font-medium max-h-[50vh] overflow-y-auto pr-1 no-scrollbar">
+              <nav className="no-scrollbar x-refund-policy-page-nav-23">
                 {sections.map((section) => (
                   <a
                     key={section.id}
                     href={`#${section.id}`}
-                    className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-[#4A5046] hover:text-[#0C3823] hover:bg-[#F0EDE5] transition-all"
+                    className="x-refund-policy-page-a-24"
                   >
-                    <section.icon className="w-4 h-4 text-[#164E33] shrink-0" />
-                    <span className="truncate">{section.title}</span>
+                    <section.icon className="x-refund-policy-page-section-icon-25" />
+                    <span className="x-refund-policy-page-span-26">{section.title}</span>
                   </a>
                 ))}
               </nav>
             </div>
 
             {/* Key Guarantees Summary Box */}
-            <div className="bg-[#164E33] text-white rounded-[28px] p-6 shadow-md">
-              <div className="flex items-center gap-2 mb-3">
-                <Sparkles className="w-4 h-4 text-[#CCFF00]" />
-                <h3 className="text-sm font-bold uppercase font-heading text-[#CCFF00]">
+            <div className="x-refund-policy-page-div-27">
+              <div className="x-refund-policy-page-div-28">
+                <Sparkles className="x-refund-policy-page-sparkles-29" />
+                <h3 className="x-refund-policy-page-h3-30">
                   Core Refund Principles
                 </h3>
               </div>
-              <ul className="space-y-3 text-xs sm:text-sm text-white/90 leading-relaxed">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#CCFF00] shrink-0 mt-0.5" />
+              <ul className="x-refund-policy-page-ul-31">
+                <li className="x-refund-policy-page-li-32">
+                  <CheckCircle2 className="x-refund-policy-page-check-circle2-33" />
                   <span><strong>100% Pre-Kickoff Refund:</strong> Cancel before sprint commencement for a full deposit refund (minus gateway fees).</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#CCFF00] shrink-0 mt-0.5" />
+                <li className="x-refund-policy-page-li-32">
+                  <CheckCircle2 className="x-refund-policy-page-check-circle2-33" />
                   <span><strong>Milestone Review Period:</strong> 7 days to review deliverables and request revisions before milestone sign-off.</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#CCFF00] shrink-0 mt-0.5" />
+                <li className="x-refund-policy-page-li-32">
+                  <CheckCircle2 className="x-refund-policy-page-check-circle2-33" />
                   <span><strong>30-Day Defect Warranty:</strong> Free remediation of bugs and discrepancies post-deployment.</span>
                 </li>
               </ul>
             </div>
 
             {/* Billing Support Card */}
-            <div className="bg-[#F8F6F0] border border-[#E5E0D8] rounded-[28px] p-6 text-center">
-              <h3 className="text-sm font-bold uppercase text-[#141915] mb-2">Billing &amp; Invoice Support</h3>
-              <p className="text-xs sm:text-sm text-[#666C64] mb-4">Have questions about milestone invoices, payment gateways, or cancellation terms?</p>
+            <div className="x-refund-policy-page-div-34">
+              <h3 className="x-refund-policy-page-h3-35">Billing &amp; Invoice Support</h3>
+              <p className="x-refund-policy-page-p-36">Have questions about milestone invoices, payment gateways, or cancellation terms?</p>
               <a 
                 href="mailto:hello@qubtic.tech?subject=Billing%20Support%20Request"
-                className="inline-flex items-center justify-center gap-2 w-full rounded-full bg-[#164E33] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0C3823] transition-colors"
+                className="x-refund-policy-page-a-37"
               >
                 <span>Contact Billing Team</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="x-refund-policy-page-rotate-ccw-8" />
               </a>
             </div>
           </aside>
 
           {/* Policy Sections Document Body */}
-          <main className="lg:col-span-8 bg-white border border-[#E5E0D8] rounded-[28px] md:rounded-[36px] p-6 sm:p-10 md:p-14 shadow-sm space-y-12 text-[#141915]">
+          <main className="x-refund-policy-page-main-38">
             
             {/* Notice Callout */}
-            <div className="rounded-2xl border border-[#E5E0D8] bg-[#FAF8F5] p-6 text-[15px] sm:text-base leading-relaxed text-[#333830]">
-              <p className="font-bold text-[#0C3823] mb-1.5 text-base sm:text-lg">Commercial Summary:</p>
+            <div className="x-refund-policy-page-div-39">
+              <p className="x-refund-policy-page-p-40">Commercial Summary:</p>
               Qubtic operates on transparent, milestone-driven software delivery schedules. This Refund &amp; Cancellation Policy governs how upfront deposits, progress billing, retainer plans, and post-delivery code warranties are handled.
             </div>
 
             {/* Section 1 */}
-            <section id="objective" className="scroll-mt-32 space-y-4 pt-2 border-t border-[#E5E0D8] first:border-none first:pt-0">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="objective" className="x-refund-policy-page-section-41">
+              <div className="x-refund-policy-page-div-42">
+                <span className="x-refund-policy-page-span-43">
                   01
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-refund-policy-page-h2-44">
                   Policy Objective &amp; Commercial Transparency
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-refund-policy-page-p-45">
                 At <strong>Qubtic Digital Product Studio</strong> (&ldquo;Qubtic&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;), we are committed to providing world-class software engineering, SaaS product development, Shopify ecosystem apps, and Framer digital experiences.
               </p>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-refund-policy-page-p-45">
                 Because bespoke digital product engineering involves dedicated engineering talent, architecture planning, and custom source code creation, this policy outlines the conditions under which refunds, milestone adjustments, and contract cancellations are processed.
               </p>
             </section>
 
             {/* Section 2 */}
-            <section id="service-models" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="service-models" className="x-refund-policy-page-section-46">
+              <div className="x-refund-policy-page-div-42">
+                <span className="x-refund-policy-page-span-43">
                   02
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-refund-policy-page-h2-44">
                   Scope of Services &amp; Engagement Models
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-refund-policy-page-p-45">
                 Refund considerations vary based on the commercial structure of your engagement:
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl p-6">
-                  <h4 className="font-bold text-[#0C3823] mb-2.5 text-sm sm:text-base">Fixed-Scope Milestone Contracts:</h4>
-                  <p className="text-xs sm:text-sm text-[#4A5046] leading-relaxed">
+              <div className="x-refund-policy-page-div-47">
+                <div className="x-refund-policy-page-div-48">
+                  <h4 className="x-refund-policy-page-h4-49">Fixed-Scope Milestone Contracts:</h4>
+                  <p className="x-refund-policy-page-p-50">
                     Projects partitioned into distinct sprint milestones (e.g. Design, Architecture, Development, QA, Deployment) with milestone-specific deliverables and sign-off criteria.
                   </p>
                 </div>
-                <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl p-6">
-                  <h4 className="font-bold text-[#0C3823] mb-2.5 text-sm sm:text-base">Monthly Retainers &amp; Dedicated Sprints:</h4>
-                  <p className="text-xs sm:text-sm text-[#4A5046] leading-relaxed">
+                <div className="x-refund-policy-page-div-48">
+                  <h4 className="x-refund-policy-page-h4-49">Monthly Retainers &amp; Dedicated Sprints:</h4>
+                  <p className="x-refund-policy-page-p-50">
                     Ongoing engineering retainers or subscription packages providing dedicated senior engineering hours, continuous maintenance, and roadmap feature execution.
                   </p>
                 </div>
@@ -235,40 +236,40 @@ export default function RefundPolicyPage() {
             </section>
 
             {/* Section 3 */}
-            <section id="pre-kickoff" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="pre-kickoff" className="x-refund-policy-page-section-46">
+              <div className="x-refund-policy-page-div-42">
+                <span className="x-refund-policy-page-span-43">
                   03
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-refund-policy-page-h2-44">
                   Pre-Kickoff &amp; Initial Discovery Cancellations
                 </h2>
               </div>
-              <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl p-6 text-[15px] sm:text-base space-y-2.5">
-                <p className="font-bold text-[#0C3823] flex items-center gap-2 text-base sm:text-lg">
-                  <RotateCcw className="w-5 h-5 text-[#164E33]" />
+              <div className="x-refund-policy-page-div-51">
+                <p className="x-refund-policy-page-p-52">
+                  <RotateCcw className="x-refund-policy-page-rotate-ccw-53" />
                   100% Pre-Kickoff Deposit Refund:
                 </p>
-                <p className="text-[#4A5046] leading-[1.75]">
+                <p className="x-refund-policy-page-p-54">
                   If a Client decides to cancel a project in writing prior to the formal project kickoff meeting or before custom architectural sprint work commences (within <strong>48 hours of initial deposit payment</strong>), Qubtic will issue a <strong>100% full refund</strong> of the deposit, less any non-recoverable third-party payment gateway transaction processing fees.
                 </p>
               </div>
             </section>
 
             {/* Section 4 */}
-            <section id="milestone-sprints" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="milestone-sprints" className="x-refund-policy-page-section-46">
+              <div className="x-refund-policy-page-div-42">
+                <span className="x-refund-policy-page-span-43">
                   04
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-refund-policy-page-h2-44">
                   Milestone Deliverables &amp; Sprint Billing
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-refund-policy-page-p-45">
                 For active projects operating under a Statement of Work (SOW):
               </p>
-              <ul className="list-disc pl-6 text-[15px] sm:text-base text-[#4A5046] space-y-2.5 leading-[1.75]">
+              <ul className="x-refund-policy-page-ul-55">
                 <li><strong>Completed &amp; Approved Milestones:</strong> Once a milestone deliverable is reviewed, deployed to staging, and approved by the Client, payments allocated to that milestone become final and non-refundable, as dedicated hours and IP have been transferred.</li>
                 <li><strong>In-Progress Milestones:</strong> If an engagement is terminated mid-sprint, the Client is only billed for the proportional hours or completed feature modules delivered up to the termination date. Any unearned surplus deposit for future unstarted milestones is refunded.</li>
                 <li><strong>Review &amp; Revision Period:</strong> Clients have <strong>seven (7) business days</strong> upon milestone delivery to test functionality and request adjustments in alignment with the SOW specifications.</li>
@@ -276,19 +277,19 @@ export default function RefundPolicyPage() {
             </section>
 
             {/* Section 5 */}
-            <section id="retainers" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="retainers" className="x-refund-policy-page-section-46">
+              <div className="x-refund-policy-page-div-42">
+                <span className="x-refund-policy-page-span-43">
                   05
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-refund-policy-page-h2-44">
                   Subscription &amp; Monthly Retainer Cancellations
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-refund-policy-page-p-45">
                 For monthly engineering plans and maintenance retainers:
               </p>
-              <ul className="list-disc pl-6 text-[15px] sm:text-base text-[#4A5046] space-y-2.5 leading-[1.75]">
+              <ul className="x-refund-policy-page-ul-55">
                 <li>Clients may cancel ongoing monthly subscriptions at any time by providing at least <strong>fourteen (14) calendar days written notice</strong> prior to the subsequent monthly billing renewal date.</li>
                 <li>Retainer fees for the currently active billing month are non-refundable once the cycle has commenced and engineering resources have been reserved.</li>
                 <li>No long-term lock-in or cancellation penalties are imposed for month-to-month retainers.</li>
@@ -296,78 +297,78 @@ export default function RefundPolicyPage() {
             </section>
 
             {/* Section 6 */}
-            <section id="warranty-sla" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="warranty-sla" className="x-refund-policy-page-section-46">
+              <div className="x-refund-policy-page-div-42">
+                <span className="x-refund-policy-page-span-43">
                   06
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-refund-policy-page-h2-44">
                   30-Day Code Warranty &amp; Defect Remediation SLA
                 </h2>
               </div>
-              <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl p-6 text-[15px] sm:text-base space-y-2.5">
-                <p className="font-bold text-[#0C3823] flex items-center gap-2 text-base sm:text-lg">
-                  <ShieldCheck className="w-5 h-5 text-[#164E33]" />
+              <div className="x-refund-policy-page-div-51">
+                <p className="x-refund-policy-page-p-52">
+                  <ShieldCheck className="x-refund-policy-page-rotate-ccw-53" />
                   Quality Assurance Commitment:
                 </p>
-                <p className="text-[#4A5046] leading-[1.75]">
+                <p className="x-refund-policy-page-p-54">
                   Every custom software release is backed by a <strong>30-day post-launch warranty period</strong>. In the unlikely event that a deliverable contains bugs or fails to meet the approved SOW specifications, Qubtic will remediate the defect promptly at zero additional cost.
                 </p>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-refund-policy-page-p-45">
                 If Qubtic is unable to resolve a critical verified defect that prevents the core agreed functionality within a reasonable timeframe, the Client may be eligible for a partial or proportional refund corresponding to that specific module.
               </p>
             </section>
 
             {/* Section 7 */}
-            <section id="third-party" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="third-party" className="x-refund-policy-page-section-46">
+              <div className="x-refund-policy-page-div-42">
+                <span className="x-refund-policy-page-span-43">
                   07
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-refund-policy-page-h2-44">
                   Third-Party Fees, APIs &amp; Cloud Hosting
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-refund-policy-page-p-45">
                 Fees paid to external third-party service providers (including but not limited to domain registrars, Vercel hosting, Supabase infrastructure, Cloudinary media storage, Mailgun email services, Shopify app store fees, or Stripe transaction fees) are paid directly to those respective vendors and are entirely non-refundable by Qubtic.
               </p>
             </section>
 
             {/* Section 8 */}
-            <section id="request-procedure" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="request-procedure" className="x-refund-policy-page-section-46">
+              <div className="x-refund-policy-page-div-42">
+                <span className="x-refund-policy-page-span-43">
                   08
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-refund-policy-page-h2-44">
                   Refund Request Procedure &amp; Dispute Resolution
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-refund-policy-page-p-45">
                 To submit a formal refund or billing adjustment request:
               </p>
-              <ol className="list-decimal pl-6 text-[15px] sm:text-base text-[#4A5046] space-y-2.5 leading-[1.75]">
-                <li>Submit an email to <a href="mailto:hello@qubtic.tech" className="text-[#0C3823] font-semibold underline">hello@qubtic.tech</a> with the subject line: <strong>&ldquo;Billing Dispute / Refund Request - [Project Name]&rdquo;</strong>.</li>
+              <ol className="x-refund-policy-page-ol-56">
+                <li>Submit an email to <a href="mailto:hello@qubtic.tech" className="x-refund-policy-page-a-57">hello@qubtic.tech</a> with the subject line: <strong>&ldquo;Billing Dispute / Refund Request - [Project Name]&rdquo;</strong>.</li>
                 <li>Include invoice numbers, milestone details, and a clear explanation of the discrepancy or cancellation rationale.</li>
                 <li>Our executive leadership and technical leads will review the request within <strong>three (3) business days</strong> to initiate an amicable resolution.</li>
               </ol>
             </section>
 
             {/* Section 9 */}
-            <section id="processing-timelines" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="processing-timelines" className="x-refund-policy-page-section-46">
+              <div className="x-refund-policy-page-div-42">
+                <span className="x-refund-policy-page-span-43">
                   09
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-refund-policy-page-h2-44">
                   Processing Timelines &amp; Reimbursement Methods
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-refund-policy-page-p-45">
                 Once a refund is approved in writing:
               </p>
-              <ul className="list-disc pl-6 text-[15px] sm:text-base text-[#4A5046] space-y-2.5 leading-[1.75]">
+              <ul className="x-refund-policy-page-ul-55">
                 <li>Refunds are initiated within <strong>forty-eight (48) hours</strong> of approval.</li>
                 <li>Funds are returned directly to the original payment method (Stripe Credit/Debit Card, Wire Transfer, ACH, or Wise).</li>
                 <li>Depending on your banking institution, funds typically reflect in your account within <strong>5 to 10 business days</strong>.</li>
@@ -375,22 +376,22 @@ export default function RefundPolicyPage() {
             </section>
 
             {/* Section 10 */}
-            <section id="billing-contact" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E5E0D8]">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0C3823] text-xs font-bold text-[#CCFF00]">
+            <section id="billing-contact" className="x-refund-policy-page-section-46">
+              <div className="x-refund-policy-page-div-42">
+                <span className="x-refund-policy-page-span-43">
                   10
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold uppercase font-heading text-[#141915] tracking-tight">
+                <h2 className="x-refund-policy-page-h2-44">
                   Policy Amendments &amp; Billing Contact
                 </h2>
               </div>
-              <p className="text-[15px] sm:text-base text-[#4A5046] leading-[1.75]">
+              <p className="x-refund-policy-page-p-45">
                 Qubtic reserves the right to amend this Refund &amp; Cancellation Policy. Any modifications apply prospectively to new Statements of Work and renewal periods.
               </p>
-              <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl p-6 text-[15px] sm:text-base space-y-1.5">
-                <p className="font-bold text-[#141915] mb-1">Billing &amp; Commercial Accounts Department:</p>
-                <p className="text-[#4A5046]">Email: <a href="mailto:hello@qubtic.tech" className="text-[#0C3823] font-semibold underline">hello@qubtic.tech</a></p>
-                <p className="text-[#4A5046]">Direct Portal: <Link href="/contact" className="text-[#0C3823] font-semibold underline">qubtic.tech/contact</Link></p>
+              <div className="x-refund-policy-page-div-58">
+                <p className="x-refund-policy-page-p-59">Billing &amp; Commercial Accounts Department:</p>
+                <p className="x-refund-policy-page-p-60">Email: <a href="mailto:hello@qubtic.tech" className="x-refund-policy-page-a-57">hello@qubtic.tech</a></p>
+                <p className="x-refund-policy-page-p-60">Direct Portal: <Link href="/contact" className="x-refund-policy-page-a-57">qubtic.tech/contact</Link></p>
               </div>
             </section>
 
@@ -398,19 +399,19 @@ export default function RefundPolicyPage() {
         </div>
 
         {/* Bottom CTA Block */}
-        <div className="mt-16 bg-[#0C3823] text-white rounded-[28px] md:rounded-[36px] p-10 sm:p-14 text-center shadow-xl">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase font-heading mb-4">
+        <div className="x-refund-policy-page-div-61">
+          <h2 className="x-refund-policy-page-h2-62">
             Partner With a Transparent, Reliable Engineering Studio
           </h2>
-          <p className="text-white/80 max-w-xl mx-auto mb-8 text-base sm:text-lg leading-relaxed">
+          <p className="x-refund-policy-page-p-63">
             Have a project in mind? Let&apos;s architect a clear scope, timeline, and milestone structure tailored to your goals.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Button href="/contact" variant="primary" size="lg" className="bg-[#CCFF00] text-[#0C3823] hover:bg-white">
+          <div className="x-refund-policy-page-div-64">
+            <Button href="/contact" variant="primary" size="lg" className="x-refund-policy-page-button-65">
               <span>Start a Project</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="x-refund-policy-page-arrow-up-right-66" />
             </Button>
-            <Button href="/pricing" variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-[#0C3823]">
+            <Button href="/pricing" variant="outline" size="lg" className="x-refund-policy-page-button-67">
               <span>View Transparent Pricing</span>
             </Button>
           </div>

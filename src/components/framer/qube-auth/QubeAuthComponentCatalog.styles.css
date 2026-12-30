@@ -1,0 +1,42 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-qube-auth-component-catalog-section-1 {
+    padding-block: calc(var(--spacing) * 20);
+    color: var(--color-white);
+    background-color: #070d09;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 64rem) {
+    .x-qube-auth-component-catalog-section-1 {
+      padding-block: calc(var(--spacing) * 28);
+    }
+  }
+
+  .x-qube-auth-component-catalog-div-2 {
+    pointer-events: none;
+    top: 33.3333%;
+    left: calc(var(--spacing) * -48);
+    height: calc(var(--spacing) * 96);
+    width: calc(var(--spacing) * 96);
+    --tw-blur: blur(var(--blur-3xl));
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+    background-color: oklab(37.9538% -.0693139 .0273551 / .3);
+    border-radius: 3.40282e38px;
+    position: absolute;
+  }
+
+  .x-qube-auth-component-catalog-div-3 {
+    pointer-events: none;
+    right: calc(var(--spacing) * -48);
+    height: calc(var(--spacing) * 96);
+    width: calc(var(--spacing) * 96);
+    --tw-blur: blur(var(--blur-3xl));
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+    background-color: oklab(90.8231% -.160193 .187284 / .1);
+    border-radius: 3.40282e38px;
+    position: absolute;
+    bottom: 25%;
+  }
+}

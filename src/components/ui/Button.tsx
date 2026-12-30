@@ -1,4 +1,5 @@
 'use client';
+import './Button.styles.css';
 
 import * as React from 'react';
 import Link from 'next/link';
@@ -23,21 +24,21 @@ export function Button({
   className,
   ...props
 }: ButtonProps) {
-  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-full transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer';
+  const baseStyles = 'x-button-base-styles-1';
 
   const variants = {
-    dark: 'bg-[#141915] text-white hover:bg-[#0C3823] shadow-sm',
-    forest: 'bg-[#0C3823] text-white hover:bg-[#164E33] shadow-sm',
-    primary: 'bg-[#0C3823] text-white hover:bg-[#164E33] shadow-sm',
-    outline: 'border border-[#141915] text-[#141915] bg-transparent hover:bg-[#141915] hover:text-white',
-    ghost: 'text-[#141915] hover:bg-[#E5E0D8]/40',
-    lime: 'bg-[#CCFF00] text-[#141915] hover:bg-[#B3E600] font-semibold',
+    dark: 'x-button-dark-2',
+    forest: 'x-button-forest-3',
+    primary: 'x-button-forest-3',
+    outline: 'x-button-outline-4',
+    ghost: 'x-button-ghost-5',
+    lime: 'x-button-lime-6',
   };
 
   const sizes = {
-    sm: 'text-xs px-4 py-2 gap-1.5',
-    md: 'text-sm px-6 py-2.5 gap-2',
-    lg: 'text-base px-8 py-3.5 gap-2.5',
+    sm: 'x-button-sm-7',
+    md: 'x-button-md-8',
+    lg: 'x-button-lg-9',
   };
 
   const combinedClassName = cn(baseStyles, variants[variant], sizes[size], className);

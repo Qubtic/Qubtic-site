@@ -1,4 +1,5 @@
 'use client';
+import './PortfolioGallery.styles.css';
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -46,15 +47,15 @@ export default function PortfolioGallery({ initialProjects }: PortfolioGalleryPr
   return (
     <div>
       {/* Category Filter Tabs */}
-      <div className="flex flex-wrap justify-center gap-2.5 mb-6">
+      <div className="x-portfolio-gallery-div-1">
         {filterOptions.map((item) => (
           <button
             key={item.value}
             onClick={() => setFilter(item.value)}
-            className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+            className={`x-portfolio-gallery-button-2 ${
               filter === item.value
-                ? 'bg-[#141915] text-white shadow-xs'
-                : 'bg-white text-[#666C64] border border-[#E5E0D8] hover:bg-[#F0EDE5]'
+                ? 'x-portfolio-gallery-button-3'
+                : 'x-portfolio-gallery-button-4'
             }`}
           >
             {item.label}
@@ -63,16 +64,16 @@ export default function PortfolioGallery({ initialProjects }: PortfolioGalleryPr
       </div>
 
       {/* Tech Stack Sub-filters */}
-      <div className="flex flex-wrap justify-center items-center gap-2 mb-14">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-[#6E736D] mr-2">
+      <div className="x-portfolio-gallery-div-5">
+        <span className="x-portfolio-gallery-span-6">
           Filter by Tech:
         </span>
         <button
           onClick={() => setSelectedTech('all')}
-          className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+          className={`x-portfolio-gallery-button-7 ${
             selectedTech === 'all'
-              ? 'bg-[#0C3823] text-white'
-              : 'bg-[#F0EDE5] text-[#666C64] hover:text-[#141915]'
+              ? 'x-portfolio-gallery-button-8'
+              : 'x-portfolio-gallery-button-9'
           }`}
         >
           All Tech
@@ -81,10 +82,10 @@ export default function PortfolioGallery({ initialProjects }: PortfolioGalleryPr
           <button
             key={tech}
             onClick={() => setSelectedTech(tech === selectedTech ? 'all' : tech)}
-            className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+            className={`x-portfolio-gallery-button-7 ${
               selectedTech === tech
-                ? 'bg-[#0C3823] text-white'
-                : 'bg-[#F0EDE5] text-[#666C64] hover:text-[#141915]'
+                ? 'x-portfolio-gallery-button-8'
+                : 'x-portfolio-gallery-button-9'
             }`}
           >
             {tech}
@@ -93,7 +94,7 @@ export default function PortfolioGallery({ initialProjects }: PortfolioGalleryPr
       </div>
 
       {/* Grid */}
-      <motion.div layout className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="x-portfolio-gallery-div-10">
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => {
             const originalIndex = initialProjects.findIndex((item) => item.slug === project.slug);

@@ -1,0 +1,10 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-portfolio-admin-page-div-1 {
+    background-color: #f8f6f0;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    display: flex;
+  }
+}

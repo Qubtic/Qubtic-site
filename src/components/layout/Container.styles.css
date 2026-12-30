@@ -1,0 +1,33 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .x-container-div-1 {
+    width: 100%;
+    max-width: 1720px;
+    padding-inline: calc(var(--spacing) * 4);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 40rem) {
+    .x-container-div-1 {
+      padding-inline: calc(var(--spacing) * 8);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .x-container-div-1 {
+      padding-inline: calc(var(--spacing) * 12);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .x-container-div-1 {
+      padding-inline: calc(var(--spacing) * 16);
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .x-container-div-1 {
+      padding-inline: calc(var(--spacing) * 20);
+    }
+  }
+}

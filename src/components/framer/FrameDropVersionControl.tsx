@@ -1,4 +1,5 @@
 'use client';
+import './FrameDropVersionControl.styles.css';
 
 import * as React from 'react';
 import Image from 'next/image';
@@ -122,178 +123,178 @@ export function FrameDropVersionControl() {
   ];
 
   return (
-    <div className="relative pt-24 pb-20 sm:pt-28">
+    <div className="x-frame-drop-version-control-div-1">
       {/* Top Banner / Breadcrumbs */}
-      <div className="border-b border-[#141915]/10 bg-[#F4EFE6] sticky top-[68px] z-30 shadow-2xs">
-        <div className="mx-auto max-w-[1720px] px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#666C64]">
-            <Link href="/framer/frame-drop" className="flex items-center gap-2 text-[#0C3823] hover:underline font-bold">
+      <div className="x-frame-drop-version-control-div-2">
+        <div className="x-frame-drop-version-control-div-3">
+          <div className="x-frame-drop-version-control-div-4">
+            <Link href="/framer/frame-drop" className="x-frame-drop-version-control-link-5">
               <Image
                 src="/images/brand/frame-drop-icon-transparent.png"
                 alt="Frame Drop Logo"
                 width={18}
                 height={18}
-                className="h-4.5 w-4.5 object-contain"
+                className="x-frame-drop-version-control-image-6"
               />
               <span>Frame Drop</span>
             </Link>
             <span>/</span>
-            <span className="text-[#141915]">Version Control &amp; Rollback</span>
+            <span className="x-frame-drop-version-control-span-7">Version Control &amp; Rollback</span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="x-frame-drop-version-control-div-8">
             <Link
               href="/framer/frame-drop/docs"
-              className="text-xs font-semibold text-[#555C54] hover:text-[#141915] transition-colors"
+              className="x-frame-drop-version-control-link-9"
             >
               <span>Documentation</span>
             </Link>
-            <span className="text-[#141915]/20">&bull;</span>
+            <span className="x-frame-drop-version-control-span-10">&bull;</span>
             <Link
               href="/framer/frame-drop/roadmap"
-              className="text-xs font-semibold text-[#555C54] hover:text-[#141915] transition-colors"
+              className="x-frame-drop-version-control-link-9"
             >
               <span>Product Roadmap</span>
             </Link>
             <button
               type="button"
               onClick={() => setIsInstallOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0C3823] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-2xs hover:bg-[#164E33] transition-colors cursor-pointer ml-2"
+              className="x-frame-drop-version-control-button-11"
             >
               <span>Install Plugin</span>
-              <ExternalLink className="w-3 h-3" />
+              <ExternalLink className="x-frame-drop-version-control-external-link-12" />
             </button>
           </div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1720px] px-4 sm:px-8 md:px-12 lg:px-16 pt-12 sm:pt-16">
+      <div className="x-frame-drop-version-control-div-13">
         
         {/* Header Hero */}
-        <div className="max-w-4xl mb-12 sm:mb-16">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#0C3823]/15 bg-white/70 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#0C3823] mb-4 shadow-2xs backdrop-blur-md">
-            <GitBranch className="w-3.5 h-3.5 text-[#0C3823]" />
+        <div className="x-frame-drop-version-control-div-14">
+          <span className="x-frame-drop-version-control-span-15">
+            <GitBranch className="x-frame-drop-version-control-git-branch-16" />
             CANVAS VERSION CONTROL &amp; ROLLBACK
           </span>
-          <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-[#141915] leading-[1.05] mb-6">
+          <h1 className="x-frame-drop-version-control-h1-17">
             Non-Destructive Safety &amp; Version History
           </h1>
-          <p className="text-base sm:text-lg text-[#555C54] leading-relaxed max-w-3xl">
+          <p className="x-frame-drop-version-control-p-18">
             Never risk losing client work or overwriting existing component code. Frame Drop isolates code generation into safe namespaces, provides point-in-time draft snapshots, and executes automated transactional rollbacks.
           </p>
         </div>
 
         {/* 3 Pillars of Version Control Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          <div className="rounded-[28px] border border-[#141915]/10 bg-white p-6 sm:p-8 shadow-sm">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0C3823] text-white mb-5 shadow-2xs">
-              <RotateCcw className="w-6 h-6" />
+        <div className="x-frame-drop-version-control-div-19">
+          <div className="x-frame-drop-version-control-div-20">
+            <div className="x-frame-drop-version-control-div-21">
+              <RotateCcw className="x-frame-drop-version-control-rotate-ccw-22" />
             </div>
-            <h3 className="font-heading text-xl font-bold uppercase text-[#141915] mb-2">
+            <h3 className="x-frame-drop-version-control-h3-23">
               Transactional Rollback
             </h3>
-            <p className="text-xs sm:text-sm text-[#555C54] leading-relaxed mb-4">
+            <p className="x-frame-drop-version-control-p-24">
               If a network interruption, permission error, or manual cancellation occurs during insertion, all generated canvas nodes are immediately swept and removed, preserving your canvas tree.
             </p>
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="x-frame-drop-version-control-span-25">
+              <ShieldCheck className="x-frame-drop-version-control-shield-check-26" />
               Automated Teardown Active
             </span>
           </div>
 
-          <div className="rounded-[28px] border border-[#141915]/10 bg-white p-6 sm:p-8 shadow-sm">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0C3823] text-white mb-5 shadow-2xs">
-              <FileCode2 className="w-6 h-6" />
+          <div className="x-frame-drop-version-control-div-20">
+            <div className="x-frame-drop-version-control-div-21">
+              <FileCode2 className="x-frame-drop-version-control-rotate-ccw-22" />
             </div>
-            <h3 className="font-heading text-xl font-bold uppercase text-[#141915] mb-2">
+            <h3 className="x-frame-drop-version-control-h3-23">
               Code File Isolation
             </h3>
-            <p className="text-xs sm:text-sm text-[#555C54] leading-relaxed mb-4">
+            <p className="x-frame-drop-version-control-p-24">
               Frame Drop inspects existing project files before writing. Component exports are sandboxed into dedicated files (e.g. <code>FrameDropSection.tsx</code>), avoiding collisions with custom user code.
             </p>
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#0C3823] bg-[#0C3823]/10 px-2.5 py-1 rounded-full">
-              <Cpu className="w-3.5 h-3.5" />
+            <span className="x-frame-drop-version-control-span-27">
+              <Cpu className="x-frame-drop-version-control-cpu-28" />
               Namespace Sandboxed
             </span>
           </div>
 
-          <div className="rounded-[28px] border border-[#141915]/10 bg-white p-6 sm:p-8 shadow-sm">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0C3823] text-white mb-5 shadow-2xs">
-              <History className="w-6 h-6" />
+          <div className="x-frame-drop-version-control-div-20">
+            <div className="x-frame-drop-version-control-div-21">
+              <History className="x-frame-drop-version-control-rotate-ccw-22" />
             </div>
-            <h3 className="font-heading text-xl font-bold uppercase text-[#141915] mb-2">
+            <h3 className="x-frame-drop-version-control-h3-23">
               Draft Version Snapshots
             </h3>
-            <p className="text-xs sm:text-sm text-[#555C54] leading-relaxed mb-4">
+            <p className="x-frame-drop-version-control-p-24">
               Capture point-in-time snapshots of your page layouts, custom copy, and token settings. Restore previous iterations in 1 click or export portable JSON backups across team projects.
             </p>
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-blue-800 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
-              <Save className="w-3.5 h-3.5 text-blue-600" />
+            <span className="x-frame-drop-version-control-span-29">
+              <Save className="x-frame-drop-version-control-save-30" />
               1-Click Snapshot Restore
             </span>
           </div>
         </div>
 
         {/* Interactive Snapshot Simulator Section */}
-        <div className="rounded-[32px] border border-[#141915]/10 bg-white p-6 sm:p-10 shadow-sm mb-16">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#141915]/10 mb-8">
+        <div className="x-frame-drop-version-control-div-31">
+          <div className="x-frame-drop-version-control-div-32">
             <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0C3823] bg-[#0C3823]/10 px-3 py-1 rounded-full">
+              <span className="x-frame-drop-version-control-span-33">
                 Interactive Simulator
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold uppercase text-[#141915] mt-2">
+              <h2 className="x-frame-drop-version-control-h2-34">
                 Draft Snapshot &amp; Rollback Manager
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#666C64] max-w-md">
+            <p className="x-frame-drop-version-control-p-35">
               Test how Frame Drop records point-in-time composition states and allows instantaneous rollbacks without modifying published canvas files.
             </p>
           </div>
 
           {rollbackSuccess && (
-            <div className="mb-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs font-semibold text-emerald-800 flex items-center gap-2">
-              <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="x-frame-drop-version-control-div-36">
+              <Check className="x-frame-drop-version-control-check-37" />
               <span>Draft state successfully rolled back to <strong>&ldquo;{rollbackSuccess}&rdquo;</strong>!</span>
             </div>
           )}
 
-          <div className="space-y-4">
+          <div className="x-frame-drop-version-control-div-38">
             {simulatedSnapshots.map((snap) => {
               const isActive = activeSnapshotId === snap.id;
               return (
                 <div
                   key={snap.id}
                   className={cn(
-                    'flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl border transition-all duration-200',
+                    'x-frame-drop-version-control-div-39',
                     isActive
-                      ? 'bg-[#F4EFE6] border-[#0C3823]/30 shadow-xs'
-                      : 'bg-[#F8F6F0]/60 border-[#141915]/10 hover:bg-white'
+                      ? 'x-frame-drop-version-control-div-40'
+                      : 'x-frame-drop-version-control-div-41'
                   )}
                 >
-                  <div className="flex items-start sm:items-center gap-4">
+                  <div className="x-frame-drop-version-control-div-42">
                     <div
                       className={cn(
-                        'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-bold',
-                        isActive ? 'bg-[#0C3823] text-white' : 'bg-white text-[#555C54] border border-[#141915]/10'
+                        'x-frame-drop-version-control-div-43',
+                        isActive ? 'x-frame-drop-version-control-div-44' : 'x-frame-drop-version-control-div-45'
                       )}
                     >
-                      <History className="w-4 h-4" />
+                      <History className="x-frame-drop-version-control-history-46" />
                     </div>
                     <div>
-                      <div className="flex flex-wrap items-center gap-2 mb-0.5">
-                        <h4 className="font-heading text-base font-bold text-[#141915]">
+                      <div className="x-frame-drop-version-control-div-47">
+                        <h4 className="x-frame-drop-version-control-h4-48">
                           {snap.name}
                         </h4>
                         <span
                           className={cn(
-                            'text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase',
-                            isActive ? 'bg-[#0C3823] text-white' : 'bg-black/5 text-[#666C64]'
+                            'x-frame-drop-version-control-span-49',
+                            isActive ? 'x-frame-drop-version-control-div-44' : 'x-frame-drop-version-control-span-50'
                           )}
                         >
                           {snap.badge}
                         </span>
                       </div>
-                      <div className="flex items-center gap-3 text-xs text-[#666C64]">
+                      <div className="x-frame-drop-version-control-div-51">
                         <span>{snap.date}</span>
                         <span>&bull;</span>
                         <span>{snap.sectionsCount} Sections</span>
@@ -303,19 +304,19 @@ export function FrameDropVersionControl() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="x-frame-drop-version-control-div-52">
                     {isActive ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider">
-                        <Check className="w-3.5 h-3.5" />
+                      <span className="x-frame-drop-version-control-span-53">
+                        <Check className="x-frame-drop-version-control-cpu-28" />
                         Current Active State
                       </span>
                     ) : (
                       <button
                         type="button"
                         onClick={() => handleSimulateRollback(snap.id, snap.name)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0C3823] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs hover:bg-[#164E33] transition-colors cursor-pointer"
+                        className="x-frame-drop-version-control-button-54"
                       >
-                        <RotateCcw className="w-3 h-3" />
+                        <RotateCcw className="x-frame-drop-version-control-external-link-12" />
                         <span>Rollback to This</span>
                       </button>
                     )}
@@ -327,43 +328,43 @@ export function FrameDropVersionControl() {
         </div>
 
         {/* Release Version History Section */}
-        <div className="rounded-[32px] border border-[#141915]/10 bg-white p-6 sm:p-10 shadow-sm mb-16">
-          <div className="flex items-center justify-between pb-6 border-b border-[#141915]/10 mb-8">
+        <div className="x-frame-drop-version-control-div-31">
+          <div className="x-frame-drop-version-control-div-55">
             <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0C3823] bg-[#0C3823]/10 px-3 py-1 rounded-full">
+              <span className="x-frame-drop-version-control-span-33">
                 Version History
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold uppercase text-[#141915] mt-2">
+              <h2 className="x-frame-drop-version-control-h2-34">
                 Release Timeline &amp; Changelog
               </h2>
             </div>
-            <span className="font-mono text-xs text-[#0C3823] font-bold">
+            <span className="x-frame-drop-version-control-span-56">
               BUILD #2026.10-STABLE
             </span>
           </div>
 
-          <div className="space-y-8">
+          <div className="x-frame-drop-version-control-div-57">
             {releases.map((rel) => (
-              <div key={rel.version} className="relative pl-6 sm:pl-8 border-l-2 border-[#0C3823]/20 pb-6 last:pb-0">
-                <div className="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-[#0C3823] border-4 border-white" />
-                <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <span className="font-heading text-xl font-bold text-[#141915]">
+              <div key={rel.version} className="x-frame-drop-version-control-div-58">
+                <div className="x-frame-drop-version-control-div-59" />
+                <div className="x-frame-drop-version-control-div-60">
+                  <span className="x-frame-drop-version-control-span-61">
                     {rel.version}
                   </span>
-                  <span className="text-xs font-mono font-bold text-[#0C3823] bg-[#0C3823]/10 px-2.5 py-0.5 rounded-full">
+                  <span className="x-frame-drop-version-control-span-62">
                     {rel.badge}
                   </span>
-                  <span className="text-xs text-[#666C64]">
+                  <span className="x-frame-drop-version-control-span-63">
                     {rel.date}
                   </span>
                 </div>
-                <p className="text-sm font-medium text-[#141915] mb-4">
+                <p className="x-frame-drop-version-control-p-64">
                   {rel.summary}
                 </p>
-                <ul className="space-y-2 text-xs sm:text-sm text-[#555C54]">
+                <ul className="x-frame-drop-version-control-ul-65">
                   {rel.changes.map((change, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#0C3823] mt-2 shrink-0" />
+                    <li key={idx} className="x-frame-drop-version-control-li-66">
+                      <span className="x-frame-drop-version-control-span-67" />
                       <span>{change}</span>
                     </li>
                   ))}

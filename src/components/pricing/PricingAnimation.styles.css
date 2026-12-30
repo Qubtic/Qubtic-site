@@ -1,0 +1,37 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-pricing-animation-div-1 {
+    pointer-events: none;
+    aspect-ratio: 1;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    margin-inline: auto;
+    display: flex;
+    position: relative;
+  }
+
+  .x-pricing-animation-div-2 {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    position: absolute;
+    inset: 0;
+  }
+
+  .x-pricing-animation-div-3 {
+    height: calc(var(--spacing) * 10);
+    width: calc(var(--spacing) * 10);
+    animation: var(--animate-spin);
+    border-style: var(--tw-border-style);
+    border-width: 3px;
+    border-color: #0c3823 oklab(30.4443% -.0567835 .0225257 / .2) oklab(30.4443% -.0567835 .0225257 / .2);
+    border-radius: 3.40282e38px;
+  }
+
+  .x-pricing-animation-div-4 {
+    width: 100%;
+    height: 100%;
+  }
+}

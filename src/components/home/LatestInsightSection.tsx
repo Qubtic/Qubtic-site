@@ -1,4 +1,5 @@
 'use client';
+import './LatestInsightSection.styles.css';
 
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
@@ -13,49 +14,49 @@ const insights = [
 
 export default function LatestInsightSection() {
   return (
-    <section className="py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section className="x-latest-insight-section-section-1">
+      <div className="x-latest-insight-section-div-2">
         <motion.div
           initial={false}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-12 flex flex-col gap-6 border-b border-[#164E33]/15 pb-8 sm:flex-row sm:items-end sm:justify-between"
+          className="x-latest-insight-section-div-3"
         >
-          <div className="flex flex-col items-start gap-2">
-            <h2 className="font-heading text-4xl font-semibold tracking-[-0.05em] text-[#164E33] sm:text-5xl md:text-6xl">
+          <div className="x-latest-insight-section-div-4">
+            <h2 className="x-latest-insight-section-h2-5">
               Latest insight
             </h2>
           </div>
-          <Link href="/blog" className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#164E33] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0C3823] hover:shadow-[0_12px_24px_rgba(22,78,51,0.18)]">
+          <Link href="/blog" className="group x-latest-insight-section-link-6">
             <span>View all articles</span>
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="x-latest-insight-section-arrow-up-right-7" />
           </Link>
         </motion.div>
 
-        <div className="grid gap-7 md:grid-cols-3">
+        <div className="x-latest-insight-section-div-8">
           {insights.map((item, index) => (
             <motion.article
               key={item.slug}
               initial={false}
               animate={{ opacity: 1, y: 0 }}
-              className="h-full"
+              className="x-latest-insight-section-article-9"
             >
-              <Link href={`/blog/${item.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-[#164E33]/15 bg-white shadow-[0_18px_50px_rgba(22,78,51,0.08)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_65px_rgba(22,78,51,0.15)]">
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#E7ECE8]">
-                  <CloudImage src={item.image} alt={item.title} fill className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" sizes="(max-width: 768px) 100vw, 33vw" crop={{ type: 'auto', source: true }} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#082417]/35 via-transparent to-transparent opacity-70" />
-                  <span className="absolute left-5 top-5 rounded-full border border-white/50 bg-white/85 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#164E33] backdrop-blur-md">{item.category}</span>
+              <Link href={`/blog/${item.slug}`} className="group x-latest-insight-section-link-10">
+                <div className="x-latest-insight-section-div-11">
+                  <CloudImage src={item.image} alt={item.title} fill className="x-latest-insight-section-cloud-image-12" sizes="(max-width: 768px) 100vw, 33vw" crop={{ type: 'auto', source: true }} />
+                  <div className="x-latest-insight-section-div-13" />
+                  <span className="x-latest-insight-section-span-14">{item.category}</span>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="mb-4 flex items-center justify-between text-xs text-[#164E33]/55">
+                <div className="x-latest-insight-section-div-15">
+                  <div className="x-latest-insight-section-div-16">
                     <span>Insight {String(index + 1).padStart(2, '0')}</span>
                     <span>{item.readTime} read</span>
                   </div>
-                  <h3 className="mb-7 font-heading text-xl font-medium leading-[1.25] tracking-[-0.04em] text-[#141915] sm:text-2xl">{item.title}</h3>
-                  <div className="mt-auto flex items-center justify-between border-t border-[#164E33]/12 pt-5 text-sm font-medium text-[#164E33]">
+                  <h3 className="x-latest-insight-section-h3-17">{item.title}</h3>
+                  <div className="x-latest-insight-section-div-18">
                     <span>Read article</span>
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#164E33] text-white transition-transform duration-300 group-hover:rotate-45">
-                      <ArrowUpRight className="h-5 w-5" />
+                    <span className="x-latest-insight-section-span-19">
+                      <ArrowUpRight className="x-latest-insight-section-arrow-up-right-20" />
                     </span>
                   </div>
                 </div>

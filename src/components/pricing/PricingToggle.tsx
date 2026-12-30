@@ -1,4 +1,5 @@
 'use client';
+import './PricingToggle.styles.css';
 
 import { cn } from '@/lib/utils';
 
@@ -9,15 +10,15 @@ interface PricingToggleProps {
 
 export function PricingToggle({ isAnnual, onToggle }: PricingToggleProps) {
   return (
-    <div className="flex items-center justify-center gap-3">
-      <div className="bg-[#F0EDE5] border border-[#E5E0D8] p-1.5 rounded-full flex items-center shadow-inner">
+    <div className="x-pricing-toggle-div-1">
+      <div className="x-pricing-toggle-div-2">
         <button
           onClick={() => onToggle(false)}
           className={cn(
-            'px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer',
+            'x-pricing-toggle-button-3',
             !isAnnual
-              ? 'bg-[#141915] text-white shadow-xs'
-              : 'text-[#666C64] hover:text-[#141915]'
+              ? 'x-pricing-toggle-button-4'
+              : 'x-pricing-toggle-button-5'
           )}
         >
           Monthly
@@ -25,14 +26,14 @@ export function PricingToggle({ isAnnual, onToggle }: PricingToggleProps) {
         <button
           onClick={() => onToggle(true)}
           className={cn(
-            'px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-2',
+            'x-pricing-toggle-button-6',
             isAnnual
-              ? 'bg-[#0C3823] text-white shadow-xs'
-              : 'text-[#666C64] hover:text-[#141915]'
+              ? 'x-pricing-toggle-button-7'
+              : 'x-pricing-toggle-button-5'
           )}
         >
           <span>Annual Plan</span>
-          <span className="bg-[#CCFF00] text-[#141915] text-[10px] font-black px-2 py-0.5 rounded-full">
+          <span className="x-pricing-toggle-span-8">
             SAVE 20%
           </span>
         </button>

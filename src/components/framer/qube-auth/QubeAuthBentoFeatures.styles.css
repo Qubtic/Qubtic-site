@@ -1,0 +1,18 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-qube-auth-bento-features-div-1 {
+    grid-column: 8;
+  }
+
+  .x-qube-auth-bento-features-div-2 {
+    grid-column: 4;
+  }
+
+  .x-qube-auth-bento-features-div-3 {
+    grid-column: 6;
+  }
+
+  .x-qube-auth-bento-features-div-4 {
+    grid-column: 12;
+  }
+}

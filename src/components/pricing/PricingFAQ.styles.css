@@ -1,0 +1,71 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-pricing-faq-div-1 {
+    max-width: var(--container-3xl);
+    margin-inline: auto;
+  }
+
+  :where(.x-pricing-faq-div-1 > :not(:last-child)) {
+    --tw-divide-y-reverse: 0;
+    border-bottom-style: var(--tw-border-style);
+    border-top-style: var(--tw-border-style);
+    border-top-width: calc(1px * var(--tw-divide-y-reverse));
+    border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+    border-color: #e5e0d8;
+  }
+
+  .x-pricing-faq-div-1 {
+    border-block-style: var(--tw-border-style);
+    border-block-width: 1px;
+    border-color: #e5e0d8;
+  }
+
+  .x-pricing-faq-div-2 {
+    padding-block: calc(var(--spacing) * 6);
+  }
+
+  .x-pricing-faq-button-3 {
+    cursor: pointer;
+    justify-content: space-between;
+    align-items: center;
+    gap: calc(var(--spacing) * 4);
+    text-align: left;
+    width: 100%;
+    font-family: var(--font-sora);
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: #141915;
+    display: flex;
+  }
+
+  .x-pricing-faq-chevron-down-4 {
+    height: calc(var(--spacing) * 5);
+    width: calc(var(--spacing) * 5);
+    color: #0c3823;
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: .2s;
+    flex-shrink: 0;
+    transition-duration: .2s;
+  }
+
+  .x-pricing-faq-chevron-down-5 {
+    rotate: 180deg;
+  }
+
+  .x-pricing-faq-div-6 {
+    padding-top: calc(var(--spacing) * 3);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+    color: #666c64;
+    --tw-duration: .2s;
+    transition-duration: .2s;
+  }
+}

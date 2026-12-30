@@ -1,4 +1,5 @@
 'use client';
+import './FrameDropBlogArticle.styles.css';
 
 import * as React from 'react';
 import Link from 'next/link';
@@ -14,36 +15,36 @@ interface FrameDropBlogArticleProps {
 
 export function FrameDropBlogArticle({ onInstallClick }: FrameDropBlogArticleProps) {
   return (
-    <article id="engineering-story" className="py-16 sm:py-20 lg:py-28 relative">
-      <div className="relative mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+    <article id="engineering-story" className="x-frame-drop-blog-article-article-1">
+      <div className="x-frame-drop-blog-article-div-2">
         
         {/* Article Meta Header */}
-        <div className="text-center mb-12 sm:mb-16">
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold uppercase tracking-wider text-[#666C64] mb-4">
-            <span className="flex items-center gap-1.5 text-[#0C3823]">
-              <User className="w-3.5 h-3.5" />
+        <div className="x-frame-drop-blog-article-div-3">
+          <div className="x-frame-drop-blog-article-div-4">
+            <span className="x-frame-drop-blog-article-span-5">
+              <User className="x-frame-drop-blog-article-user-6" />
               By Qubtic Technologies Team
             </span>
             <span>•</span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" />
+            <span className="x-frame-drop-blog-article-span-7">
+              <Clock className="x-frame-drop-blog-article-user-6" />
               Reading Time: 3 min
             </span>
             <span>•</span>
-            <span className="rounded-full bg-[#0C3823]/10 px-3 py-0.5 text-[#0C3823] font-bold">
+            <span className="x-frame-drop-blog-article-span-8">
               Engineering Deep-Dive
             </span>
           </div>
 
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight text-[#141915] leading-[1.08] text-balance">
+          <h2 className="x-frame-drop-blog-article-h2-9">
             Introducing Frame Drop: Bringing Engineering Precision to the Framer Canvas
           </h2>
         </div>
 
         {/* Editorial Body Content */}
-        <div className="bg-white rounded-[32px] sm:rounded-[40px] border border-[#141915]/10 p-8 sm:p-12 md:p-16 shadow-sm space-y-8 text-base sm:text-lg text-[#333831] leading-relaxed">
+        <div className="x-frame-drop-blog-article-div-10">
           
-          <p className="text-lg sm:text-xl font-normal text-[#141915] leading-relaxed">
+          <p className="x-frame-drop-blog-article-p-11">
             At Qubtic Technologies, our mission has always been to bridge the gap between world-class product design and robust engineering infrastructure.
           </p>
 
@@ -51,55 +52,55 @@ export function FrameDropBlogArticle({ onInstallClick }: FrameDropBlogArticlePro
             When designing for the web in tools like Framer, teams often run into a recurring challenge: rebuilding standard UI patterns from scratch, maintaining consistent accessibility standards, and ensuring design token harmony across multiple breakpoints.
           </p>
 
-          <div className="my-10 border-y border-[#141915]/10 py-8">
-            <h3 className="font-heading text-2xl sm:text-3xl font-bold uppercase text-[#0C3823] mb-6">
+          <div className="x-frame-drop-blog-article-div-12">
+            <h3 className="x-frame-drop-blog-article-h3-13">
               Why We Built Frame Drop
             </h3>
-            <p className="text-base text-[#555C54] mb-6">
-              We built <strong className="text-[#141915]">Frame Drop</strong> to give founders, freelancers, and enterprise design teams an unfair speed advantage:
+            <p className="x-frame-drop-blog-article-p-14">
+              We built <strong className="x-frame-drop-blog-article-strong-15">Frame Drop</strong> to give founders, freelancers, and enterprise design teams an unfair speed advantage:
             </p>
 
-            <div className="space-y-6">
+            <div className="x-frame-drop-blog-article-div-16">
               {/* Point 1 */}
-              <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#0C3823] text-white font-mono text-sm font-bold shadow-xs">
+              <div className="x-frame-drop-blog-article-div-17">
+                <div className="x-frame-drop-blog-article-div-18">
                   01
                 </div>
                 <div>
-                  <h4 className="font-heading text-lg font-bold uppercase text-[#141915]">
+                  <h4 className="x-frame-drop-blog-article-h4-19">
                     No generic templates
                   </h4>
-                  <p className="mt-1 text-sm sm:text-base text-[#555C54] leading-relaxed">
+                  <p className="x-frame-drop-blog-article-p-20">
                     Instead of rigid full-site templates that take days to customize, Frame Drop provides modular, hyper-flexible sections that drop in cleanly alongside your existing canvas work.
                   </p>
                 </div>
               </div>
 
               {/* Point 2 */}
-              <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#0C3823] text-white font-mono text-sm font-bold shadow-xs">
+              <div className="x-frame-drop-blog-article-div-17">
+                <div className="x-frame-drop-blog-article-div-18">
                   02
                 </div>
                 <div>
-                  <h4 className="font-heading text-lg font-bold uppercase text-[#141915]">
+                  <h4 className="x-frame-drop-blog-article-h4-19">
                     Engineered with accessibility first
                   </h4>
-                  <p className="mt-1 text-sm sm:text-base text-[#555C54] leading-relaxed">
+                  <p className="x-frame-drop-blog-article-p-20">
                     Aesthetics shouldn&apos;t sacrifice usability. Frame Drop features an integrated preflight engine checking WCAG AA compliance, text contrasts, and touch targets in real time.
                   </p>
                 </div>
               </div>
 
               {/* Point 3 */}
-              <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#0C3823] text-white font-mono text-sm font-bold shadow-xs">
+              <div className="x-frame-drop-blog-article-div-17">
+                <div className="x-frame-drop-blog-article-div-18">
                   03
                 </div>
                 <div>
-                  <h4 className="font-heading text-lg font-bold uppercase text-[#141915]">
+                  <h4 className="x-frame-drop-blog-article-h4-19">
                     True token harmony
                   </h4>
-                  <p className="mt-1 text-sm sm:text-base text-[#555C54] leading-relaxed">
+                  <p className="x-frame-drop-blog-article-p-20">
                     Your brand isn&apos;t static. Custom font pickers, border radii, and color overrides propagate instantaneously to all inserted components.
                   </p>
                 </div>
@@ -108,26 +109,26 @@ export function FrameDropBlogArticle({ onInstallClick }: FrameDropBlogArticlePro
           </div>
 
           <div>
-            <h3 className="font-heading text-2xl font-bold uppercase text-[#141915] mb-4">
+            <h3 className="x-frame-drop-blog-article-h3-21">
               Start Building with Frame Drop
             </h3>
-            <p className="text-base text-[#555C54] leading-relaxed mb-8">
+            <p className="x-frame-drop-blog-article-p-22">
               Frame Drop is available directly inside the Framer Plugin Marketplace. Start free with essential components or unlock Frame Drop Pro for unlimited access to the entire design kit.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="x-frame-drop-blog-article-div-23">
               <button
                 type="button"
                 onClick={onInstallClick}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0C3823] px-7 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-[#164E33] hover:-translate-y-0.5 cursor-pointer"
+                className="x-frame-drop-blog-article-button-24"
               >
                 <span>Launch Frame Drop in Framer</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="x-frame-drop-blog-article-arrow-up-right-25" />
               </button>
 
               <Link
                 href="#catalog"
-                className="inline-flex items-center gap-2 rounded-full border border-[#141915]/20 bg-[#F4EFE6] px-6 py-3 text-sm font-semibold text-[#141915] transition-all duration-200 hover:bg-white"
+                className="x-frame-drop-blog-article-link-26"
               >
                 <span>View Component Catalog</span>
               </Link>

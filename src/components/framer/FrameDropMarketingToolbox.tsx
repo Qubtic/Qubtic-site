@@ -1,4 +1,5 @@
 'use client';
+import './FrameDropMarketingToolbox.styles.css';
 
 import * as React from 'react';
 import Image from 'next/image';
@@ -70,7 +71,7 @@ Try it out on Framer today or explore the docs at https://qubtic.tech/framer/fra
       dims: '1024 × 461 PNG',
       src: '/images/framedrop-banner.png',
       desc: 'Primary promotional banner, social graph preview, and marketing asset.',
-      aspect: 'aspect-[1024/461]',
+      aspect: 'x-frame-drop-marketing-toolbox-aspect-1',
       bgDark: false,
     },
     {
@@ -78,7 +79,7 @@ Try it out on Framer today or explore the docs at https://qubtic.tech/framer/fra
       dims: '1024 × 1024 PNG',
       src: '/images/brand/frame-drop-logo.png',
       desc: 'Official square identity mark with blue camera frame & droplet stack.',
-      aspect: 'aspect-square',
+      aspect: 'x-frame-drop-marketing-toolbox-aspect-2',
       bgDark: false,
     },
     {
@@ -86,47 +87,47 @@ Try it out on Framer today or explore the docs at https://qubtic.tech/framer/fra
       dims: 'Alpha PNG',
       src: '/images/brand/frame-drop-icon-transparent.png',
       desc: 'Clean transparent cutout for dark navigation bars, badges, and button icons.',
-      aspect: 'aspect-square',
+      aspect: 'x-frame-drop-marketing-toolbox-aspect-2',
       bgDark: true,
     },
   ];
 
   return (
-    <section id="marketing-toolbox" className="scroll-mt-36 py-12 sm:py-16 relative">
-      <div className="relative mx-auto w-full">
+    <section id="marketing-toolbox" className="x-frame-drop-marketing-toolbox-section-3">
+      <div className="x-frame-drop-marketing-toolbox-div-4">
 
         {/* Header */}
-        <div className="mb-12 max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#0C3823]/15 bg-white/70 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#0C3823] mb-4 shadow-2xs backdrop-blur-md">
-            <Share2 className="w-3.5 h-3.5 text-[#0C3823]" />
+        <div className="x-frame-drop-marketing-toolbox-div-5">
+          <span className="x-frame-drop-marketing-toolbox-span-6">
+            <Share2 className="x-frame-drop-marketing-toolbox-share2-7" />
             AGENCY &amp; CREATOR PRESS KIT
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-[#141915] leading-[1.05]">
+          <h2 className="x-frame-drop-marketing-toolbox-h2-8">
             Social &amp; Brand Assets
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[#555C54] leading-relaxed">
+          <p className="x-frame-drop-marketing-toolbox-p-9">
             Ready-to-publish marketing assets, official logos &amp; banners, developer launch threads, and structured SEO metadata.
           </p>
         </div>
 
         {/* Tab Buttons */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-8">
+        <div className="x-frame-drop-marketing-toolbox-div-10">
           <button
             onClick={() => setActiveTab('brand')}
             className={cn(
-              'flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer border',
+              'x-frame-drop-marketing-toolbox-button-11',
               activeTab === 'brand'
-                ? 'bg-[#0066FF] text-white border-[#0066FF] shadow-xs'
-                : 'bg-white text-[#666C64] border-[#141915]/10 hover:bg-[#F4EFE6]'
+                ? 'x-frame-drop-marketing-toolbox-button-12'
+                : 'x-frame-drop-marketing-toolbox-button-13'
             )}
           >
-            <div className="w-4 h-4 rounded bg-[#0066FF]/20 flex items-center justify-center p-0.5">
+            <div className="x-frame-drop-marketing-toolbox-div-14">
               <Image
                 src="/images/brand/frame-drop-icon-transparent.png"
                 alt="Frame Drop"
                 width={16}
                 height={16}
-                className="w-full h-full object-contain brightness-110"
+                className="x-frame-drop-marketing-toolbox-image-15"
               />
             </div>
             Official Brand Assets
@@ -135,116 +136,116 @@ Try it out on Framer today or explore the docs at https://qubtic.tech/framer/fra
           <button
             onClick={() => setActiveTab('twitter')}
             className={cn(
-              'flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer border',
+              'x-frame-drop-marketing-toolbox-button-11',
               activeTab === 'twitter'
-                ? 'bg-[#141915] text-white border-[#141915] shadow-xs'
-                : 'bg-white text-[#666C64] border-[#141915]/10 hover:bg-[#F4EFE6]'
+                ? 'x-frame-drop-marketing-toolbox-button-16'
+                : 'x-frame-drop-marketing-toolbox-button-13'
             )}
           >
-            <FaXTwitter className="w-3.5 h-3.5" />
+            <FaXTwitter className="x-frame-drop-marketing-toolbox-fa-xtwitter-17" />
             Twitter / X Launch Thread
           </button>
 
           <button
             onClick={() => setActiveTab('linkedin')}
             className={cn(
-              'flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer border',
+              'x-frame-drop-marketing-toolbox-button-11',
               activeTab === 'linkedin'
-                ? 'bg-[#0077B5] text-white border-[#0077B5] shadow-xs'
-                : 'bg-white text-[#666C64] border-[#141915]/10 hover:bg-[#F4EFE6]'
+                ? 'x-frame-drop-marketing-toolbox-button-18'
+                : 'x-frame-drop-marketing-toolbox-button-13'
             )}
           >
-            <FaLinkedinIn className="w-3.5 h-3.5" />
+            <FaLinkedinIn className="x-frame-drop-marketing-toolbox-fa-xtwitter-17" />
             LinkedIn Announcement
           </button>
 
           <button
             onClick={() => setActiveTab('seo')}
             className={cn(
-              'flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer border',
+              'x-frame-drop-marketing-toolbox-button-11',
               activeTab === 'seo'
-                ? 'bg-[#0C3823] text-white border-[#0C3823] shadow-xs'
-                : 'bg-white text-[#666C64] border-[#141915]/10 hover:bg-[#F4EFE6]'
+                ? 'x-frame-drop-marketing-toolbox-button-19'
+                : 'x-frame-drop-marketing-toolbox-button-13'
             )}
           >
-            <Globe className="w-3.5 h-3.5" />
+            <Globe className="x-frame-drop-marketing-toolbox-fa-xtwitter-17" />
             SEO &amp; Metadata
           </button>
         </div>
 
         {/* Content Box */}
-        <div className="rounded-[32px] border border-[#141915]/10 bg-white p-6 sm:p-10 shadow-sm relative">
+        <div className="x-frame-drop-marketing-toolbox-div-20">
 
           {/* Brand Assets Tab */}
           {activeTab === 'brand' && (
-            <div className="space-y-8">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#141915]/10 gap-3">
-                <span className="font-mono text-xs text-[#666C64] flex items-center gap-2">
-                  <ImageIcon className="w-3.5 h-3.5 text-[#0066FF]" />
+            <div className="x-frame-drop-marketing-toolbox-div-21">
+              <div className="x-frame-drop-marketing-toolbox-div-22">
+                <span className="x-frame-drop-marketing-toolbox-span-23">
+                  <ImageIcon className="x-frame-drop-marketing-toolbox-image-icon-24" />
                   <span>Official Frame Drop Press &amp; Media Kit</span>
                 </span>
-                <span className="text-xs font-mono text-[#0066FF] font-semibold bg-[#0066FF]/10 px-3 py-1 rounded-full w-fit">
+                <span className="x-frame-drop-marketing-toolbox-span-25">
                   High-Resolution • PNG 300DPI
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="x-frame-drop-marketing-toolbox-div-26">
                 {brandAssets.map((asset, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col justify-between rounded-2xl border border-[#141915]/10 bg-[#F8F6F0] p-4 overflow-hidden group hover:border-[#0066FF]/40 transition-colors"
+                    className="group x-frame-drop-marketing-toolbox-div-27"
                   >
                     <div>
                       {/* Image Preview */}
                       <div className={cn(
-                        'relative w-full rounded-xl overflow-hidden border border-[#141915]/10 mb-4 flex items-center justify-center',
+                        'x-frame-drop-marketing-toolbox-div-28',
                         asset.aspect,
-                        asset.bgDark ? 'bg-gradient-to-br from-[#051329] to-[#010915] p-6' : 'bg-white'
+                        asset.bgDark ? 'x-frame-drop-marketing-toolbox-div-29' : 'x-frame-drop-marketing-toolbox-div-30'
                       )}>
                         <Image
                           src={asset.src}
                           alt={asset.title}
                           fill
                           className={cn(
-                            asset.bgDark ? 'object-contain p-4' : 'object-cover'
+                            asset.bgDark ? 'x-frame-drop-marketing-toolbox-image-31' : 'x-frame-drop-marketing-toolbox-image-32'
                           )}
                         />
                       </div>
 
                       {/* Info */}
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <h4 className="font-heading text-base font-bold text-[#141915]">
+                      <div className="x-frame-drop-marketing-toolbox-div-33">
+                        <h4 className="x-frame-drop-marketing-toolbox-h4-34">
                           {asset.title}
                         </h4>
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0066FF] bg-white px-2 py-0.5 rounded border border-[#0066FF]/20">
+                        <span className="x-frame-drop-marketing-toolbox-span-35">
                           {asset.dims}
                         </span>
                       </div>
-                      <p className="text-xs text-[#666C64] leading-relaxed mb-4">
+                      <p className="x-frame-drop-marketing-toolbox-p-36">
                         {asset.desc}
                       </p>
                     </div>
 
                     {/* Actions */}
-                    <div className="flex items-center gap-2 pt-3 border-t border-[#141915]/10">
+                    <div className="x-frame-drop-marketing-toolbox-div-37">
                       <a
                         href={asset.src}
                         download
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#141915] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0066FF] transition-colors cursor-pointer text-center"
+                        className="x-frame-drop-marketing-toolbox-a-38"
                       >
-                        <Download className="w-3.5 h-3.5" />
+                        <Download className="x-frame-drop-marketing-toolbox-fa-xtwitter-17" />
                         <span>Download</span>
                       </a>
                       <button
                         type="button"
                         onClick={() => handleCopy(asset.src, `asset-${idx}`)}
-                        className="inline-flex items-center justify-center gap-1 rounded-full bg-white border border-[#141915]/15 px-3 py-2 text-xs font-semibold text-[#141915] hover:bg-[#EAE5DC] transition-colors cursor-pointer"
+                        className="x-frame-drop-marketing-toolbox-button-39"
                         title="Copy asset path"
                       >
                         {copiedKey === `asset-${idx}` ? (
-                          <Check className="w-3.5 h-3.5 text-[#0C3823]" />
+                          <Check className="x-frame-drop-marketing-toolbox-share2-7" />
                         ) : (
-                          <Copy className="w-3.5 h-3.5 text-[#666C64]" />
+                          <Copy className="x-frame-drop-marketing-toolbox-copy-40" />
                         )}
                         <span>{copiedKey === `asset-${idx}` ? 'Copied' : 'Path'}</span>
                       </button>
@@ -257,22 +258,22 @@ Try it out on Framer today or explore the docs at https://qubtic.tech/framer/fra
 
           {activeTab === 'twitter' && (
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#141915]/10 mb-6">
-                <span className="font-mono text-xs text-[#666C64] flex items-center gap-2">
-                  <FaXTwitter className="w-3.5 h-3.5 text-[#141915]" />
+              <div className="x-frame-drop-marketing-toolbox-div-41">
+                <span className="x-frame-drop-marketing-toolbox-span-23">
+                  <FaXTwitter className="x-frame-drop-marketing-toolbox-fa-xtwitter-42" />
                   <span>X / Twitter Post Thread</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => handleCopy(snippets.twitter, 'twitter')}
-                  className="flex items-center gap-1.5 rounded-full bg-[#141915] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#0C3823] transition-colors cursor-pointer"
+                  className="x-frame-drop-marketing-toolbox-button-43"
                 >
-                  {copiedKey === 'twitter' ? <Check className="w-3.5 h-3.5 text-[#CCFF00]" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedKey === 'twitter' ? <Check className="x-frame-drop-marketing-toolbox-check-44" /> : <Copy className="x-frame-drop-marketing-toolbox-fa-xtwitter-17" />}
                   <span>{copiedKey === 'twitter' ? 'Copied Post!' : 'Copy Thread'}</span>
                 </button>
               </div>
 
-              <pre className="whitespace-pre-wrap font-sans text-sm sm:text-base leading-relaxed text-[#141915] bg-[#F8F6F0] p-6 rounded-2xl border border-[#141915]/5">
+              <pre className="x-frame-drop-marketing-toolbox-pre-45">
                 {snippets.twitter}
               </pre>
             </div>
@@ -280,31 +281,31 @@ Try it out on Framer today or explore the docs at https://qubtic.tech/framer/fra
 
           {activeTab === 'linkedin' && (
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#141915]/10 mb-6">
-                <span className="font-mono text-xs text-[#666C64] flex items-center gap-2">
-                  <FaLinkedinIn className="w-3.5 h-3.5 text-[#0077B5]" />
+              <div className="x-frame-drop-marketing-toolbox-div-41">
+                <span className="x-frame-drop-marketing-toolbox-span-23">
+                  <FaLinkedinIn className="x-frame-drop-marketing-toolbox-fa-linkedin-in-46" />
                   <span>LinkedIn Network Article</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => handleCopy(snippets.linkedin, 'linkedin')}
-                  className="flex items-center gap-1.5 rounded-full bg-[#0077B5] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#005f93] transition-colors cursor-pointer"
+                  className="x-frame-drop-marketing-toolbox-button-47"
                 >
-                  {copiedKey === 'linkedin' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedKey === 'linkedin' ? <Check className="x-frame-drop-marketing-toolbox-fa-xtwitter-17" /> : <Copy className="x-frame-drop-marketing-toolbox-fa-xtwitter-17" />}
                   <span>{copiedKey === 'linkedin' ? 'Copied Post!' : 'Copy Announcement'}</span>
                 </button>
               </div>
 
-              <pre className="whitespace-pre-wrap font-sans text-sm sm:text-base leading-relaxed text-[#141915] bg-[#F8F6F0] p-6 rounded-2xl border border-[#141915]/5">
+              <pre className="x-frame-drop-marketing-toolbox-pre-45">
                 {snippets.linkedin}
               </pre>
             </div>
           )}
 
           {activeTab === 'seo' && (
-            <div className="space-y-6">
-              <div className="flex items-center justify-between pb-4 border-b border-[#141915]/10">
-                <span className="font-mono text-xs text-[#666C64]">HTML Meta &amp; OpenGraph Standard</span>
+            <div className="x-frame-drop-marketing-toolbox-div-48">
+              <div className="x-frame-drop-marketing-toolbox-div-49">
+                <span className="x-frame-drop-marketing-toolbox-span-50">HTML Meta &amp; OpenGraph Standard</span>
                 <button
                   type="button"
                   onClick={() =>
@@ -313,37 +314,37 @@ Try it out on Framer today or explore the docs at https://qubtic.tech/framer/fra
                       'seo-json'
                     )
                   }
-                  className="flex items-center gap-1.5 rounded-full bg-[#0C3823] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#164E33] transition-colors cursor-pointer"
+                  className="x-frame-drop-marketing-toolbox-button-51"
                 >
-                  {copiedKey === 'seo-json' ? <Check className="w-3.5 h-3.5 text-[#CCFF00]" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedKey === 'seo-json' ? <Check className="x-frame-drop-marketing-toolbox-check-44" /> : <Copy className="x-frame-drop-marketing-toolbox-fa-xtwitter-17" />}
                   <span>{copiedKey === 'seo-json' ? 'Copied JSON!' : 'Copy JSON'}</span>
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-4">
-                <div className="bg-[#F8F6F0] p-4 rounded-2xl border border-[#141915]/5">
-                  <span className="text-[11px] font-mono uppercase text-[#0C3823] font-bold block mb-1">
+              <div className="x-frame-drop-marketing-toolbox-div-52">
+                <div className="x-frame-drop-marketing-toolbox-div-53">
+                  <span className="x-frame-drop-marketing-toolbox-span-54">
                     Page Title:
                   </span>
-                  <p className="text-sm font-semibold text-[#141915]">
+                  <p className="x-frame-drop-marketing-toolbox-p-55">
                     {snippets.seo.pageTitle}
                   </p>
                 </div>
 
-                <div className="bg-[#F8F6F0] p-4 rounded-2xl border border-[#141915]/5">
-                  <span className="text-[11px] font-mono uppercase text-[#0C3823] font-bold block mb-1">
+                <div className="x-frame-drop-marketing-toolbox-div-53">
+                  <span className="x-frame-drop-marketing-toolbox-span-54">
                     Meta Description:
                   </span>
-                  <p className="text-sm text-[#555C54] leading-relaxed">
+                  <p className="x-frame-drop-marketing-toolbox-p-56">
                     {snippets.seo.metaDescription}
                   </p>
                 </div>
 
-                <div className="bg-[#F8F6F0] p-4 rounded-2xl border border-[#141915]/5">
-                  <span className="text-[11px] font-mono uppercase text-[#0C3823] font-bold block mb-1">
+                <div className="x-frame-drop-marketing-toolbox-div-53">
+                  <span className="x-frame-drop-marketing-toolbox-span-54">
                     Keywords:
                   </span>
-                  <p className="text-xs font-mono text-[#555C54]">
+                  <p className="x-frame-drop-marketing-toolbox-p-57">
                     {snippets.seo.keywords}
                   </p>
                 </div>

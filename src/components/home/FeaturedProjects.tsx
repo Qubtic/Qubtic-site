@@ -1,4 +1,5 @@
 'use client';
+import './FeaturedProjects.styles.css';
 
 import * as React from 'react';
 import { ArrowUpRight, TrendingUp, CheckCircle2 } from 'lucide-react';
@@ -43,64 +44,64 @@ export default function FeaturedProjects() {
   ];
 
   return (
-    <section className="py-16 md:py-24 border-t border-[#E5E0D8]">
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+    <section className="x-featured-projects-section-1">
+      <div className="x-featured-projects-div-2">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 border-b border-[#E5E0D8] pb-8">
-          <div className="flex flex-col items-start gap-3.5">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#0C3823]/18 bg-[#0C3823]/[0.06] px-4 py-1.5 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0C3823]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0C3823]/80">Featured Case Studies</span>
+        <div className="x-featured-projects-div-3">
+          <div className="x-featured-projects-div-4">
+            <div className="x-featured-projects-div-5">
+              <span className="x-featured-projects-span-6" />
+              <span className="x-featured-projects-span-7">Featured Case Studies</span>
             </div>
-            <h2 className="font-heading text-4xl font-semibold tracking-[-0.05em] text-[#141915] sm:text-5xl md:text-6xl">
+            <h2 className="x-featured-projects-h2-8">
               Our Work
             </h2>
           </div>
           <div>
-            <Button href="/portfolio" variant="outline" size="md" className="group rounded-full px-6 py-3.5 border-[#0C3823]/25 font-semibold">
+            <Button href="/portfolio" variant="outline" size="md" className="group x-featured-projects-button-9">
               <span>View All Projects</span>
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUpRight className="x-featured-projects-arrow-up-right-10" />
             </Button>
           </div>
         </div>
 
         {/* Alternating Project Rows - Matches Editorial Layout */}
-        <div className="flex flex-col gap-16 md:gap-24">
+        <div className="x-featured-projects-div-11">
           {projects.map((project, idx) => {
             const isEven = idx % 2 === 1;
             return (
               <div
                 key={project.slug}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 lg:gap-16 items-center bg-white border border-[#E5E0D8] rounded-[28px] sm:rounded-[36px] md:rounded-[44px] p-6 sm:p-8 md:p-12 lg:p-14 shadow-sm hover:shadow-md transition-shadow"
+                className="x-featured-projects-div-12"
               >
                 {/* Content Column */}
                 <div
-                  className={`lg:col-span-6 flex flex-col justify-center ${isEven ? 'lg:order-2' : 'lg:order-1'
+                  className={`x-featured-projects-div-13 ${isEven ? 'x-featured-projects-div-14' : 'x-featured-projects-div-15'
                     }`}
                 >
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-[#F0EDE5] border border-[#E5E0D8] text-[11px] font-bold uppercase tracking-wider text-[#0C3823]">
+                  <div className="x-featured-projects-div-16">
+                    <span className="x-featured-projects-span-17">
                       {project.tag}
                     </span>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0C3823]/10 text-[#0C3823] text-[11px] font-bold">
-                      <TrendingUp className="w-3.5 h-3.5" />
+                    <div className="x-featured-projects-div-18">
+                      <TrendingUp className="x-featured-projects-trending-up-19" />
                       <span>{project.metric}</span>
                     </div>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[#141915] font-heading mb-4 leading-snug">
+                  <h3 className="x-featured-projects-h3-20">
                     {project.title}
                   </h3>
 
-                  <p className="text-base text-[#666C64] leading-relaxed mb-6 font-normal">
+                  <p className="x-featured-projects-p-21">
                     {project.description}
                   </p>
 
                   {/* Highlights list */}
-                  <ul className="flex flex-col gap-2.5 mb-8">
+                  <ul className="x-featured-projects-ul-22">
                     {project.highlights.map((highlight, i) => (
-                      <li key={i} className="flex items-center gap-2.5 text-sm text-[#141915] font-medium">
-                        <CheckCircle2 className="w-4 h-4 text-[#0C3823] shrink-0" />
+                      <li key={i} className="x-featured-projects-li-23">
+                        <CheckCircle2 className="x-featured-projects-check-circle2-24" />
                         <span>{highlight}</span>
                       </li>
                     ))}
@@ -109,21 +110,21 @@ export default function FeaturedProjects() {
                   <div>
                     <Button href={`/portfolio/${project.slug}`} variant="dark" size="md" className="group">
                       <span>View Case Study</span>
-                      <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <ArrowUpRight className="x-featured-projects-arrow-up-right-10" />
                     </Button>
                   </div>
                 </div>
 
                 {/* Visual Image Column */}
                 <div
-                  className={`lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] rounded-2xl md:rounded-3xl overflow-hidden border border-[#E5E0D8] bg-[#F0EDE5] shadow-inner ${isEven ? 'lg:order-1' : 'lg:order-2'
+                  className={`x-featured-projects-div-25 ${isEven ? 'x-featured-projects-div-15' : 'x-featured-projects-div-14'
                     }`}
                 >
                   <CloudImage
                     src={project.image}
                     alt={project.title}
                     fill
-                    className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                    className="x-featured-projects-cloud-image-26"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     crop={{ type: 'auto', source: true }}
                   />

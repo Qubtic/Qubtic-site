@@ -1,0 +1,7 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-page-transition-main-1 {
+    flex: 1;
+    width: 100%;
+  }
+}

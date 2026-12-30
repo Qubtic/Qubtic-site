@@ -1,4 +1,5 @@
 'use client';
+import './QubeAuthComponentCatalog.styles.css';
 
 import * as React from 'react';
 import { 
@@ -279,10 +280,10 @@ export function QubeAuthComponentCatalog() {
   };
 
   return (
-    <section id="components" className="py-20 lg:py-28 relative bg-[#070D09] text-white overflow-hidden">
+    <section id="components" className="x-qube-auth-component-catalog-section-1">
       {/* Background accents */}
-      <div className="pointer-events-none absolute -left-48 top-1/3 h-96 w-96 rounded-full bg-[#164E33]/30 blur-3xl" />
-      <div className="pointer-events-none absolute -right-48 bottom-1/4 h-96 w-96 rounded-full bg-[#A6FF00]/10 blur-3xl" />
+      <div className="x-qube-auth-component-catalog-div-2" />
+      <div className="x-qube-auth-component-catalog-div-3" />
 
       <div className="qube-container">
         

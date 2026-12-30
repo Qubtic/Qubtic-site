@@ -1,0 +1,114 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .x-button-base-styles-1 {
+    cursor: pointer;
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: .2s;
+    border-radius: 3.40282e38px;
+    justify-content: center;
+    align-items: center;
+    transition-duration: .2s;
+    display: inline-flex;
+  }
+
+  .x-button-base-styles-1:active {
+    scale: .98;
+  }
+
+  .x-button-base-styles-1:disabled {
+    pointer-events: none;
+    opacity: .5;
+  }
+
+  .x-button-dark-2 {
+    color: var(--color-white);
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    background-color: #141915;
+  }
+
+  @media (hover: hover) {
+    .x-button-dark-2:hover {
+      background-color: #0c3823;
+    }
+  }
+
+  .x-button-forest-3 {
+    color: var(--color-white);
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    background-color: #0c3823;
+  }
+
+  @media (hover: hover) {
+    .x-button-forest-3:hover {
+      background-color: #164e33;
+    }
+  }
+
+  .x-button-outline-4 {
+    border-style: var(--tw-border-style);
+    color: #141915;
+    background-color: #0000;
+    border-width: 1px;
+    border-color: #141915;
+  }
+
+  @media (hover: hover) {
+    .x-button-outline-4:hover {
+      color: var(--color-white);
+      background-color: #141915;
+    }
+  }
+
+  .x-button-ghost-5 {
+    color: #141915;
+  }
+
+  @media (hover: hover) {
+    .x-button-ghost-5:hover {
+      background-color: oklab(90.8405% .00214338 .0118905 / .4);
+    }
+  }
+
+  .x-button-lime-6 {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: #141915;
+    background-color: #cf0;
+  }
+
+  @media (hover: hover) {
+    .x-button-lime-6:hover {
+      background-color: #b3e600;
+    }
+  }
+
+  .x-button-sm-7 {
+    gap: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 2);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+
+  .x-button-md-8 {
+    gap: calc(var(--spacing) * 2);
+    padding-inline: calc(var(--spacing) * 6);
+    padding-block: calc(var(--spacing) * 2.5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+
+  .x-button-lg-9 {
+    gap: calc(var(--spacing) * 2.5);
+    padding-inline: calc(var(--spacing) * 8);
+    padding-block: calc(var(--spacing) * 3.5);
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+}

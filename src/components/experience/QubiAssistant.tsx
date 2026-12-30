@@ -1,4 +1,5 @@
 'use client';
+import './QubiAssistant.styles.css';
 
 import * as React from 'react';
 import Link from 'next/link';
@@ -78,7 +79,7 @@ export function QubiAssistant() {
   const remaining = topics.filter((topic) => !asked.includes(topic.id));
 
   return (
-    <div className="fixed bottom-4 right-4 z-[900] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div className="x-qubi-assistant-div-1">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -87,32 +88,32 @@ export function QubiAssistant() {
             initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
-            className="w-[min(340px,calc(100vw-2rem))] overflow-hidden rounded-3xl border border-[#164E33]/15 bg-[#F7F4ED] shadow-[0_24px_60px_rgba(8,36,23,0.25)]"
+            className="x-qubi-assistant-div-2"
           >
-            <div className="flex items-center gap-3 bg-[#0E3825] px-4 py-3 text-white">
-              <QubiFace className="h-10 w-10" />
-              <div className="flex-1">
-                <p className="text-sm font-semibold">Qubi</p>
-                <p className="text-[11px] text-white/60">Quick guide to Qubtic</p>
+            <div className="x-qubi-assistant-div-3">
+              <QubiFace className="x-qubi-assistant-qubi-face-4" />
+              <div className="x-qubi-assistant-div-5">
+                <p className="x-qubi-assistant-p-6">Qubi</p>
+                <p className="x-qubi-assistant-p-7">Quick guide to Qubtic</p>
               </div>
-              <button type="button" onClick={() => setOpen(false)} aria-label="Close guide" className="rounded-full p-1.5 hover:bg-white/10">
-                <X className="h-4 w-4" />
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close guide" className="x-qubi-assistant-button-8">
+                <X className="x-qubi-assistant-x-9" />
               </button>
             </div>
-            <div ref={logRef} aria-live="polite" className="max-h-[45vh] space-y-3 overflow-y-auto p-4 text-sm">
-              <p className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 text-[#141915] shadow-xs">
+            <div ref={logRef} aria-live="polite" className="x-qubi-assistant-div-10">
+              <p className="x-qubi-assistant-p-11">
                 Hi there! What can I help you find?
               </p>
               {asked.map((id) => {
                 const topic = topics.find((item) => item.id === id)!;
                 return (
                   <React.Fragment key={id}>
-                    <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-sm bg-[#164E33] px-3.5 py-2.5 text-white">{topic.question}</p>
-                    <div className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 text-[#141915] shadow-xs">
+                    <p className="x-qubi-assistant-p-12">{topic.question}</p>
+                    <div className="x-qubi-assistant-p-11">
                       <p>{topic.answer}</p>
-                      <Link href={topic.link.href} onClick={() => setOpen(false)} className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#164E33] underline">
+                      <Link href={topic.link.href} onClick={() => setOpen(false)} className="x-qubi-assistant-link-13">
                         {topic.link.label}
-                        <ArrowUpRight className="h-3 w-3" />
+                        <ArrowUpRight className="x-qubi-assistant-arrow-up-right-14" />
                       </Link>
                     </div>
                   </React.Fragment>
@@ -120,9 +121,9 @@ export function QubiAssistant() {
               })}
             </div>
             {remaining.length > 0 && (
-              <div className="flex flex-wrap gap-2 border-t border-[#164E33]/10 p-3">
+              <div className="x-qubi-assistant-div-15">
                 {remaining.map((topic) => (
-                  <button key={topic.id} type="button" onClick={() => setAsked((current) => [...current, topic.id])} className="rounded-full border border-[#164E33]/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#164E33] transition-colors hover:bg-[#164E33] hover:text-white">
+                  <button key={topic.id} type="button" onClick={() => setAsked((current) => [...current, topic.id])} className="x-qubi-assistant-button-16">
                     {topic.question}
                   </button>
                 ))}
@@ -133,12 +134,12 @@ export function QubiAssistant() {
       </AnimatePresence>
 
       {teaser && !open && (
-        <motion.div initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} className="flex max-w-[250px] items-start gap-2 rounded-2xl rounded-br-sm border border-[#164E33]/15 bg-white px-4 py-3 text-xs text-[#141915] shadow-xl">
-          <button type="button" className="text-left" onClick={() => { setOpen(true); setTeaser(false); }}>
+        <motion.div initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} className="x-qubi-assistant-div-17">
+          <button type="button" className="x-qubi-assistant-button-18" onClick={() => { setOpen(true); setTeaser(false); }}>
             Planning a project? I can point you to the right place.
           </button>
-          <button type="button" aria-label="Dismiss" onClick={() => setTeaser(false)} className="text-[#164E33]/50">
-            <X className="h-3.5 w-3.5" />
+          <button type="button" aria-label="Dismiss" onClick={() => setTeaser(false)} className="x-qubi-assistant-button-19">
+            <X className="x-qubi-assistant-x-20" />
           </button>
         </motion.div>
       )}
@@ -149,9 +150,9 @@ export function QubiAssistant() {
         onClick={() => { setOpen((value) => !value); setTeaser(false); }}
         aria-expanded={open}
         aria-label={open ? 'Close Qubi guide' : 'Open Qubi guide'}
-        className="grid h-14 w-14 place-items-center rounded-full bg-[#CCFF00] shadow-[0_12px_30px_rgba(8,36,23,0.3)] transition-transform hover:scale-110 sm:h-16 sm:w-16"
+        className="x-qubi-assistant-button-21"
       >
-        <QubiFace className="h-10 w-10 sm:h-12 sm:w-12" />
+        <QubiFace className="x-qubi-assistant-qubi-face-22" />
       </button>
     </div>
   );

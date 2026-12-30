@@ -1,0 +1,676 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-frame-drop-marketing-toolbox-aspect-1 {
+    aspect-ratio: 1024 / 461;
+  }
+
+  .x-frame-drop-marketing-toolbox-aspect-2 {
+    aspect-ratio: 1;
+  }
+
+  .x-frame-drop-marketing-toolbox-section-3 {
+    scroll-margin-top: calc(var(--spacing) * 36);
+    padding-block: calc(var(--spacing) * 12);
+    position: relative;
+  }
+
+  @media (min-width: 40rem) {
+    .x-frame-drop-marketing-toolbox-section-3 {
+      padding-block: calc(var(--spacing) * 16);
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-div-4 {
+    width: 100%;
+    margin-inline: auto;
+    position: relative;
+  }
+
+  .x-frame-drop-marketing-toolbox-div-5 {
+    margin-bottom: calc(var(--spacing) * 12);
+    max-width: var(--container-3xl);
+  }
+
+  .x-frame-drop-marketing-toolbox-span-6 {
+    margin-bottom: calc(var(--spacing) * 4);
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    border-style: var(--tw-border-style);
+    background-color: #ffffffb3;
+    border-width: 1px;
+    border-color: oklab(30.4443% -.0567835 .0225257 / .15);
+    border-radius: 3.40282e38px;
+    display: inline-flex;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-frame-drop-marketing-toolbox-span-6 {
+      background-color: color-mix(in oklab, var(--color-white) 70%, transparent);
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-span-6 {
+    padding-inline: calc(var(--spacing) * 3.5);
+    padding-block: calc(var(--spacing) * 1.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    --tw-tracking: var(--tracking-widest);
+    letter-spacing: var(--tracking-widest);
+    color: #0c3823;
+    text-transform: uppercase;
+    --tw-shadow: 0 1px var(--tw-shadow-color, #0000000d);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
+  .x-frame-drop-marketing-toolbox-share2-7 {
+    height: calc(var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 3.5);
+    color: #0c3823;
+  }
+
+  .x-frame-drop-marketing-toolbox-h2-8 {
+    font-family: var(--font-sora);
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+    --tw-leading: 1.05;
+    --tw-font-weight: var(--font-weight-bold);
+    line-height: 1.05;
+    font-weight: var(--font-weight-bold);
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+    color: #141915;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 40rem) {
+    .x-frame-drop-marketing-toolbox-h2-8 {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .x-frame-drop-marketing-toolbox-h2-8 {
+      font-size: var(--text-5xl);
+      line-height: var(--tw-leading, var(--text-5xl--line-height));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .x-frame-drop-marketing-toolbox-h2-8 {
+      font-size: var(--text-6xl);
+      line-height: var(--tw-leading, var(--text-6xl--line-height));
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-p-9 {
+    margin-top: calc(var(--spacing) * 4);
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    color: #555c54;
+  }
+
+  @media (min-width: 40rem) {
+    .x-frame-drop-marketing-toolbox-p-9 {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-div-10 {
+    margin-bottom: calc(var(--spacing) * 8);
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    flex-wrap: wrap;
+    display: flex;
+  }
+
+  @media (min-width: 40rem) {
+    .x-frame-drop-marketing-toolbox-div-10 {
+      gap: calc(var(--spacing) * 3);
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-button-11 {
+    cursor: pointer;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    border-style: var(--tw-border-style);
+    padding-inline: calc(var(--spacing) * 5);
+    padding-block: calc(var(--spacing) * 2.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    border-width: 1px;
+    border-radius: 3.40282e38px;
+    display: flex;
+  }
+
+  .x-frame-drop-marketing-toolbox-button-12 {
+    color: var(--color-white);
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, #0000000d);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    background-color: #06f;
+    border-color: #06f;
+  }
+
+  .x-frame-drop-marketing-toolbox-button-13 {
+    background-color: var(--color-white);
+    color: #666c64;
+    border-color: oklab(20.6601% -.0095524 .00525454 / .1);
+  }
+
+  @media (hover: hover) {
+    .x-frame-drop-marketing-toolbox-button-13:hover {
+      background-color: #f4efe6;
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-div-14 {
+    height: calc(var(--spacing) * 4);
+    width: calc(var(--spacing) * 4);
+    padding: calc(var(--spacing) * .5);
+    background-color: oklab(56.3455% -.0384266 -.237719 / .2);
+    border-radius: .25rem;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+
+  .x-frame-drop-marketing-toolbox-image-15 {
+    object-fit: contain;
+    --tw-brightness: brightness(110%);
+    width: 100%;
+    height: 100%;
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+
+  .x-frame-drop-marketing-toolbox-button-16 {
+    color: var(--color-white);
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, #0000000d);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    background-color: #141915;
+    border-color: #141915;
+  }
+
+  .x-frame-drop-marketing-toolbox-fa-xtwitter-17 {
+    height: calc(var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 3.5);
+  }
+
+  .x-frame-drop-marketing-toolbox-button-18 {
+    color: var(--color-white);
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, #0000000d);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    background-color: #0077b5;
+    border-color: #0077b5;
+  }
+
+  .x-frame-drop-marketing-toolbox-button-19 {
+    color: var(--color-white);
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, #0000000d);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    background-color: #0c3823;
+    border-color: #0c3823;
+  }
+
+  .x-frame-drop-marketing-toolbox-div-20 {
+    border-style: var(--tw-border-style);
+    background-color: var(--color-white);
+    padding: calc(var(--spacing) * 6);
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    border-width: 1px;
+    border-color: oklab(20.6601% -.0095524 .00525454 / .1);
+    border-radius: 32px;
+    position: relative;
+  }
+
+  @media (min-width: 40rem) {
+    .x-frame-drop-marketing-toolbox-div-20 {
+      padding: calc(var(--spacing) * 10);
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-div-22 {
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 3);
+    border-bottom-style: var(--tw-border-style);
+    padding-bottom: calc(var(--spacing) * 4);
+    border-color: oklab(20.6601% -.0095524 .00525454 / .1);
+    border-bottom-width: 1px;
+    flex-direction: column;
+    display: flex;
+  }
+
+  @media (min-width: 40rem) {
+    .x-frame-drop-marketing-toolbox-div-22 {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-span-23 {
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: #666c64;
+    display: flex;
+  }
+
+  .x-frame-drop-marketing-toolbox-image-icon-24 {
+    height: calc(var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 3.5);
+    color: #06f;
+  }
+
+  .x-frame-drop-marketing-toolbox-span-25 {
+    width: fit-content;
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: var(--spacing);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: #06f;
+    background-color: oklab(56.3455% -.0384266 -.237719 / .1);
+    border-radius: 3.40282e38px;
+  }
+
+  .x-frame-drop-marketing-toolbox-div-26 {
+    gap: calc(var(--spacing) * 6);
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    display: grid;
+  }
+
+  @media (min-width: 48rem) {
+    .x-frame-drop-marketing-toolbox-div-26 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-div-27 {
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    padding: calc(var(--spacing) * 4);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    background-color: #f8f6f0;
+    border-width: 1px;
+    border-color: oklab(20.6601% -.0095524 .00525454 / .1);
+    flex-direction: column;
+    justify-content: space-between;
+    display: flex;
+    overflow: hidden;
+  }
+
+  @media (hover: hover) {
+    .x-frame-drop-marketing-toolbox-div-27:hover {
+      border-color: oklab(56.3455% -.0384266 -.237719 / .4);
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-div-28 {
+    margin-bottom: calc(var(--spacing) * 4);
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: oklab(20.6601% -.0095524 .00525454 / .1);
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .x-frame-drop-marketing-toolbox-div-29 {
+    --tw-gradient-position: to bottom right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+    --tw-gradient-from: #051329;
+    --tw-gradient-to: #010915;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+    padding: calc(var(--spacing) * 6);
+  }
+
+  .x-frame-drop-marketing-toolbox-div-30 {
+    background-color: var(--color-white);
+  }
+
+  .x-frame-drop-marketing-toolbox-image-31 {
+    object-fit: contain;
+    padding: calc(var(--spacing) * 4);
+  }
+
+  .x-frame-drop-marketing-toolbox-image-32 {
+    object-fit: cover;
+  }
+
+  .x-frame-drop-marketing-toolbox-div-33 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+    justify-content: space-between;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    display: flex;
+  }
+
+  .x-frame-drop-marketing-toolbox-h4-34 {
+    font-family: var(--font-sora);
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: #141915;
+  }
+
+  .x-frame-drop-marketing-toolbox-span-35 {
+    border-style: var(--tw-border-style);
+    background-color: var(--color-white);
+    padding-inline: calc(var(--spacing) * 2);
+    padding-block: calc(var(--spacing) * .5);
+    font-family: var(--font-mono);
+    --tw-font-weight: var(--font-weight-bold);
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+    color: #06f;
+    text-transform: uppercase;
+    border-width: 1px;
+    border-color: oklab(56.3455% -.0384266 -.237719 / .2);
+    border-radius: .25rem;
+  }
+
+  .x-frame-drop-marketing-toolbox-p-36 {
+    margin-bottom: calc(var(--spacing) * 4);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    color: #666c64;
+  }
+
+  .x-frame-drop-marketing-toolbox-div-37 {
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    border-top-style: var(--tw-border-style);
+    padding-top: calc(var(--spacing) * 3);
+    border-color: oklab(20.6601% -.0095524 .00525454 / .1);
+    border-top-width: 1px;
+    display: flex;
+  }
+
+  .x-frame-drop-marketing-toolbox-a-38 {
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2);
+    text-align: center;
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    background-color: #141915;
+    border-radius: 3.40282e38px;
+    flex: 1;
+    display: inline-flex;
+  }
+
+  @media (hover: hover) {
+    .x-frame-drop-marketing-toolbox-a-38:hover {
+      background-color: #06f;
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-button-39 {
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing);
+    border-style: var(--tw-border-style);
+    background-color: var(--color-white);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: #141915;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    border-width: 1px;
+    border-color: oklab(20.6601% -.0095524 .00525454 / .15);
+    border-radius: 3.40282e38px;
+    display: inline-flex;
+  }
+
+  @media (hover: hover) {
+    .x-frame-drop-marketing-toolbox-button-39:hover {
+      background-color: #eae5dc;
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-copy-40 {
+    height: calc(var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 3.5);
+    color: #666c64;
+  }
+
+  .x-frame-drop-marketing-toolbox-div-41 {
+    margin-bottom: calc(var(--spacing) * 6);
+    border-bottom-style: var(--tw-border-style);
+    padding-bottom: calc(var(--spacing) * 4);
+    border-color: oklab(20.6601% -.0095524 .00525454 / .1);
+    border-bottom-width: 1px;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+  }
+
+  .x-frame-drop-marketing-toolbox-fa-xtwitter-42 {
+    height: calc(var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 3.5);
+    color: #141915;
+  }
+
+  .x-frame-drop-marketing-toolbox-button-43 {
+    cursor: pointer;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 1.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    background-color: #141915;
+    border-radius: 3.40282e38px;
+    display: flex;
+  }
+
+  @media (hover: hover) {
+    .x-frame-drop-marketing-toolbox-button-43:hover {
+      background-color: #0c3823;
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-check-44 {
+    height: calc(var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 3.5);
+    color: #cf0;
+  }
+
+  .x-frame-drop-marketing-toolbox-pre-45 {
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    padding: calc(var(--spacing) * 6);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    white-space: pre-wrap;
+    color: #141915;
+    background-color: #f8f6f0;
+    border-width: 1px;
+    border-color: oklab(20.6601% -.0095524 .00525454 / .05);
+  }
+
+  @media (min-width: 40rem) {
+    .x-frame-drop-marketing-toolbox-pre-45 {
+      font-size: var(--text-base);
+      line-height: var(--tw-leading, var(--text-base--line-height));
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-fa-linkedin-in-46 {
+    height: calc(var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 3.5);
+    color: #0077b5;
+  }
+
+  .x-frame-drop-marketing-toolbox-button-47 {
+    cursor: pointer;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 1.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    background-color: #0077b5;
+    border-radius: 3.40282e38px;
+    display: flex;
+  }
+
+  @media (hover: hover) {
+    .x-frame-drop-marketing-toolbox-button-47:hover {
+      background-color: #005f93;
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-div-49 {
+    border-bottom-style: var(--tw-border-style);
+    padding-bottom: calc(var(--spacing) * 4);
+    border-color: oklab(20.6601% -.0095524 .00525454 / .1);
+    border-bottom-width: 1px;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+  }
+
+  .x-frame-drop-marketing-toolbox-span-50 {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: #666c64;
+  }
+
+  .x-frame-drop-marketing-toolbox-button-51 {
+    cursor: pointer;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 1.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    background-color: #0c3823;
+    border-radius: 3.40282e38px;
+    display: flex;
+  }
+
+  @media (hover: hover) {
+    .x-frame-drop-marketing-toolbox-button-51:hover {
+      background-color: #164e33;
+    }
+  }
+
+  .x-frame-drop-marketing-toolbox-div-52 {
+    gap: calc(var(--spacing) * 4);
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    display: grid;
+  }
+
+  .x-frame-drop-marketing-toolbox-div-53 {
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    padding: calc(var(--spacing) * 4);
+    background-color: #f8f6f0;
+    border-width: 1px;
+    border-color: oklab(20.6601% -.0095524 .00525454 / .05);
+  }
+
+  .x-frame-drop-marketing-toolbox-span-54 {
+    margin-bottom: var(--spacing);
+    font-family: var(--font-mono);
+    --tw-font-weight: var(--font-weight-bold);
+    font-size: 11px;
+    font-weight: var(--font-weight-bold);
+    color: #0c3823;
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .x-frame-drop-marketing-toolbox-p-55 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: #141915;
+  }
+
+  .x-frame-drop-marketing-toolbox-p-56 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    color: #555c54;
+  }
+
+  .x-frame-drop-marketing-toolbox-p-57 {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: #555c54;
+  }
+}

@@ -1,4 +1,5 @@
 'use client';
+import './HeroBackdrop.styles.css';
 
 import * as React from 'react';
 
@@ -167,5 +168,5 @@ export function HeroBackdrop() {
     };
   }, []);
 
-  return <canvas ref={ref} className="pointer-events-none absolute inset-x-0 top-0 h-[760px] w-full [mask-image:linear-gradient(to_bottom,black_60%,transparent)]" aria-hidden="true" />;
+  return <canvas ref={ref} className="x-hero-backdrop-canvas-1" aria-hidden="true" />;
 }

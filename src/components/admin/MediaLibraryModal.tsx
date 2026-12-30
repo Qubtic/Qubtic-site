@@ -1,4 +1,5 @@
 'use client';
+import './MediaLibraryModal.styles.css';
 
 import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
@@ -181,31 +182,31 @@ export function MediaLibraryModal({
   );
 
   return createPortal(
-    <div className="fixed inset-0 z-[999999] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200">
-      <div className="bg-white border border-[#E5E0D8] rounded-[28px] w-full max-w-5xl h-[85vh] flex flex-col shadow-2xl overflow-hidden relative z-10">
+    <div className="animate-in fade-in x-media-library-modal-div-1">
+      <div className="x-media-library-modal-div-2">
         {/* Header Bar */}
-        <div className="p-6 border-b border-[#E5E0D8] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#F8F6F0]">
+        <div className="x-media-library-modal-div-3">
           <div>
-            <div className="flex items-center gap-2">
-              <ImageIcon className="w-5 h-5 text-[#0C3823]" />
-              <h2 className="text-lg font-bold uppercase tracking-tight text-[#141915] font-heading">
+            <div className="x-media-library-modal-div-4">
+              <ImageIcon className="x-media-library-modal-image-icon-5" />
+              <h2 className="x-media-library-modal-h2-6">
                 Cloudinary Media Manager
               </h2>
             </div>
-            <p className="text-xs text-[#666C64] mt-0.5">
+            <p className="x-media-library-modal-p-7">
               Browse, manage, and select images live from your Cloudinary account ({resources.length} items)
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <label className={`cursor-pointer px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all inline-flex items-center gap-2 ${
-              uploading ? 'bg-[#082417] text-[#CCFF00] border border-[#CCFF00]/40' : 'bg-[#0C3823] text-white hover:bg-[#164E33]'
+          <div className="x-media-library-modal-div-8">
+            <label className={`x-media-library-modal-label-9 ${
+              uploading ? 'x-media-library-modal-label-10' : 'x-media-library-modal-label-11'
             }`}>
               {uploading ? (
                 <TechLoader size="inline" text="Uploading..." />
               ) : (
                 <>
-                  <UploadCloud className="w-4 h-4 text-[#CCFF00]" />
+                  <UploadCloud className="x-media-library-modal-upload-cloud-12" />
                   <span>Upload New</span>
                 </>
               )}
@@ -214,81 +215,81 @@ export function MediaLibraryModal({
                 accept="image/*"
                 onChange={handleFileUpload}
                 disabled={uploading}
-                className="hidden"
+                className="x-media-library-modal-input-13"
               />
             </label>
             <button
               onClick={fetchMedia}
-              className="p-2 rounded-xl border border-[#E5E0D8] hover:bg-[#F0EDE5] transition-colors"
+              className="x-media-library-modal-button-14"
               title="Refresh"
             >
-              <RefreshCw className={`w-4 h-4 text-[#0C3823] ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`x-media-library-modal-refresh-cw-15 ${loading ? 'x-media-library-modal-refresh-cw-16' : ''}`} />
             </button>
             <button
               onClick={onClose}
-              className="p-2 rounded-xl border border-[#E5E0D8] hover:bg-[#F0EDE5] transition-colors"
+              className="x-media-library-modal-button-14"
             >
-              <X className="w-5 h-5 text-[#141915]" />
+              <X className="x-media-library-modal-x-17" />
             </button>
           </div>
         </div>
 
         {/* Toolbar & Search */}
-        <div className="p-4 border-b border-[#E5E0D8] bg-white flex items-center gap-3">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3.5 top-3 text-[#666C64]" />
+        <div className="x-media-library-modal-div-18">
+          <div className="x-media-library-modal-div-19">
+            <Search className="x-media-library-modal-search-20" />
             <input
               type="text"
               placeholder="Search images by Cloudinary public ID..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-[#E5E0D8] rounded-xl text-xs text-[#141915] focus:outline-none focus:border-[#0C3823]"
+              className="x-media-library-modal-input-21"
             />
           </div>
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-y-auto p-6 bg-[#F8F6F0]/50">
+        <div className="x-media-library-modal-div-22">
           {error && (
-            <div className="p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-900 text-xs space-y-2 mb-6 shadow-sm">
-              <div className="flex items-center gap-2 font-bold text-sm text-amber-950">
-                <span className="text-base">🔑</span>
+            <div className="x-media-library-modal-div-23">
+              <div className="x-media-library-modal-div-24">
+                <span className="x-media-library-modal-span-25">🔑</span>
                 <span>Cloudinary API Credentials Action Required</span>
               </div>
-              <p className="leading-relaxed text-amber-900/90 font-medium">
+              <p className="x-media-library-modal-p-26">
                 {error}
               </p>
-              <div className="pt-2 border-t border-amber-200/80 text-[11px] text-amber-800 space-y-1">
-                <p className="font-bold">How to fix:</p>
-                <ol className="list-decimal pl-4 space-y-1">
+              <div className="x-media-library-modal-div-27">
+                <p className="x-media-library-modal-p-28">How to fix:</p>
+                <ol className="x-media-library-modal-ol-29">
                   <li>Go to your <strong>Cloudinary Dashboard &gt; Product Environment Credentials</strong>.</li>
                   <li>Click the 👁️ <strong>eye icon</strong> next to &quot;API secret&quot; to reveal the full unmasked secret string.</li>
-                  <li>Copy the unmasked secret and update <code className="bg-amber-100 px-1 py-0.5 rounded font-mono font-bold">CLOUDINARY_API_SECRET=your_secret</code> in your <code className="bg-amber-100 px-1 py-0.5 rounded font-mono font-bold">.env</code> file.</li>
+                  <li>Copy the unmasked secret and update <code className="x-media-library-modal-code-30">CLOUDINARY_API_SECRET=your_secret</code> in your <code className="x-media-library-modal-code-30">.env</code> file.</li>
                 </ol>
               </div>
             </div>
           )}
 
           {loading && resources.length === 0 ? (
-            <div className="py-16 flex flex-col items-center justify-center">
+            <div className="x-media-library-modal-div-31">
               <TechLoader size="md" text="Loading Cloudinary Assets..." />
             </div>
           ) : filteredResources.length === 0 && !uploading ? (
-            <div className="py-20 text-center space-y-3">
-              <ImageIcon className="w-12 h-12 text-[#666C64]/30 mx-auto" />
-              <p className="text-sm font-bold text-[#141915]">No Cloudinary images found</p>
-              <p className="text-xs text-[#666C64]">Upload an image to start using it in your website</p>
+            <div className="x-media-library-modal-div-32">
+              <ImageIcon className="x-media-library-modal-image-icon-33" />
+              <p className="x-media-library-modal-p-34">No Cloudinary images found</p>
+              <p className="x-media-library-modal-p-35">Upload an image to start using it in your website</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            <div className="x-media-library-modal-div-36">
               {uploading && (
-                <div className="relative aspect-square rounded-2xl bg-[#082417] border-2 border-[#CCFF00] p-4 flex flex-col items-center justify-center text-center shadow-xl animate-in fade-in zoom-in-95 duration-200">
+                <div className="animate-in fade-in zoom-in-95 x-media-library-modal-div-37">
                   <LumaSpin size={52} color="#CCFF00" />
-                  <span className="mt-3 text-[11px] font-mono font-bold uppercase tracking-wider text-[#CCFF00] flex items-center gap-1.5">
+                  <span className="x-media-library-modal-span-38">
                     <span>Uploading...</span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#CCFF00] animate-ping" />
+                    <span className="x-media-library-modal-span-39" />
                   </span>
-                  <span className="text-[9px] font-medium text-white/70 mt-0.5">Publishing to Cloudinary</span>
+                  <span className="x-media-library-modal-span-40">Publishing to Cloudinary</span>
                 </div>
               )}
               {filteredResources.map((item) => {
@@ -302,51 +303,51 @@ export function MediaLibraryModal({
                         onClose();
                       }
                     }}
-                    className={`group relative bg-white border-2 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all cursor-pointer ${
+                    className={`group x-media-library-modal-div-41 ${
                       isSelected
-                        ? 'border-[#0C3823] ring-4 ring-[#0C3823]/20'
-                        : 'border-[#E5E0D8] hover:border-[#0C3823]/60'
+                        ? 'x-media-library-modal-div-42'
+                        : 'x-media-library-modal-div-43'
                     }`}
                   >
                     {/* Thumbnail Image using CloudImage (CldImage wrapper) */}
-                    <div className="relative aspect-square bg-[#F0EDE5]">
+                    <div className="x-media-library-modal-div-44">
                       <CloudImage
                         src={item.public_id}
                         alt={item.public_id}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="x-media-library-modal-cloud-image-45"
                         crop={{ type: 'auto', source: true }}
                       />
 
                       {isSelected && (
-                        <div className="absolute top-2 left-2 p-1.5 rounded-full bg-[#0C3823] text-[#CCFF00]">
-                          <Check className="w-4 h-4" />
+                        <div className="x-media-library-modal-div-46">
+                          <Check className="x-media-library-modal-check-47" />
                         </div>
                       )}
 
-                      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2.5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-between">
+                      <div className="x-media-library-modal-div-48">
                         <button
                           onClick={(e) => handleCopyId(item.public_id, e)}
-                          className="p-1 rounded-lg bg-white/20 text-white hover:bg-white/40 text-[10px] font-bold inline-flex items-center gap-1"
+                          className="x-media-library-modal-button-49"
                           title="Copy Public ID"
                         >
-                          {copiedId === item.public_id ? <Check className="w-3 h-3 text-[#CCFF00]" /> : <Copy className="w-3 h-3" />}
+                          {copiedId === item.public_id ? <Check className="x-media-library-modal-check-50" /> : <Copy className="x-media-library-modal-copy-51" />}
                         </button>
                         <button
                           onClick={(e) => requestDelete(item.public_id, e)}
-                          className="p-1 rounded-lg bg-red-600/80 text-white hover:bg-red-600"
+                          className="x-media-library-modal-button-52"
                           title="Delete from Cloudinary"
                         >
-                          <Trash2 className="w-3 h-3" />
+                          <Trash2 className="x-media-library-modal-copy-51" />
                         </button>
                       </div>
                     </div>
 
-                    <div className="p-2.5 bg-white border-t border-[#E5E0D8]">
-                      <p className="text-[11px] font-bold text-[#141915] truncate font-mono" title={item.public_id}>
+                    <div className="x-media-library-modal-div-53">
+                      <p className="x-media-library-modal-p-54" title={item.public_id}>
                         {item.public_id}
                       </p>
-                      <div className="flex items-center justify-between text-[9px] text-[#666C64] mt-0.5">
+                      <div className="x-media-library-modal-div-55">
                         <span>{item.format.toUpperCase()}</span>
                         <span>{item.width}×{item.height}</span>
                       </div>
@@ -359,13 +360,13 @@ export function MediaLibraryModal({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-[#E5E0D8] bg-white flex items-center justify-between text-xs text-[#666C64]">
+        <div className="x-media-library-modal-div-56">
           <span>
             Click any image to select it for your project or blog post.
           </span>
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-[#F0EDE5] text-[#141915] font-bold uppercase text-xs hover:bg-[#E5E0D8]"
+            className="x-media-library-modal-button-57"
           >
             Close Media Manager
           </button>

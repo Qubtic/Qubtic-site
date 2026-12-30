@@ -1,0 +1,10 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-framer-auth-page-div-1 {
+    background-color: #070d09;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    display: flex;
+  }
+}

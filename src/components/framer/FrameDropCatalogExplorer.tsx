@@ -1,4 +1,5 @@
 'use client';
+import './FrameDropCatalogExplorer.styles.css';
 
 import * as React from 'react';
 import { 
@@ -36,7 +37,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 2,
     tier: 'free',
-    previewGradient: 'from-[#0C3823] to-[#082417]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-1',
     codeSnippet: `<FrameDropSection kind="hero" variant="image" brandName="Minimal Studio" />`,
   },
   {
@@ -48,7 +49,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 3,
     tier: 'free',
-    previewGradient: 'from-[#164E33] to-[#0C3823]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-2',
     codeSnippet: `<FrameDropSection kind="hero" variant="light" cta="Get started" secondaryCta="Watch product tour" />`,
   },
   {
@@ -60,7 +61,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 3,
     tier: 'pro',
-    previewGradient: 'from-[#141915] to-[#1c221d]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-3',
     codeSnippet: `<FrameDropSection kind="hero" variant="dark" cta="Start free trial" />`,
   },
   {
@@ -72,7 +73,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 5,
     tier: 'free',
-    previewGradient: 'from-[#0A0D0C] to-[#164E33]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-4',
     codeSnippet: `<FrameDropSection kind="hero" variant="light" layout="cards" />`,
   },
   {
@@ -84,7 +85,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 2,
     tier: 'free',
-    previewGradient: 'from-[#1c221d] to-[#0A0D0C]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-5',
     codeSnippet: `<FrameDropSection kind="hero" variant="image" cta="View monograph" />`,
   },
   {
@@ -96,7 +97,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 4,
     tier: 'pro',
-    previewGradient: 'from-[#0C3823] to-[#082417]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-1',
     codeSnippet: `<FrameDropSection kind="hero" layout="agency-hero" variant="dark" />`,
   },
 
@@ -110,7 +111,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['All Breakpoints'],
     slots: 4,
     tier: 'free',
-    previewGradient: 'from-[#141915] to-[#164E33]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-6',
     codeSnippet: `<FrameDropSection kind="navigation" variant="light" />`,
   },
   {
@@ -122,7 +123,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['All Breakpoints'],
     slots: 5,
     tier: 'pro',
-    previewGradient: 'from-[#0C3823]/80 to-[#141915]/90',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-7',
     codeSnippet: `<FrameDropSection kind="navigation" align="center" variant="light" />`,
   },
 
@@ -136,7 +137,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['All Breakpoints'],
     slots: 4,
     tier: 'free',
-    previewGradient: 'from-[#141915] to-[#1a1f1b]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-8',
     codeSnippet: `<FrameDropSection kind="logos" variant="light" />`,
   },
   {
@@ -148,7 +149,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 2,
     tier: 'free',
-    previewGradient: 'from-[#0C3823] to-[#103F29]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-9',
     codeSnippet: `<FrameDropSection kind="testimonial" variant="light" />`,
   },
   {
@@ -160,7 +161,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 2,
     tier: 'pro',
-    previewGradient: 'from-[#0A0D0C] to-[#141915]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-10',
     codeSnippet: `<FrameDropSection kind="testimonial" variant="dark" />`,
   },
   {
@@ -172,7 +173,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 3,
     tier: 'free',
-    previewGradient: 'from-[#141915] to-[#0A0D0C]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-11',
     codeSnippet: `<FrameDropSection kind="stats" variant="dark" />`,
   },
   {
@@ -184,7 +185,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 3,
     tier: 'pro',
-    previewGradient: 'from-[#0C3823] to-[#082417]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-1',
     codeSnippet: `<FrameDropSection kind="stats" variant="light" />`,
   },
   {
@@ -196,7 +197,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 4,
     tier: 'pro',
-    previewGradient: 'from-[#0A0D0C] to-[#121615]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-12',
     codeSnippet: `<FrameDropSection kind="stats" layout="agency-stats" variant="dark" />`,
   },
 
@@ -210,7 +211,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 3,
     tier: 'free',
-    previewGradient: 'from-[#164E33] to-[#0C3823]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-2',
     codeSnippet: `<FrameDropSection kind="features" variant="light" />`,
   },
   {
@@ -222,7 +223,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 3,
     tier: 'free',
-    previewGradient: 'from-[#0C3823] to-[#103F29]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-9',
     codeSnippet: `<FrameDropSection kind="features" variant="light" />`,
   },
   {
@@ -234,7 +235,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 3,
     tier: 'pro',
-    previewGradient: 'from-[#141915] to-[#1a1f1b]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-8',
     codeSnippet: `<FrameDropSection kind="features" variant="dark" />`,
   },
   {
@@ -246,7 +247,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 4,
     tier: 'free',
-    previewGradient: 'from-[#0C3823] to-[#141915]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-13',
     codeSnippet: `<FrameDropSection kind="features" layout="agency-pipeline" variant="light" />`,
   },
 
@@ -260,7 +261,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 4,
     tier: 'free',
-    previewGradient: 'from-[#F4EFE6] to-[#E5E0D8]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-14',
     codeSnippet: `<FrameDropSection kind="services" variant="light" />`,
   },
   {
@@ -272,7 +273,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 4,
     tier: 'pro',
-    previewGradient: 'from-[#0A0D0C] to-[#141915]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-10',
     codeSnippet: `<FrameDropSection kind="services" variant="dark" />`,
   },
   {
@@ -284,7 +285,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 4,
     tier: 'free',
-    previewGradient: 'from-[#0C3823] to-[#082417]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-1',
     codeSnippet: `<FrameDropSection kind="services" layout="agency-matrix" variant="light" />`,
   },
 
@@ -298,7 +299,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 4,
     tier: 'free',
-    previewGradient: 'from-[#141915] to-[#1c221d]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-3',
     codeSnippet: `<FrameDropSection kind="bento" variant="light" />`,
   },
   {
@@ -310,7 +311,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 4,
     tier: 'pro',
-    previewGradient: 'from-[#164E33] to-[#0C3823]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-2',
     codeSnippet: `<FrameDropSection kind="bento" variant="light" />`,
   },
   {
@@ -322,7 +323,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 4,
     tier: 'pro',
-    previewGradient: 'from-[#0A0D0C] to-[#141915]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-10',
     codeSnippet: `<FrameDropSection kind="bento" layout="agency-bento" variant="dark" />`,
   },
 
@@ -336,7 +337,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 3,
     tier: 'free',
-    previewGradient: 'from-[#0C3823] to-[#103F29]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-9',
     codeSnippet: `<FrameDropSection kind="work" variant="light" />`,
   },
   {
@@ -348,7 +349,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 3,
     tier: 'pro',
-    previewGradient: 'from-[#141915] to-[#0A0D0C]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-11',
     codeSnippet: `<FrameDropSection kind="work" variant="dark" />`,
   },
 
@@ -362,7 +363,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 3,
     tier: 'free',
-    previewGradient: 'from-[#0C3823] to-[#082417]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-1',
     codeSnippet: `<FrameDropSection kind="pricing" variant="light" />`,
   },
   {
@@ -374,7 +375,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 3,
     tier: 'pro',
-    previewGradient: 'from-[#0A0D0C] to-[#164E33]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-4',
     codeSnippet: `<FrameDropSection kind="pricing" variant="dark" />`,
   },
 
@@ -388,7 +389,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['All Breakpoints'],
     slots: 3,
     tier: 'free',
-    previewGradient: 'from-[#141915] to-[#1a1f1b]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-8',
     codeSnippet: `<FrameDropSection kind="faq" variant="light" />`,
   },
   {
@@ -400,7 +401,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['All Breakpoints'],
     slots: 3,
     tier: 'pro',
-    previewGradient: 'from-[#0C3823] to-[#103F29]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-9',
     codeSnippet: `<FrameDropSection kind="faq" variant="dark" />`,
   },
 
@@ -414,7 +415,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['All Breakpoints'],
     slots: 2,
     tier: 'free',
-    previewGradient: 'from-[#164E33] to-[#0C3823]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-2',
     codeSnippet: `<FrameDropSection kind="cta" variant="dark" />`,
   },
   {
@@ -426,7 +427,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['All Breakpoints'],
     slots: 3,
     tier: 'pro',
-    previewGradient: 'from-[#0A0D0C] to-[#082417]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-15',
     codeSnippet: `<FrameDropSection kind="cta" variant="dark" />`,
   },
   {
@@ -438,7 +439,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['375px', '768px', '1200px', '1440px'],
     slots: 3,
     tier: 'free',
-    previewGradient: 'from-[#141915] to-[#164E33]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-6',
     codeSnippet: `<FrameDropSection kind="resources" variant="light" />`,
   },
   {
@@ -450,7 +451,7 @@ const catalogData: CatalogItem[] = [
     responsiveBreakpoints: ['All Breakpoints'],
     slots: 4,
     tier: 'free',
-    previewGradient: 'from-[#0C3823] to-[#082417]',
+    previewGradient: 'x-frame-drop-catalog-explorer-preview-gradient-1',
     codeSnippet: `<FrameDropSection kind="footer" variant="light" />`,
   },
 ];
@@ -566,39 +567,39 @@ export function FrameDropCatalogExplorer() {
   };
 
   return (
-    <section id="catalog" className="scroll-mt-36 py-12 sm:py-16 relative">
-      <div className="relative mx-auto w-full">
+    <section id="catalog" className="x-frame-drop-catalog-explorer-section-16">
+      <div className="x-frame-drop-catalog-explorer-div-17">
         
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12 sm:mb-16">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#0C3823]/15 bg-white/70 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#0C3823] mb-4 shadow-2xs backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-[#CCFF00] animate-pulse" />
+        <div className="x-frame-drop-catalog-explorer-div-18">
+          <div className="x-frame-drop-catalog-explorer-div-19">
+            <span className="x-frame-drop-catalog-explorer-span-20">
+              <span className="x-frame-drop-catalog-explorer-span-21" />
               34+ PRODUCTION PRESETS
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-[#141915] leading-[1.05]">
+            <h2 className="x-frame-drop-catalog-explorer-h2-22">
               Interactive Component Catalog
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#555C54] leading-relaxed">
+            <p className="x-frame-drop-catalog-explorer-p-23">
               Explore 34 production-ready Framer sections across all core page archetypes. Each component features responsive container queries, dark/light token duality, and automated WCAG AA compliance.
             </p>
           </div>
 
           {/* Search Box */}
-          <div className="relative w-full sm:w-80">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#666C64]" />
+          <div className="x-frame-drop-catalog-explorer-div-24">
+            <Search className="x-frame-drop-catalog-explorer-search-25" />
             <input
               type="text"
               placeholder="Search 34+ sections..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 rounded-full bg-white border border-[#141915]/15 text-sm text-[#141915] placeholder:text-[#666C64] focus:border-[#0C3823] transition-colors shadow-2xs"
+              className="x-frame-drop-catalog-explorer-input-26"
             />
           </div>
         </div>
 
         {/* Category Pills with Authentic Section Count Badges */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-10 overflow-x-auto pb-2">
+        <div className="x-frame-drop-catalog-explorer-div-27">
           {categories.map((cat) => {
             const count = categoryCounts[cat] || 0;
             const isSelected = selectedCategory === cat;
@@ -608,17 +609,17 @@ export function FrameDropCatalogExplorer() {
                 type="button"
                 onClick={() => handleSelectCategory(cat)}
                 className={cn(
-                  'rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shrink-0 border flex items-center gap-2',
+                  'x-frame-drop-catalog-explorer-button-28',
                   isSelected
-                    ? 'bg-[#0C3823] text-white border-[#0C3823] shadow-xs'
-                    : 'bg-white text-[#666C64] border-[#141915]/10 hover:bg-[#F4EFE6] hover:text-[#141915]'
+                    ? 'x-frame-drop-catalog-explorer-button-29'
+                    : 'x-frame-drop-catalog-explorer-button-30'
                 )}
               >
                 <span>{cat}</span>
                 <span
                   className={cn(
-                    'text-[10px] font-mono px-1.5 py-0.5 rounded-full',
-                    isSelected ? 'bg-white/20 text-[#CCFF00]' : 'bg-[#141915]/5 text-[#666C64]'
+                    'x-frame-drop-catalog-explorer-span-31',
+                    isSelected ? 'x-frame-drop-catalog-explorer-span-32' : 'x-frame-drop-catalog-explorer-span-33'
                   )}
                 >
                   {count}
@@ -629,16 +630,16 @@ export function FrameDropCatalogExplorer() {
         </div>
 
         {/* Component Grid or Empty State */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+        <div className="x-frame-drop-catalog-explorer-div-34">
           {filteredItems.length === 0 ? (
-            <div className="col-span-full rounded-[28px] border border-[#141915]/10 bg-white p-12 text-center shadow-sm">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F4EFE6] text-[#0C3823] mb-4">
-                <Search className="w-6 h-6" />
+            <div className="x-frame-drop-catalog-explorer-div-35">
+              <div className="x-frame-drop-catalog-explorer-div-36">
+                <Search className="x-frame-drop-catalog-explorer-search-37" />
               </div>
-              <h3 className="font-heading text-xl font-bold uppercase text-[#141915] mb-2">
+              <h3 className="x-frame-drop-catalog-explorer-h3-38">
                 No Sections Found
               </h3>
-              <p className="text-sm text-[#555C54] max-w-md mx-auto mb-6">
+              <p className="x-frame-drop-catalog-explorer-p-39">
                 No components match your search term &ldquo;{searchQuery}&rdquo; in category &ldquo;{selectedCategory}&rdquo;.
               </p>
               <button
@@ -647,7 +648,7 @@ export function FrameDropCatalogExplorer() {
                   setSearchQuery('');
                   handleSelectCategory('All Sections');
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0C3823] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#164E33] transition-colors cursor-pointer"
+                className="x-frame-drop-catalog-explorer-button-40"
               >
                 Reset Filters
               </button>
@@ -661,28 +662,28 @@ export function FrameDropCatalogExplorer() {
             return (
               <div
                 key={item.id}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-[#141915]/10 bg-white p-6 sm:p-7 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+                className="group x-frame-drop-catalog-explorer-div-41"
               >
                 <div>
                   {/* Top Bar with Category, Plan Tier & Contrast Score */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#0C3823] bg-[#0C3823]/10 px-2.5 py-1 rounded-full">
+                  <div className="x-frame-drop-catalog-explorer-div-42">
+                    <div className="x-frame-drop-catalog-explorer-div-43">
+                      <span className="x-frame-drop-catalog-explorer-span-44">
                         {item.category}
                       </span>
                       <span
                         className={cn(
-                          'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border',
+                          'x-frame-drop-catalog-explorer-span-45',
                           item.tier === 'pro'
-                            ? 'bg-amber-100 text-amber-900 border-amber-300'
-                            : 'bg-neutral-100 text-neutral-700 border-neutral-300'
+                            ? 'x-frame-drop-catalog-explorer-span-46'
+                            : 'x-frame-drop-catalog-explorer-span-47'
                         )}
                       >
                         {item.tier === 'pro' ? 'Early Bird Pro' : 'Free'}
                       </span>
                     </div>
-                    <span className="flex items-center gap-1 text-[11px] font-mono text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 shrink-0">
-                      <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                    <span className="x-frame-drop-catalog-explorer-span-48">
+                      <ShieldCheck className="x-frame-drop-catalog-explorer-shield-check-49" />
                       WCAG {item.wcagContrast}
                     </span>
                   </div>
@@ -690,59 +691,59 @@ export function FrameDropCatalogExplorer() {
                   {/* Visual Preview Container */}
                   <div
                     className={cn(
-                      'relative aspect-[16/9] w-full rounded-2xl p-4 flex flex-col justify-between overflow-hidden text-white mb-5 bg-gradient-to-br shadow-inner',
+                      'x-frame-drop-catalog-explorer-div-50',
                       item.previewGradient
                     )}
                   >
-                    <div className="flex items-center justify-between text-[10px] font-mono opacity-80">
+                    <div className="x-frame-drop-catalog-explorer-div-51">
                       <span>{item.id}</span>
-                      <span className="flex items-center gap-1">
-                        <Smartphone className="w-3 h-3" />
+                      <span className="x-frame-drop-catalog-explorer-span-52">
+                        <Smartphone className="x-frame-drop-catalog-explorer-smartphone-53" />
                         Responsive
                       </span>
                     </div>
 
                     <div>
-                      <div className="h-1.5 w-16 bg-[#CCFF00] rounded-full mb-1.5" />
-                      <div className="h-2 w-28 bg-white/60 rounded-full" />
+                      <div className="x-frame-drop-catalog-explorer-div-54" />
+                      <div className="x-frame-drop-catalog-explorer-div-55" />
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[10px] font-mono">
+                    <div className="x-frame-drop-catalog-explorer-div-56">
                       <span>{item.slots} Customizable Slots</span>
-                      <span className="text-[#CCFF00]">Native React</span>
+                      <span className="x-frame-drop-catalog-explorer-span-57">Native React</span>
                     </div>
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="font-heading text-xl font-bold uppercase text-[#141915] mb-2 leading-snug">
+                  <h3 className="x-frame-drop-catalog-explorer-h3-58">
                     {item.name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#555C54] leading-relaxed mb-6 font-normal">
+                  <p className="x-frame-drop-catalog-explorer-p-59">
                     {item.description}
                   </p>
                 </div>
 
                 {/* Bottom Actions */}
-                <div className="pt-4 border-t border-[#141915]/10">
-                  <div className="flex items-center gap-2">
+                <div className="x-frame-drop-catalog-explorer-div-60">
+                  <div className="x-frame-drop-catalog-explorer-div-61">
                     <button
                       type="button"
                       onClick={() => handleSimulateDrop(item.id)}
                       className={cn(
-                        'flex-1 flex items-center justify-center gap-2 rounded-full py-2.5 px-4 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xs',
+                        'x-frame-drop-catalog-explorer-button-62',
                         isDropped
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-[#0C3823] text-white hover:bg-[#164E33]'
+                          ? 'x-frame-drop-catalog-explorer-button-63'
+                          : 'x-frame-drop-catalog-explorer-button-64'
                       )}
                     >
                       {isDropped ? (
                         <>
-                          <Check className="w-3.5 h-3.5" />
+                          <Check className="x-frame-drop-catalog-explorer-check-65" />
                           <span>Dropped!</span>
                         </>
                       ) : (
                         <>
-                          <ArrowDownToLine className="w-3.5 h-3.5" />
+                          <ArrowDownToLine className="x-frame-drop-catalog-explorer-check-65" />
                           <span>Drop to Canvas</span>
                         </>
                       )}
@@ -752,33 +753,33 @@ export function FrameDropCatalogExplorer() {
                       type="button"
                       onClick={() => setActiveCodeId(isCodeOpen ? null : item.id)}
                       className={cn(
-                        'p-2.5 rounded-full border transition-colors cursor-pointer',
+                        'x-frame-drop-catalog-explorer-button-66',
                         isCodeOpen
-                          ? 'bg-[#141915] text-white border-[#141915]'
-                          : 'bg-[#F4EFE6] text-[#141915] border-[#141915]/15 hover:bg-white'
+                          ? 'x-frame-drop-catalog-explorer-button-67'
+                          : 'x-frame-drop-catalog-explorer-button-68'
                       )}
                       title="Inspect Component Code"
                       aria-label="Inspect Component Code"
                     >
-                      <Code className="w-4 h-4" />
+                      <Code className="x-frame-drop-catalog-explorer-code-69" />
                     </button>
                   </div>
 
                   {/* Collapsible Code Drawer */}
                   {isCodeOpen && (
-                    <div className="mt-3 rounded-xl bg-[#082417] p-3 text-white font-mono text-[11px] relative">
-                      <div className="flex items-center justify-between pb-2 border-b border-white/10 mb-2 text-[10px] text-white/60">
+                    <div className="x-frame-drop-catalog-explorer-div-70">
+                      <div className="x-frame-drop-catalog-explorer-div-71">
                         <span>Framer Component Import</span>
                         <button
                           type="button"
                           onClick={() => handleCopyCode(item.id, item.codeSnippet)}
-                          className="flex items-center gap-1 text-[#CCFF00] hover:underline cursor-pointer"
+                          className="x-frame-drop-catalog-explorer-button-72"
                         >
-                          {isCopied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                          {isCopied ? <Check className="x-frame-drop-catalog-explorer-smartphone-53" /> : <Copy className="x-frame-drop-catalog-explorer-smartphone-53" />}
                           <span>{isCopied ? 'Copied' : 'Copy'}</span>
                         </button>
                       </div>
-                      <pre className="overflow-x-auto text-[#CCFF00]">
+                      <pre className="x-frame-drop-catalog-explorer-pre-73">
                         <code>{item.codeSnippet}</code>
                       </pre>
                     </div>

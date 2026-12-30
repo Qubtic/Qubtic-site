@@ -1,4 +1,5 @@
 'use client';
+import './luma-spin.styles.css';
 
 import React from 'react';
 import { cn } from '@/lib/utils';
@@ -20,17 +21,17 @@ export const LumaSpin: React.FC<LumaSpinProps> = ({
 
   return (
     <div
-      className={cn('relative aspect-square flex items-center justify-center shrink-0 select-none pointer-events-none', className)}
+      className={cn('x-luma-spin-div-1', className)}
       style={{ width: `${size}px`, height: `${size}px` }}
     >
       <span
-        className="absolute rounded-[50px] luma-spin-anim shadow-[inset_0_0_0_3px] text-[#0C3823]"
+        className="luma-spin-anim x-luma-spin-span-2"
         style={{
           boxShadow: color ? `inset 0 0 0 ${borderWidth}px ${color}` : `inset 0 0 0 ${borderWidth}px currentColor`,
         }}
       />
       <span
-        className="absolute rounded-[50px] luma-spin-anim luma-spin-delay shadow-[inset_0_0_0_3px] text-[#0C3823]"
+        className="luma-spin-anim luma-spin-delay x-luma-spin-span-2"
         style={{
           boxShadow: color ? `inset 0 0 0 ${borderWidth}px ${color}` : `inset 0 0 0 ${borderWidth}px currentColor`,
         }}

@@ -1,4 +1,5 @@
 'use client';
+import './FrameDropPageContent.styles.css';
 
 import * as React from 'react';
 import Link from 'next/link';
@@ -22,7 +23,7 @@ export function FrameDropPageContent() {
   const closeInstall = () => setIsInstallModalOpen(false);
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="x-frame-drop-page-content-div-1">
       {/* Hero Section */}
       <div id="overview">
         <FrameDropHero onInstallClick={openInstall} />
@@ -56,56 +57,56 @@ export function FrameDropPageContent() {
       <FrameDropMarketingToolbox />
 
       {/* Bottom Conversion CTA Section */}
-      <section className="relative py-20 lg:py-28 bg-[#00381F] text-white overflow-hidden mt-16">
-        <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-[#164E33]/40 blur-3xl" />
-        <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-[#CCFF00]/15 blur-3xl" />
+      <section className="x-frame-drop-page-content-section-2">
+        <div className="x-frame-drop-page-content-div-3" />
+        <div className="x-frame-drop-page-content-div-4" />
 
-        <div className="relative mx-auto w-full max-w-[1720px] px-4 sm:px-8 md:px-12 lg:px-16 text-center">
-          <div className="max-w-4xl mx-auto bg-white rounded-[36px] sm:rounded-[48px] p-10 sm:p-16 md:p-20 text-[#141915] shadow-2xl border border-white/40">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#0C3823]/15 bg-[#F4EFE6] px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#0C3823] mb-6 shadow-2xs">
-              <span className="h-2 w-2 rounded-full bg-[#CCFF00] animate-pulse" />
+        <div className="x-frame-drop-page-content-div-5">
+          <div className="x-frame-drop-page-content-div-6">
+            <span className="x-frame-drop-page-content-span-7">
+              <span className="x-frame-drop-page-content-span-8" />
               START BUILDING TODAY
             </span>
 
-            <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight mb-6 leading-tight">
-              Ready to Accelerate Your <br className="hidden sm:inline" />
+            <h2 className="x-frame-drop-page-content-h2-9">
+              Ready to Accelerate Your <br className="x-frame-drop-page-content-br-10" />
               Framer Workflow?
             </h2>
 
-            <p className="text-base sm:text-lg text-[#555C54] max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+            <p className="x-frame-drop-page-content-p-11">
               Join forward-thinking founders, design agencies, and creators building pixel-perfect, WCAG-audited landing pages with Frame Drop by Qubtic.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4">
+            <div className="x-frame-drop-page-content-div-12">
               <button
                 type="button"
                 onClick={openInstall}
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#0C3823] px-8 py-4 text-sm font-semibold text-white shadow-xl hover:bg-[#164E33] hover:-translate-y-0.5 transition-all cursor-pointer"
+                className="x-frame-drop-page-content-button-13"
               >
                 <span>Open on Framer Free</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="x-frame-drop-page-content-arrow-up-right-14" />
               </button>
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2.5 rounded-full border border-[#141915]/20 bg-white px-8 py-4 text-sm font-semibold text-[#141915] hover:bg-[#F4EFE6] hover:-translate-y-0.5 transition-all"
+                className="x-frame-drop-page-content-link-15"
               >
-                <Mail className="w-4 h-4 text-[#0C3823]" />
+                <Mail className="x-frame-drop-page-content-mail-16" />
                 <span>Talk with Qubtic Engineers</span>
               </Link>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-[#666C64]">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <div className="x-frame-drop-page-content-div-17">
+              <span className="x-frame-drop-page-content-span-18">
+                <CheckCircle2 className="x-frame-drop-page-content-check-circle2-19" />
                 No Credit Card Required
               </span>
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <span className="x-frame-drop-page-content-span-18">
+                <ShieldCheck className="x-frame-drop-page-content-check-circle2-19" />
                 Atomic Canvas Safety
               </span>
-              <span className="flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-[#0C3823]" />
+              <span className="x-frame-drop-page-content-span-18">
+                <Sparkles className="x-frame-drop-page-content-mail-16" />
                 34+ Curated Sections
               </span>
             </div>

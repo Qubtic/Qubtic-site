@@ -1,0 +1,75 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-project-filter-div-1 {
+    margin-bottom: calc(var(--spacing) * 12);
+    gap: calc(var(--spacing) * 3);
+    padding-bottom: calc(var(--spacing) * 4);
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .x-project-filter-button-2 {
+    padding-inline: calc(var(--spacing) * 6);
+    padding-block: calc(var(--spacing) * 2.5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: .3s;
+    border-radius: 3.40282e38px;
+    transition-duration: .3s;
+  }
+
+  .x-project-filter-button-3 {
+    background-color: var(--color-blue-500);
+    color: var(--color-white);
+    --tw-shadow: 0 0 15px var(--tw-shadow-color, #3b82f680);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .x-project-filter-button-4 {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: #ffffff0d;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-project-filter-button-4 {
+      border-color: color-mix(in oklab, var(--color-white) 5%, transparent);
+    }
+  }
+
+  .x-project-filter-button-4 {
+    background-color: #ffffff0d;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-project-filter-button-4 {
+      background-color: color-mix(in oklab, var(--color-white) 5%, transparent);
+    }
+  }
+
+  .x-project-filter-button-4 {
+    color: var(--color-slate-400);
+  }
+
+  @media (hover: hover) {
+    .x-project-filter-button-4:hover {
+      background-color: #ffffff1a;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .x-project-filter-button-4:hover {
+        background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+      }
+    }
+
+    .x-project-filter-button-4:hover {
+      color: var(--color-white);
+    }
+  }
+}

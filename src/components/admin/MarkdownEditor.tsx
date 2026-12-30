@@ -1,4 +1,5 @@
 'use client';
+import './MarkdownEditor.styles.css';
 
 import React, { useState, useRef } from 'react';
 import MarkdownIt from 'markdown-it';
@@ -42,7 +43,7 @@ export function MarkdownEditor({
   onChange,
   label = 'Content (Markdown Supported)',
   placeholder = 'Write your article or case study content in Markdown format...',
-  minHeight = 'min-h-[480px]',
+  minHeight = 'x-markdown-editor-min-height-1',
 }: MarkdownEditorProps) {
   const [mode, setMode] = useState<'write' | 'split' | 'preview'>('split');
   const [showMediaModal, setShowMediaModal] = useState(false);
@@ -115,167 +116,167 @@ export function MarkdownEditor({
   };
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="x-markdown-editor-div-2">
       {/* Label and Toolbar header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <label className="text-xs font-bold uppercase tracking-wider text-[#141915] flex items-center gap-2">
-          <FileText className="w-4 h-4 text-[#0C3823]" />
+      <div className="x-markdown-editor-div-3">
+        <label className="x-markdown-editor-label-4">
+          <FileText className="x-markdown-editor-file-text-5" />
           <span>{label}</span>
         </label>
 
         {/* View Mode Toggle Buttons */}
-        <div className="flex items-center gap-1.5 bg-[#F0EDE5] p-1 rounded-xl text-xs font-semibold text-[#666C64]">
+        <div className="x-markdown-editor-div-6">
           <button
             type="button"
             onClick={() => setMode('write')}
-            className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all ${mode === 'write' ? 'bg-white text-[#0C3823] shadow-xs font-bold' : 'hover:text-[#141915]'
+            className={`x-markdown-editor-button-7 ${mode === 'write' ? 'x-markdown-editor-button-8' : 'x-markdown-editor-button-9'
               }`}
           >
-            <Edit3 className="w-3.5 h-3.5" />
+            <Edit3 className="x-markdown-editor-edit3-10" />
             <span>Write</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMode('split')}
-            className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all ${mode === 'split' ? 'bg-white text-[#0C3823] shadow-xs font-bold' : 'hover:text-[#141915]'
+            className={`x-markdown-editor-button-7 ${mode === 'split' ? 'x-markdown-editor-button-8' : 'x-markdown-editor-button-9'
               }`}
           >
-            <Columns className="w-3.5 h-3.5" />
+            <Columns className="x-markdown-editor-edit3-10" />
             <span>Split View</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMode('preview')}
-            className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all ${mode === 'preview' ? 'bg-white text-[#0C3823] shadow-xs font-bold' : 'hover:text-[#141915]'
+            className={`x-markdown-editor-button-7 ${mode === 'preview' ? 'x-markdown-editor-button-8' : 'x-markdown-editor-button-9'
               }`}
           >
-            <Eye className="w-3.5 h-3.5" />
+            <Eye className="x-markdown-editor-edit3-10" />
             <span>Preview MD</span>
           </button>
         </div>
       </div>
 
       {/* Editor Box */}
-      <div className="border border-[#E5E0D8] rounded-2xl bg-white overflow-hidden shadow-xs flex flex-col">
+      <div className="x-markdown-editor-div-11">
         {/* Formatting Toolbar */}
         {mode !== 'preview' && (
-          <div className="p-2 bg-[#F8F6F0] border-b border-[#E5E0D8] flex flex-wrap items-center justify-between gap-1.5 text-xs text-[#141915]">
-            <div className="flex flex-wrap items-center gap-1">
+          <div className="x-markdown-editor-div-12">
+            <div className="x-markdown-editor-div-13">
               <button
                 type="button"
                 onClick={() => insertTag('# ', '')}
-                className="p-1.5 rounded-lg hover:bg-[#E5E0D8] transition-colors"
+                className="x-markdown-editor-button-14"
                 title="Heading 1"
               >
-                <Heading1 className="w-4 h-4 text-[#0C3823]" />
+                <Heading1 className="x-markdown-editor-file-text-5" />
               </button>
               <button
                 type="button"
                 onClick={() => insertTag('## ', '')}
-                className="p-1.5 rounded-lg hover:bg-[#E5E0D8] transition-colors"
+                className="x-markdown-editor-button-14"
                 title="Heading 2"
               >
-                <Heading2 className="w-4 h-4 text-[#0C3823]" />
+                <Heading2 className="x-markdown-editor-file-text-5" />
               </button>
-              <span className="h-4 w-px bg-[#E5E0D8] mx-1" />
+              <span className="x-markdown-editor-span-15" />
               <button
                 type="button"
                 onClick={() => insertTag('**', '**')}
-                className="p-1.5 rounded-lg hover:bg-[#E5E0D8] transition-colors"
+                className="x-markdown-editor-button-14"
                 title="Bold"
               >
-                <Bold className="w-4 h-4" />
+                <Bold className="x-markdown-editor-bold-16" />
               </button>
               <button
                 type="button"
                 onClick={() => insertTag('*', '*')}
-                className="p-1.5 rounded-lg hover:bg-[#E5E0D8] transition-colors"
+                className="x-markdown-editor-button-14"
                 title="Italic"
               >
-                <Italic className="w-4 h-4" />
+                <Italic className="x-markdown-editor-bold-16" />
               </button>
-              <span className="h-4 w-px bg-[#E5E0D8] mx-1" />
+              <span className="x-markdown-editor-span-15" />
               <button
                 type="button"
                 onClick={() => insertTag('- ', '')}
-                className="p-1.5 rounded-lg hover:bg-[#E5E0D8] transition-colors"
+                className="x-markdown-editor-button-14"
                 title="Bullet List"
               >
-                <List className="w-4 h-4" />
+                <List className="x-markdown-editor-bold-16" />
               </button>
               <button
                 type="button"
                 onClick={() => insertTag('1. ', '')}
-                className="p-1.5 rounded-lg hover:bg-[#E5E0D8] transition-colors"
+                className="x-markdown-editor-button-14"
                 title="Numbered List"
               >
-                <ListOrdered className="w-4 h-4" />
+                <ListOrdered className="x-markdown-editor-bold-16" />
               </button>
               <button
                 type="button"
                 onClick={() => insertTag('> ', '')}
-                className="p-1.5 rounded-lg hover:bg-[#E5E0D8] transition-colors"
+                className="x-markdown-editor-button-14"
                 title="Blockquote"
               >
-                <Quote className="w-4 h-4" />
+                <Quote className="x-markdown-editor-bold-16" />
               </button>
               <button
                 type="button"
                 onClick={() => insertTag('```\n', '\n```')}
-                className="p-1.5 rounded-lg hover:bg-[#E5E0D8] transition-colors"
+                className="x-markdown-editor-button-14"
                 title="Code Block"
               >
-                <Code className="w-4 h-4" />
+                <Code className="x-markdown-editor-bold-16" />
               </button>
               <button
                 type="button"
                 onClick={() => insertTag('[Link Title](', ')')}
-                className="p-1.5 rounded-lg hover:bg-[#E5E0D8] transition-colors"
+                className="x-markdown-editor-button-14"
                 title="Insert Link"
               >
-                <LinkIcon className="w-4 h-4" />
+                <LinkIcon className="x-markdown-editor-bold-16" />
               </button>
-              <span className="h-4 w-px bg-[#E5E0D8] mx-1" />
+              <span className="x-markdown-editor-span-15" />
               <button
                 type="button"
                 onClick={() => setShowMediaModal(true)}
-                className="px-2.5 py-1.5 rounded-lg bg-[#0C3823] text-white font-semibold text-[11px] hover:bg-[#164E33] transition-colors flex items-center gap-1.5"
+                className="x-markdown-editor-button-17"
                 title="Insert Image from Cloudinary"
               >
-                <ImageIcon className="w-3.5 h-3.5 text-[#CCFF00]" />
+                <ImageIcon className="x-markdown-editor-image-icon-18" />
                 <span>Add Cloudinary Image</span>
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
-              <label className="cursor-pointer px-2.5 py-1.5 rounded-lg border border-[#E5E0D8] bg-white hover:bg-[#F0EDE5] text-[11px] font-semibold text-[#141915] transition-colors flex items-center gap-1.5">
-                <Upload className="w-3.5 h-3.5 text-[#0C3823]" />
+            <div className="x-markdown-editor-div-19">
+              <label className="x-markdown-editor-label-20">
+                <Upload className="x-markdown-editor-upload-21" />
                 <span>Import .md File</span>
                 <input
                   ref={fileInputRef}
                   type="file"
                   accept=".md,.markdown,.txt"
                   onChange={handleMdFileUpload}
-                  className="hidden"
+                  className="x-markdown-editor-input-22"
                 />
               </label>
 
               <button
                 type="button"
                 onClick={copyMarkdown}
-                className="p-1.5 rounded-lg border border-[#E5E0D8] bg-white hover:bg-[#F0EDE5] transition-colors"
+                className="x-markdown-editor-button-23"
                 title="Copy Markdown"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-[#0C3823]" /> : <Copy className="w-3.5 h-3.5 text-[#666C64]" />}
+                {copied ? <Check className="x-markdown-editor-upload-21" /> : <Copy className="x-markdown-editor-copy-24" />}
               </button>
             </div>
           </div>
         )}
 
         {/* Editor Main Content Container */}
-        <div className={`grid ${mode === 'split' ? 'grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#E5E0D8]' : 'grid-cols-1'}`}>
+        <div className={`x-markdown-editor-div-25 ${mode === 'split' ? 'x-markdown-editor-div-26' : 'x-markdown-editor-div-27'}`}>
           {/* Write Textarea */}
           {mode !== 'preview' && (
             <textarea
@@ -283,13 +284,13 @@ export function MarkdownEditor({
               value={value}
               onChange={(e) => onChange(e.target.value)}
               placeholder={placeholder}
-              className={`w-full ${minHeight} p-4 font-mono text-xs leading-relaxed text-[#141915] bg-[#FDFBF7] focus:outline-none resize-y`}
+              className={`x-markdown-editor-textarea-28 ${minHeight} x-markdown-editor-textarea-29`}
             />
           )}
 
           {/* Rendered Preview Box */}
           {mode !== 'write' && (
-            <div className={`w-full ${minHeight} p-5 bg-white overflow-y-auto prose prose-sm max-w-none`}>
+            <div className={`x-markdown-editor-textarea-28 ${minHeight} prose prose-sm x-markdown-editor-div-30`}>
               <div
                 className="markdown-rendered-body"
                 dangerouslySetInnerHTML={{ __html: renderedHtml }}

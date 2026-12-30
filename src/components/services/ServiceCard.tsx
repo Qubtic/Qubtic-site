@@ -1,4 +1,5 @@
 'use client';
+import './ServiceCard.styles.css';
 
 import Link from 'next/link';
 import { ArrowUpRight, Globe, Layers, ShoppingBag, Palette, Bot, Smartphone, PenTool, Puzzle, Workflow, Search, Megaphone, Server } from 'lucide-react';
@@ -32,25 +33,25 @@ export default function ServiceCard({ title, description, icon, slug }: ServiceC
   return (
     <Link
       href={`/services/${slug}`}
-      className="group block h-full p-8 rounded-[28px] bg-white border border-[#E5E0D8] hover:border-[#0C3823] hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+      className="group x-service-card-link-1"
     >
       <div>
-        <div className="w-12 h-12 rounded-2xl bg-[#0C3823]/10 flex items-center justify-center text-[#0C3823] mb-6 group-hover:bg-[#0C3823] group-hover:text-white transition-colors">
-          <Icon className="w-6 h-6" />
+        <div className="x-service-card-div-2">
+          <Icon className="x-service-card-icon-3" />
         </div>
 
-        <h3 className="text-2xl font-bold text-[#141915] font-heading mb-3 leading-snug">
+        <h3 className="x-service-card-h3-4">
           {title}
         </h3>
 
-        <p className="text-[#666C64] leading-relaxed text-sm mb-8 font-normal">
+        <p className="x-service-card-p-5">
           {description}
         </p>
       </div>
 
-      <div className="pt-4 border-t border-[#E5E0D8] flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#0C3823] group-hover:text-[#164E33]">
+      <div className="x-service-card-div-6">
         <span>Explore Service</span>
-        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        <ArrowUpRight className="x-service-card-arrow-up-right-7" />
       </div>
     </Link>
   );

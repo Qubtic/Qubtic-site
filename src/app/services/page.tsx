@@ -1,3 +1,4 @@
+import './page.styles.css';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -34,96 +35,96 @@ export default async function ServicesPage() {
   };
 
   return (
-    <div className="pb-24 md:pb-32">
+    <div className="x-services-page-div-1">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Hero Section matching Work Hero Background & Animations */}
-      <section className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24 bg-[#FAF8F5]">
+      <section className="x-services-page-section-2">
         {/* Background Glows */}
-        <div className="pointer-events-none absolute -left-40 top-0 h-[32rem] w-[32rem] rounded-full bg-[#164E33]/10 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-40 top-10 h-[32rem] w-[32rem] rounded-full bg-[#CCFF00]/20 blur-[120px]" />
+        <div className="x-services-page-div-3" />
+        <div className="x-services-page-div-4" />
 
-        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 relative z-10">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="x-services-page-div-5">
+          <div className="x-services-page-div-6">
             {/* Left Column: Text & CTAs */}
-            <div className="flex flex-col items-start text-left lg:col-span-6 xl:col-span-6">
+            <div className="x-services-page-div-7">
               {/* Watermark Tag */}
-              <div className="mb-6 flex items-center justify-start gap-3 select-none">
-                <span className="h-px w-10 bg-[#164E33]/30" />
-                <span className="font-heading text-xs font-bold uppercase tracking-[0.25em] text-[#164E33]">
+              <div className="x-services-page-div-8">
+                <span className="x-services-page-span-9" />
+                <span className="x-services-page-span-10">
                   ENGINEERING CAPABILITIES
                 </span>
               </div>
 
-              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold uppercase tracking-tight text-[#141915] leading-[1.02] mb-6">
-                End-To-End Digital <span className="text-[#164E33]">Product Engineering</span>
+              <h1 className="x-services-page-h1-11">
+                End-To-End Digital <span className="x-services-page-span-12">Product Engineering</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#666C64] leading-relaxed max-w-2xl mb-8">
+              <p className="x-services-page-p-13">
                 We architect, design, and engineer mission-critical digital systems. From high-converting web applications to multi-tenant SaaS platforms and bespoke Shopify extensions, our code is built for speed, resilience, and maximum commercial impact.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 mb-10">
+              <div className="x-services-page-div-14">
                 <Link
                   href="#services-grid"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#164E33] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(22,78,51,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#0C3823]"
+                  className="group x-services-page-link-15"
                 >
                   <span>Explore Capabilities</span>
-                  <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                  <ArrowDown className="x-services-page-arrow-down-16" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-3 rounded-full border border-[#164E33]/25 bg-white px-7 py-3.5 text-sm font-semibold text-[#164E33] transition-all duration-300 hover:-translate-y-1 hover:border-[#164E33] hover:shadow-md"
+                  className="group x-services-page-link-17"
                 >
                   <span>Request Custom Quote</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="x-services-page-arrow-up-right-18" />
                 </Link>
               </div>
 
               {/* Quick Metrics Pills */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-[#164E33]/15 w-full">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#164E33]/10 text-[#164E33] shrink-0">
-                    <CheckCircle2 className="h-4 w-4" />
+              <div className="x-services-page-div-19">
+                <div className="x-services-page-div-20">
+                  <div className="x-services-page-div-21">
+                    <CheckCircle2 className="x-services-page-check-circle2-22" />
                   </div>
                   <div>
-                    <p className="font-heading text-lg font-bold text-[#141915] leading-none">99.9%</p>
-                    <p className="text-[11px] text-[#666C64] mt-0.5">SLA &amp; Uptime</p>
+                    <p className="x-services-page-p-23">99.9%</p>
+                    <p className="x-services-page-p-24">SLA &amp; Uptime</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#164E33]/10 text-[#164E33] shrink-0">
-                    <Layers className="h-4 w-4" />
+                <div className="x-services-page-div-20">
+                  <div className="x-services-page-div-21">
+                    <Layers className="x-services-page-check-circle2-22" />
                   </div>
                   <div>
-                    <p className="font-heading text-lg font-bold text-[#141915] leading-none">Full-Stack</p>
-                    <p className="text-[11px] text-[#666C64] mt-0.5">Architecture</p>
+                    <p className="x-services-page-p-23">Full-Stack</p>
+                    <p className="x-services-page-p-24">Architecture</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5 col-span-2 sm:col-span-1">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#164E33]/10 text-[#164E33] shrink-0">
-                    <Cpu className="h-4 w-4" />
+                <div className="x-services-page-div-25">
+                  <div className="x-services-page-div-21">
+                    <Cpu className="x-services-page-check-circle2-22" />
                   </div>
                   <div>
-                    <p className="font-heading text-lg font-bold text-[#141915] leading-none">100%</p>
-                    <p className="text-[11px] text-[#666C64] mt-0.5">Modern Stack</p>
+                    <p className="x-services-page-p-23">100%</p>
+                    <p className="x-services-page-p-24">Modern Stack</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Right Column: 3D Animated Illustration with matching radial glows & floating glassmorphism badges */}
-            <div className="relative flex items-center justify-center lg:col-span-6 xl:col-span-6">
-              <div className="relative w-full max-w-[620px] aspect-[4/3] flex items-center justify-center">
+            <div className="x-services-page-div-26">
+              <div className="x-services-page-div-27">
                 {/* Background radial glows */}
-                <div className="pointer-events-none absolute h-72 w-72 rounded-full bg-[#164E33]/20 blur-3xl sm:h-96 sm:w-96" />
-                <div className="pointer-events-none absolute h-60 w-60 rounded-full bg-[#CCFF00]/30 blur-2xl sm:h-80 sm:w-80" />
+                <div className="x-services-page-div-28" />
+                <div className="x-services-page-div-29" />
 
                 {/* 3D Animated Service Image */}
-                <div className="relative z-10 w-full h-full flex items-center justify-center">
+                <div className="x-services-page-div-30">
                   <Image
                     src="/images/service.gif"
                     alt="Qubtic Digital Engineering Services"
@@ -131,24 +132,24 @@ export default async function ServicesPage() {
                     height={540}
                     unoptimized
                     priority
-                    className="object-contain max-h-[460px] drop-shadow-[0_20px_45px_rgba(22,78,51,0.22)]"
+                    className="x-services-page-image-31"
                   />
                 </div>
 
                 {/* Glassmorphism Badge 1 - Top Right */}
-                <div className="absolute top-4 right-2 sm:right-6 z-20 hidden sm:flex items-center gap-2.5 rounded-full border border-white/60 bg-white/80 px-4 py-2 text-xs font-semibold text-[#164E33] shadow-lg backdrop-blur-md">
-                  <span className="h-2 w-2 rounded-full bg-[#CCFF00] shadow-[0_0_0_3px_rgba(204,255,0,0.4)]" />
+                <div className="x-services-page-div-32">
+                  <span className="x-services-page-span-33" />
                   Full-Cycle Engineering
                 </div>
 
                 {/* Glassmorphism Badge 2 - Bottom Left */}
-                <div className="absolute bottom-6 left-2 sm:left-6 z-20 hidden sm:flex items-center gap-3 rounded-2xl border border-white/70 bg-white/85 p-3.5 shadow-xl backdrop-blur-md">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#164E33] text-white">
-                    <Sparkles className="h-5 w-5 text-[#CCFF00]" />
+                <div className="x-services-page-div-34">
+                  <div className="x-services-page-div-35">
+                    <Sparkles className="x-services-page-sparkles-36" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#141915]">Production-Ready Code</p>
-                    <p className="text-[10px] text-[#666C64]">Scalable &amp; High-Performance</p>
+                    <p className="x-services-page-p-37">Production-Ready Code</p>
+                    <p className="x-services-page-p-38">Scalable &amp; High-Performance</p>
                   </div>
                 </div>
               </div>
@@ -158,17 +159,17 @@ export default async function ServicesPage() {
       </section>
 
       {/* Services Grid Section */}
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-16" id="services-grid">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0C3823] block mb-2">
+      <div className="x-services-page-div-39" id="services-grid">
+        <div className="x-services-page-div-40">
+          <span className="x-services-page-span-41">
             SPECIALIZED DISCIPLINES
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight text-[#141915] font-heading">
+          <h2 className="x-services-page-h2-42">
             Tailored Engineering Solutions
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
+        <div className="x-services-page-div-43">
           {services.map((service, index) => (
             <ServiceCard
               key={service.slug}
@@ -182,16 +183,16 @@ export default async function ServicesPage() {
         </div>
 
         {/* Bottom CTA Block */}
-        <div className="bg-[#0C3823] text-white rounded-[28px] md:rounded-[36px] p-10 sm:p-14 text-center shadow-xl">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase font-heading mb-4">
+        <div className="x-services-page-div-44">
+          <h2 className="x-services-page-h2-45">
             Ready to Build Something Extraordinary?
           </h2>
-          <p className="text-white/80 max-w-xl mx-auto mb-8 text-sm sm:text-base leading-relaxed">
+          <p className="x-services-page-p-46">
             Schedule an architectural discovery session with our engineering leads to discuss your scope, tech stack, and roadmap.
           </p>
-          <Button href="/contact" variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-[#0C3823]">
+          <Button href="/contact" variant="outline" size="lg" className="x-services-page-button-47">
             <span>Start a Project</span>
-            <ArrowUpRight className="w-4 h-4 text-white" />
+            <ArrowUpRight className="x-services-page-arrow-up-right-48" />
           </Button>
         </div>
       </div>

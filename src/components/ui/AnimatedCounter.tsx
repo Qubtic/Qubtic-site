@@ -1,4 +1,5 @@
 'use client';
+import './AnimatedCounter.styles.css';
 
 import * as React from 'react';
 import { useInView } from 'framer-motion';
@@ -52,7 +53,7 @@ export function AnimatedCounter({
   const formattedCount = count.toLocaleString();
 
   return (
-    <span ref={ref} className={cn('inline-block', className)} {...props}>
+    <span ref={ref} className={cn('x-animated-counter-span-1', className)} {...props}>
       {prefix}
       {formattedCount}
       {suffix}

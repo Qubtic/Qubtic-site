@@ -1,0 +1,261 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  .x-qubi-assistant-div-1 {
+    right: calc(var(--spacing) * 4);
+    bottom: calc(var(--spacing) * 4);
+    z-index: 900;
+    align-items: flex-end;
+    gap: calc(var(--spacing) * 3);
+    flex-direction: column;
+    display: flex;
+    position: fixed;
+  }
+
+  @media (min-width: 40rem) {
+    .x-qubi-assistant-div-1 {
+      right: calc(var(--spacing) * 6);
+      bottom: calc(var(--spacing) * 6);
+    }
+  }
+
+  .x-qubi-assistant-div-2 {
+    border-radius: var(--radius-3xl);
+    border-style: var(--tw-border-style);
+    --tw-shadow: 0 24px 60px var(--tw-shadow-color, #08241740);
+    width: min(340px, 100vw - 2rem);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    background-color: #f7f4ed;
+    border-width: 1px;
+    border-color: oklab(37.9538% -.0693139 .0273551 / .15);
+    overflow: hidden;
+  }
+
+  .x-qubi-assistant-div-3 {
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
+    color: var(--color-white);
+    background-color: #0e3825;
+    display: flex;
+  }
+
+  .x-qubi-assistant-qubi-face-4 {
+    height: calc(var(--spacing) * 10);
+    width: calc(var(--spacing) * 10);
+  }
+
+  .x-qubi-assistant-div-5 {
+    flex: 1;
+  }
+
+  .x-qubi-assistant-p-6 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .x-qubi-assistant-p-7 {
+    color: #fff9;
+    font-size: 11px;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .x-qubi-assistant-p-7 {
+      color: color-mix(in oklab, var(--color-white) 60%, transparent);
+    }
+  }
+
+  .x-qubi-assistant-button-8 {
+    padding: calc(var(--spacing) * 1.5);
+    border-radius: 3.40282e38px;
+  }
+
+  @media (hover: hover) {
+    .x-qubi-assistant-button-8:hover {
+      background-color: #ffffff1a;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .x-qubi-assistant-button-8:hover {
+        background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+      }
+    }
+  }
+
+  .x-qubi-assistant-x-9 {
+    height: calc(var(--spacing) * 4);
+    width: calc(var(--spacing) * 4);
+  }
+
+  .x-qubi-assistant-div-10 {
+    max-height: 45vh;
+  }
+
+  :where(.x-qubi-assistant-div-10 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  .x-qubi-assistant-div-10 {
+    padding: calc(var(--spacing) * 4);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    overflow-y: auto;
+  }
+
+  .x-qubi-assistant-p-11 {
+    border-radius: var(--radius-2xl);
+    border-top-left-radius: var(--radius-sm);
+    background-color: var(--color-white);
+    width: fit-content;
+    max-width: 85%;
+    padding-inline: calc(var(--spacing) * 3.5);
+    padding-block: calc(var(--spacing) * 2.5);
+    color: #141915;
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, #0000000d);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .x-qubi-assistant-p-12 {
+    border-radius: var(--radius-2xl);
+    border-top-right-radius: var(--radius-sm);
+    width: fit-content;
+    max-width: 85%;
+    padding-inline: calc(var(--spacing) * 3.5);
+    padding-block: calc(var(--spacing) * 2.5);
+    color: var(--color-white);
+    background-color: #164e33;
+    margin-left: auto;
+  }
+
+  .x-qubi-assistant-link-13 {
+    margin-top: calc(var(--spacing) * 2);
+    align-items: center;
+    gap: var(--spacing);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: #164e33;
+    text-decoration-line: underline;
+    display: inline-flex;
+  }
+
+  .x-qubi-assistant-arrow-up-right-14 {
+    height: calc(var(--spacing) * 3);
+    width: calc(var(--spacing) * 3);
+  }
+
+  .x-qubi-assistant-div-15 {
+    gap: calc(var(--spacing) * 2);
+    border-top-style: var(--tw-border-style);
+    padding: calc(var(--spacing) * 3);
+    border-color: oklab(37.9538% -.0693139 .0273551 / .1);
+    border-top-width: 1px;
+    flex-wrap: wrap;
+    display: flex;
+  }
+
+  .x-qubi-assistant-button-16 {
+    border-style: var(--tw-border-style);
+    background-color: var(--color-white);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 1.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: #164e33;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    border-width: 1px;
+    border-color: oklab(37.9538% -.0693139 .0273551 / .25);
+    border-radius: 3.40282e38px;
+  }
+
+  @media (hover: hover) {
+    .x-qubi-assistant-button-16:hover {
+      color: var(--color-white);
+      background-color: #164e33;
+    }
+  }
+
+  .x-qubi-assistant-div-17 {
+    align-items: flex-start;
+    gap: calc(var(--spacing) * 2);
+    border-radius: var(--radius-2xl);
+    border-bottom-right-radius: var(--radius-sm);
+    border-style: var(--tw-border-style);
+    background-color: var(--color-white);
+    max-width: 250px;
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: #141915;
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, #0000001a), 0 8px 10px -6px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    border-width: 1px;
+    border-color: oklab(37.9538% -.0693139 .0273551 / .15);
+    display: flex;
+  }
+
+  .x-qubi-assistant-button-18 {
+    text-align: left;
+  }
+
+  .x-qubi-assistant-button-19 {
+    color: oklab(37.9538% -.0693139 .0273551 / .5);
+  }
+
+  .x-qubi-assistant-x-20 {
+    height: calc(var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 3.5);
+  }
+
+  .x-qubi-assistant-button-21 {
+    height: calc(var(--spacing) * 14);
+    width: calc(var(--spacing) * 14);
+    --tw-shadow: 0 12px 30px var(--tw-shadow-color, #0824174d);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    background-color: #cf0;
+    border-radius: 3.40282e38px;
+    place-items: center;
+    display: grid;
+  }
+
+  @media (hover: hover) {
+    .x-qubi-assistant-button-21:hover {
+      --tw-scale-x: 110%;
+      --tw-scale-y: 110%;
+      --tw-scale-z: 110%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .x-qubi-assistant-button-21 {
+      height: calc(var(--spacing) * 16);
+      width: calc(var(--spacing) * 16);
+    }
+  }
+
+  .x-qubi-assistant-qubi-face-22 {
+    height: calc(var(--spacing) * 10);
+    width: calc(var(--spacing) * 10);
+  }
+
+  @media (min-width: 40rem) {
+    .x-qubi-assistant-qubi-face-22 {
+      height: calc(var(--spacing) * 12);
+      width: calc(var(--spacing) * 12);
+    }
+  }
+}

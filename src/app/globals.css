@@ -1,26 +1,5 @@
-@import "tailwindcss";
+@import "./base.css";
 
-@theme inline {
-  --color-canvas: #F7F4ED;
-  --color-canvas-subtle: #EFECE3;
-  --color-canvas-card: #FFFFFF;
-  --color-canvas-border: #E0D9CD;
-  
-  --color-forest: #0C3823;
-  --color-forest-dark: #082417;
-  --color-forest-light: #164E33;
-  --color-forest-surface: #103F29;
-  
-  --color-ink: #141915;
-  --color-ink-muted: #6E736D;
-  --color-ink-subtle: #A3A8A1;
-  
-  --color-lime: #CCFF00;
-  --color-amber-glow: #E8D5B5;
-  
-  --font-heading: var(--font-sora);
-  --font-body: var(--font-inter);
-}
 
 /* Base canvas background with warm top-corner amber lighting effects matching reference */
 html {

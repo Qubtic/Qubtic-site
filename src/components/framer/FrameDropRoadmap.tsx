@@ -1,4 +1,5 @@
 'use client';
+import './FrameDropRoadmap.styles.css';
 
 import * as React from 'react';
 import Image from 'next/image';
@@ -196,127 +197,127 @@ export function FrameDropRoadmap() {
   });
 
   return (
-    <div className="relative pt-24 pb-20 sm:pt-28">
+    <div className="x-frame-drop-roadmap-div-1">
       {/* Top Banner / Breadcrumbs */}
-      <div className="border-b border-[#141915]/10 bg-[#F4EFE6] sticky top-[68px] z-30 shadow-2xs">
-        <div className="mx-auto max-w-[1720px] px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#666C64]">
-            <Link href="/framer/frame-drop" className="flex items-center gap-2 text-[#0C3823] hover:underline font-bold">
+      <div className="x-frame-drop-roadmap-div-2">
+        <div className="x-frame-drop-roadmap-div-3">
+          <div className="x-frame-drop-roadmap-div-4">
+            <Link href="/framer/frame-drop" className="x-frame-drop-roadmap-link-5">
               <Image
                 src="/images/brand/frame-drop-icon-transparent.png"
                 alt="Frame Drop Logo"
                 width={18}
                 height={18}
-                className="h-4.5 w-4.5 object-contain"
+                className="x-frame-drop-roadmap-image-6"
               />
               <span>Frame Drop</span>
             </Link>
             <span>/</span>
-            <span className="text-[#141915]">Product Roadmap</span>
+            <span className="x-frame-drop-roadmap-span-7">Product Roadmap</span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="x-frame-drop-roadmap-div-8">
             <Link
               href="/framer/frame-drop/docs"
-              className="text-xs font-semibold text-[#555C54] hover:text-[#141915] transition-colors"
+              className="x-frame-drop-roadmap-link-9"
             >
               <span>Documentation</span>
             </Link>
-            <span className="text-[#141915]/20">&bull;</span>
+            <span className="x-frame-drop-roadmap-span-10">&bull;</span>
             <Link
               href="/framer/frame-drop/version-control"
-              className="text-xs font-semibold text-[#555C54] hover:text-[#141915] transition-colors"
+              className="x-frame-drop-roadmap-link-9"
             >
               <span>Version Control</span>
             </Link>
             <button
               type="button"
               onClick={() => setIsInstallOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0C3823] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-2xs hover:bg-[#164E33] transition-colors cursor-pointer ml-2"
+              className="x-frame-drop-roadmap-button-11"
             >
               <span>Install Plugin</span>
-              <ExternalLink className="w-3 h-3" />
+              <ExternalLink className="x-frame-drop-roadmap-external-link-12" />
             </button>
           </div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1720px] px-4 sm:px-8 md:px-12 lg:px-16 pt-12 sm:pt-16">
+      <div className="x-frame-drop-roadmap-div-13">
         
         {/* Header Hero */}
-        <div className="max-w-4xl mb-12 sm:mb-16">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#0C3823]/15 bg-white/70 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#0C3823] mb-4 shadow-2xs backdrop-blur-md">
-            <Compass className="w-3.5 h-3.5 text-[#0C3823]" />
+        <div className="x-frame-drop-roadmap-div-14">
+          <span className="x-frame-drop-roadmap-span-15">
+            <Compass className="x-frame-drop-roadmap-compass-16" />
             PRODUCT EVOLUTION &amp; TRAJECTORY
           </span>
-          <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-[#141915] leading-[1.05] mb-6">
+          <h1 className="x-frame-drop-roadmap-h1-17">
             Frame Drop Public Roadmap
           </h1>
-          <p className="text-base sm:text-lg text-[#555C54] leading-relaxed max-w-3xl">
+          <p className="x-frame-drop-roadmap-p-18">
             Discover what our engineering and design teams are actively shipping, testing, and planning for Frame Drop. Every feature is prioritized according to real community feedback and production studio demands.
           </p>
         </div>
 
         {/* Milestone Quick Summary Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-12">
-          <div className="rounded-[24px] border border-[#141915]/10 bg-white p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+        <div className="x-frame-drop-roadmap-div-19">
+          <div className="x-frame-drop-roadmap-div-20">
+            <div className="x-frame-drop-roadmap-div-21">
+              <span className="x-frame-drop-roadmap-span-22">
                 Active Release
               </span>
-              <span className="font-mono text-xs font-bold text-[#0C3823]">v0.2.1</span>
+              <span className="x-frame-drop-roadmap-span-23">v0.2.1</span>
             </div>
-            <h3 className="font-heading text-lg font-bold uppercase text-[#141915] mb-1">
+            <h3 className="x-frame-drop-roadmap-h3-24">
               Production Foundation
             </h3>
-            <p className="text-xs text-[#555C54] leading-relaxed">
+            <p className="x-frame-drop-roadmap-p-25">
               34 Section Presets, Liquid Glassmorphism tokens, automated WCAG AA checks, and RFC 8628 pairing auth.
             </p>
           </div>
 
-          <div className="rounded-[24px] border border-[#141915]/10 bg-white p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-800 bg-blue-100 border border-blue-200 px-2.5 py-0.5 rounded-full">
+          <div className="x-frame-drop-roadmap-div-20">
+            <div className="x-frame-drop-roadmap-div-21">
+              <span className="x-frame-drop-roadmap-span-26">
                 In Development
               </span>
-              <span className="font-mono text-xs font-bold text-blue-700">v0.2.1</span>
+              <span className="x-frame-drop-roadmap-span-27">v0.2.1</span>
             </div>
-            <h3 className="font-heading text-lg font-bold uppercase text-[#141915] mb-1">
+            <h3 className="x-frame-drop-roadmap-h3-24">
               Studio Intelligence
             </h3>
-            <p className="text-xs text-[#555C54] leading-relaxed">
+            <p className="x-frame-drop-roadmap-p-25">
               Live Bi-Directional Canvas Node Sync, Framer CMS Collection auto-blueprints, and Project Color Matcher.
             </p>
           </div>
 
-          <div className="rounded-[24px] border border-[#141915]/10 bg-white p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-full">
+          <div className="x-frame-drop-roadmap-div-20">
+            <div className="x-frame-drop-roadmap-div-21">
+              <span className="x-frame-drop-roadmap-span-28">
                 Planned
               </span>
-              <span className="font-mono text-xs font-bold text-amber-700">v0.3.0</span>
+              <span className="x-frame-drop-roadmap-span-29">v0.3.0</span>
             </div>
-            <h3 className="font-heading text-lg font-bold uppercase text-[#141915] mb-1">
+            <h3 className="x-frame-drop-roadmap-h3-24">
               Visual Page Composer
             </h3>
-            <p className="text-xs text-[#555C54] leading-relaxed">
+            <p className="x-frame-drop-roadmap-p-25">
               Drag-and-drop full page assembler, portable React TSX exporter, and live synchronized breakpoint staging.
             </p>
           </div>
         </div>
 
         {/* Filter Navigation Tabs */}
-        <div className="flex flex-wrap items-center gap-2 mb-10 overflow-x-auto pb-2">
+        <div className="x-frame-drop-roadmap-div-30">
           {statusTabs.map((tab) => (
             <button
               key={tab.value}
               type="button"
               onClick={() => setSelectedFilter(tab.value)}
               className={cn(
-                'rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shrink-0 border',
+                'x-frame-drop-roadmap-button-31',
                 selectedFilter === tab.value
-                  ? 'bg-[#0C3823] text-white border-[#0C3823] shadow-xs'
-                  : 'bg-white text-[#666C64] border-[#141915]/10 hover:bg-[#F4EFE6] hover:text-[#141915]'
+                  ? 'x-frame-drop-roadmap-button-32'
+                  : 'x-frame-drop-roadmap-button-33'
               )}
             >
               {tab.label}
@@ -325,7 +326,7 @@ export function FrameDropRoadmap() {
         </div>
 
         {/* Roadmap Items Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch mb-16">
+        <div className="x-frame-drop-roadmap-div-34">
           {filteredItems.map((item) => {
             const isShipped = item.status === 'shipped';
             const isInProgress = item.status === 'in-progress';
@@ -334,22 +335,22 @@ export function FrameDropRoadmap() {
             return (
               <div
                 key={item.id}
-                className="flex flex-col justify-between rounded-[28px] border border-[#141915]/10 bg-white p-6 sm:p-7 shadow-sm transition-all duration-200 hover:shadow-md hover:border-[#141915]/20"
+                className="x-frame-drop-roadmap-div-35"
               >
                 <div>
                   {/* Top Bar with Category, Milestone & Status */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0C3823] bg-[#0C3823]/10 px-2.5 py-1 rounded-full">
+                  <div className="x-frame-drop-roadmap-div-36">
+                    <span className="x-frame-drop-roadmap-span-37">
                       {item.category}
                     </span>
 
                     <span
                       className={cn(
-                        'text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full border',
-                        isShipped && 'bg-emerald-100 text-emerald-800 border-emerald-300',
-                        isInProgress && 'bg-blue-100 text-blue-800 border-blue-300',
-                        isPlanned && 'bg-amber-100 text-amber-800 border-amber-300',
-                        item.status === 'under-review' && 'bg-purple-100 text-purple-800 border-purple-300'
+                        'x-frame-drop-roadmap-span-38',
+                        isShipped && 'x-frame-drop-roadmap-span-39',
+                        isInProgress && 'x-frame-drop-roadmap-span-40',
+                        isPlanned && 'x-frame-drop-roadmap-span-41',
+                        item.status === 'under-review' && 'x-frame-drop-roadmap-span-42'
                       )}
                     >
                       {item.milestone}
@@ -357,18 +358,18 @@ export function FrameDropRoadmap() {
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="font-heading text-xl font-bold uppercase text-[#141915] mb-2 leading-snug">
+                  <h3 className="x-frame-drop-roadmap-h3-43">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#555C54] leading-relaxed mb-6">
+                  <p className="x-frame-drop-roadmap-p-44">
                     {item.description}
                   </p>
 
                   {/* Feature Highlights List */}
-                  <div className="space-y-2 mb-6">
+                  <div className="x-frame-drop-roadmap-div-45">
                     {item.highlights.map((highlight, idx) => (
-                      <div key={idx} className="flex items-center gap-2 text-xs text-[#141915]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0C3823] shrink-0" />
+                      <div key={idx} className="x-frame-drop-roadmap-div-46">
+                        <CheckCircle2 className="x-frame-drop-roadmap-check-circle2-47" />
                         <span>{highlight}</span>
                       </div>
                     ))}
@@ -376,17 +377,17 @@ export function FrameDropRoadmap() {
                 </div>
 
                 {/* Bottom Card Footer */}
-                <div className="pt-4 border-t border-[#141915]/10 flex items-center justify-between">
-                  <span className="text-xs font-mono text-[#666C64]">
+                <div className="x-frame-drop-roadmap-div-48">
+                  <span className="x-frame-drop-roadmap-span-49">
                     {item.votes} Community Votes
                   </span>
 
                   <Link
                     href="/feature-request"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0C3823] hover:underline"
+                    className="x-frame-drop-roadmap-link-50"
                   >
                     <span>Vote / Feedback</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="x-frame-drop-roadmap-arrow-up-right-51" />
                   </Link>
                 </div>
               </div>
@@ -395,30 +396,30 @@ export function FrameDropRoadmap() {
         </div>
 
         {/* Feature Suggestion Bottom Card */}
-        <div className="rounded-[32px] border border-[#141915]/10 bg-[#0C3823] text-white p-8 sm:p-12 shadow-lg relative overflow-hidden">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#164E33] blur-3xl opacity-80" />
-          <div className="relative max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#CCFF00] mb-4">
-              <Lightbulb className="w-3.5 h-3.5 text-[#CCFF00]" />
+        <div className="x-frame-drop-roadmap-div-52">
+          <div className="x-frame-drop-roadmap-div-53" />
+          <div className="x-frame-drop-roadmap-div-54">
+            <span className="x-frame-drop-roadmap-span-55">
+              <Lightbulb className="x-frame-drop-roadmap-lightbulb-56" />
               HAVE A FEATURE REQUEST?
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight mb-4">
+            <h2 className="x-frame-drop-roadmap-h2-57">
               Shape the Next Release of Frame Drop
             </h2>
-            <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-6">
+            <p className="x-frame-drop-roadmap-p-58">
               Our engineering team reviews community ideas on weekly triage sprints. Submit your component layouts, token needs, or Framer integration ideas directly.
             </p>
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="x-frame-drop-roadmap-div-59">
               <Link
                 href="/feature-request"
-                className="inline-flex items-center gap-2 rounded-full bg-[#CCFF00] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#141915] shadow-xs hover:bg-[#b8e600] transition-colors"
+                className="x-frame-drop-roadmap-link-60"
               >
                 <span>Submit Feature Request</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="x-frame-drop-roadmap-arrow-up-right-51" />
               </Link>
               <Link
                 href="/framer/frame-drop/docs"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-white/10 transition-colors"
+                className="x-frame-drop-roadmap-link-61"
               >
                 <span>Browse Live Docs</span>
               </Link>

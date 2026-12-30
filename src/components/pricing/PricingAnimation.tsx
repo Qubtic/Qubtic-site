@@ -1,4 +1,5 @@
 'use client';
+import './PricingAnimation.styles.css';
 
 import { useEffect, useRef, useState } from 'react';
 import lottie, { AnimationItem } from 'lottie-web';
@@ -43,13 +44,13 @@ export function PricingAnimation() {
   }, []);
 
   return (
-    <div className="relative w-full max-w-[500px] aspect-square mx-auto flex items-center justify-center pointer-events-none">
+    <div className="x-pricing-animation-div-1">
       {loading && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-10 h-10 border-3 border-[#0C3823]/20 border-t-[#0C3823] rounded-full animate-spin" />
+        <div className="x-pricing-animation-div-2">
+          <div className="x-pricing-animation-div-3" />
         </div>
       )}
-      <div ref={containerRef} className="w-full h-full" />
+      <div ref={containerRef} className="x-pricing-animation-div-4" />
     </div>
   );
 }

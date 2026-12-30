@@ -1,4 +1,5 @@
 'use client';
+import './PricingFAQ.styles.css';
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
@@ -40,25 +41,25 @@ export function PricingFAQ() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto divide-y divide-[#E5E0D8] border-y border-[#E5E0D8]">
+    <div className="x-pricing-faq-div-1">
       {faqs.map((faq, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div key={idx} className="py-6">
+          <div key={idx} className="x-pricing-faq-div-2">
             <button
               onClick={() => toggle(idx)}
-              className="flex justify-between items-center w-full text-left font-heading text-lg font-bold text-[#141915] gap-4 cursor-pointer"
+              className="x-pricing-faq-button-3"
             >
               <span>{faq.question}</span>
               <ChevronDown
                 className={cn(
-                  'w-5 h-5 text-[#0C3823] transition-transform duration-200 shrink-0',
-                  isOpen && 'rotate-180'
+                  'x-pricing-faq-chevron-down-4',
+                  isOpen && 'x-pricing-faq-chevron-down-5'
                 )}
               />
             </button>
             {isOpen && (
-              <div className="pt-3 text-[#666C64] leading-relaxed text-sm animate-in fade-in duration-200 font-normal">
+              <div className="animate-in fade-in x-pricing-faq-div-6">
                 {faq.answer}
               </div>
             )}
