@@ -28,6 +28,12 @@ const serviceLinks = [
   { name: 'SaaS Engineering', href: '/services/saas-development' },
   { name: 'Shopify Apps & Stores', href: '/services/shopify-apps' },
   { name: 'Framer Sites & Plugins', href: '/services/framer-development' },
+  { name: 'AI Chatbots & Integrations', href: '/services/ai-solutions' },
+  { name: 'Mobile Apps', href: '/services/mobile-app-development' },
+  { name: 'UI/UX Design', href: '/services/ui-ux-design' },
+  { name: 'SEO', href: '/services/seo' },
+  { name: 'Marketing & Growth', href: '/services/marketing-growth' },
+  { name: 'All Services', href: '/services' },
   { name: 'Dedicated Retainers', href: '/pricing' },
 ];
 

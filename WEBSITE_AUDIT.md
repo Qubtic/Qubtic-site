@@ -17,7 +17,7 @@ Date: 30 December 2026. Scope: the home page of both sites.
 | Hero animation (cube GIF) | Kept the cube at your request; the background behind it now moves with the mouse |
 | No way to guide a visitor from any page | Fixed: Qubi guide bubble with scripted answers and links (no AI backend) |
 | Flat hero background | Fixed: light, point network and small cubes that follow the mouse |
-| All four services shared one photo, which was also the featured project image | Fixed: one animated illustration per service |
+| All four services shared one photo, which was also the featured project image | Fixed: one animated illustration per home page service |
 | Nothing explains how a project runs | Fixed: "Watch an idea ship" walkthrough with play and pause |
 | No tool or technology strip on the home page | Fixed: scrolling tool strip |
 
@@ -28,8 +28,9 @@ Date: 30 December 2026. Scope: the home page of both sites.
   publish it unless each one is true.
 - **Claims.** "50+ products shipped" and "4.9/5 partner satisfaction" should be checked.
 - **Quote under the hero.** "People build websites ... selling stuff" reads like filler.
-- **Service links.** UI/UX Design opens the web development page, Brand Design opens
-  SaaS development, and Graphic Design opens Framer development.
+- **New services.** They live in `src/data/addedServices.ts` and are added to the database list.
+  Deleting one in the admin panel will not remove it; delete it from that file.
+  Check the wording, especially SEO and marketing.
 - **Canonical address.** The site is served at `www.qubtic.tech` while the metadata
   names `qubtic.tech`. Check that one redirects to the other.
 - **Hero photo.** A real photo of your team or product would be stronger.

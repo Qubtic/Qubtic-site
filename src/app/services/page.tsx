@@ -12,7 +12,7 @@ export const revalidate = 0;
 export const metadata: Metadata = {
   title: 'Digital Engineering Services | Qubtic Digital Product Studio',
   description:
-    'End-to-end digital engineering solutions: High-performance Web Development, SaaS Product Engineering, Shopify Apps, and Framer interactive sites.',
+    'Web and SaaS development, AI integrations, mobile apps, UI/UX design, Shopify, Framer, Wix and WordPress, SEO, marketing and DevOps.',
   alternates: {
     canonical: 'https://qubtic.tech/services',
   },

@@ -15,6 +15,11 @@ const SERVICE_OPTIONS = [
   { value: 'SaaS Development', label: 'SaaS Product Engineering' },
   { value: 'Shopify App', label: 'Shopify Apps & Themes' },
   { value: 'Framer Development', label: 'Framer Sites & Plugins' },
+  { value: 'AI Solutions', label: 'AI Solutions' },
+  { value: 'Mobile App', label: 'Mobile App' },
+  { value: 'UI/UX Design', label: 'UI/UX Design' },
+  { value: 'Wix & WordPress', label: 'Wix & WordPress' },
+  { value: 'SEO & Marketing', label: 'SEO & Marketing' },
   { value: 'Other', label: 'Custom IT Solution' },
 ];
 
@@ -35,6 +40,11 @@ const contactSchema = z.object({
     'SaaS Development',
     'Shopify App',
     'Framer Development',
+    'AI Solutions',
+    'Mobile App',
+    'UI/UX Design',
+    'Wix & WordPress',
+    'SEO & Marketing',
     'Other',
   ]),
   budget: z.enum(['<$1K', '$1K-$5K', '$5K-$15K', '$15K-$30K', '$30K+']),

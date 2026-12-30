@@ -1,13 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, Globe, Layers, ShoppingBag, Palette } from 'lucide-react';
+import { ArrowUpRight, Globe, Layers, ShoppingBag, Palette, Bot, Smartphone, PenTool, Puzzle, Workflow, Search, Megaphone, Server } from 'lucide-react';
 
 const iconMap: Record<string, React.ElementType> = {
   Globe,
   Layers,
   ShoppingBag,
   Palette,
+  Bot,
+  Smartphone,
+  Figma: PenTool,
+  Puzzle,
+  Workflow,
+  Search,
+  Megaphone,
+  Server,
 };
 
 interface ServiceCardProps {

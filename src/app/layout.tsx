@@ -199,6 +199,46 @@ export default function RootLayout({
                 url: 'https://qubtic.tech/services/framer-development',
               },
             },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'AI Chatbots & Integrations',
+                url: 'https://qubtic.tech/services/ai-solutions',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Mobile App Development',
+                url: 'https://qubtic.tech/services/mobile-app-development',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'UI/UX Design',
+                url: 'https://qubtic.tech/services/ui-ux-design',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'SEO',
+                url: 'https://qubtic.tech/services/seo',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Marketing & Business Growth',
+                url: 'https://qubtic.tech/services/marketing-growth',
+              },
+            },
           ],
         },
       },
@@ -218,17 +258,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${fontHeading.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-NPJ29ZB2" strategy="beforeInteractive" />
-        <Script id="google-tag" strategy="beforeInteractive">{`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-        `}</Script>
         <link rel="icon" href="/favicon.png?v=4" type="image/png" sizes="any" />
         <link rel="icon" href="/apple-icon.png?v=4" type="image/png" />
         <link rel="shortcut icon" href="/favicon.png?v=4" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-icon.png?v=4" />
         <script
+          suppressHydrationWarning
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(jsonLd),
@@ -239,6 +274,12 @@ export default function RootLayout({
         className="min-h-screen bg-[#F4EFE6] warm-ambient-bg text-[#141915] flex flex-col antialiased selection:bg-[#0C3823] selection:text-white"
         suppressHydrationWarning
       >
+        <Script id="google-tag" strategy="afterInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        `}</Script>
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-NPJ29ZB2" strategy="afterInteractive" />
         <SitePreloader />
         <ExperienceLayer />
         <Navbar />

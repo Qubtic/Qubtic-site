@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { supabase } from './supabase';
+import { addedServices } from '@/data/addedServices';
 
 const STORE_DIR = path.join(process.cwd(), 'src', 'data', 'store');
 
@@ -353,6 +354,12 @@ export async function deleteProjectDb(slug: string): Promise<boolean> {
 
 // --- SERVICES ---
 export async function getServicesDb(): Promise<ServiceItem[]> {
+  const stored = await getStoredServices();
+  const known = new Set(stored.map((item) => item.slug));
+  return [...stored, ...addedServices.filter((item) => !known.has(item.slug))];
+}
+
+async function getStoredServices(): Promise<ServiceItem[]> {
   try {
     const { data, error } = await supabase
       .from('services')

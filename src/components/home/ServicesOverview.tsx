@@ -8,10 +8,12 @@ import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { ServiceScene } from '@/components/experience/ServiceScene';
 
 const services = [
-  { number: '01', title: 'Web Design', slug: 'web-development', description: 'Fast, expressive websites built to turn attention into meaningful action.' },
-  { number: '02', title: 'UI/UX Design', slug: 'web-development', description: 'Clear product experiences that feel intuitive from the very first interaction.' },
-  { number: '03', title: 'Brand Design', slug: 'saas-development', description: 'Distinctive visual systems that give growing businesses a memorable voice.' },
-  { number: '04', title: 'Graphic Design', slug: 'framer-development', description: 'Campaign and product visuals designed to communicate with clarity and energy.' },
+  { number: '01', title: 'Web & SaaS Development', slug: 'web-development', description: 'Fast websites and scalable products, built to turn attention into action.' },
+  { number: '02', title: 'UI/UX Design', slug: 'ui-ux-design', description: 'Clear product experiences that feel intuitive from the very first interaction.' },
+  { number: '03', title: 'AI Solutions', slug: 'ai-solutions', description: 'Support chatbots, LLM features and MCP servers that do real work.' },
+  { number: '04', title: 'Mobile Apps', slug: 'mobile-app-development', description: 'iOS and Android apps from one React Native codebase.' },
+  { number: '05', title: 'SEO', slug: 'seo', description: 'Technical and on-page work that helps people find you in search.' },
+  { number: '06', title: 'Marketing & Growth', slug: 'marketing-growth', description: 'Tracking, email and CRM automation that show what brings customers in.' },
 ];
 
 export default function ServicesOverview() {
@@ -35,7 +37,7 @@ export default function ServicesOverview() {
 
   return (
     <section className="px-3 py-3 sm:px-5 sm:py-5">
-      <div className="relative overflow-hidden rounded-[28px] bg-[#0E3825] text-white sm:rounded-[40px]">
+      <div className="relative overflow-clip rounded-[28px] bg-[#0E3825] text-white sm:rounded-[40px]">
         {/* Ambient Wave Graphic Texture Background */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
@@ -65,7 +67,7 @@ export default function ServicesOverview() {
               </h2>
             </div>
             <Link href="/services" className="group inline-flex w-fit items-center gap-3 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-[#164E33]">
-              <span>Explore services</span>
+              <span>Explore all services</span>
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </motion.div>
@@ -75,7 +77,7 @@ export default function ServicesOverview() {
               ref={stageRef}
               initial={false}
               animate={{ opacity: 1, x: 0 }}
-              className="relative min-h-[420px] overflow-hidden rounded-[24px] bg-gradient-to-br from-[#1D6343] to-[#0A2A1B] lg:sticky lg:top-28 lg:min-h-[540px]"
+              className="relative min-h-[420px] overflow-hidden rounded-[24px] bg-gradient-to-br from-[#1D6343] to-[#0A2A1B] lg:sticky lg:top-28 lg:h-[560px] lg:self-start"
             >
               <div className="absolute inset-x-0 bottom-20 top-2">
                 <ServiceScene index={activeService} />

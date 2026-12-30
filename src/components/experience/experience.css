@@ -13,7 +13,8 @@
 .scene-smoke,
 .scene-star,
 .scene-search,
-.scene-tap { transform-box: fill-box; transform-origin: center; }
+.scene-tap,
+.scene-drop { transform-box: fill-box; transform-origin: center; }
 
 .scene-build { animation: scene-build 6s cubic-bezier(.22, 1, .36, 1) infinite both; }
 .scene-rise { transform-origin: bottom; animation: scene-rise 6s cubic-bezier(.22, 1, .36, 1) infinite both; }
@@ -29,6 +30,7 @@
 .scene-search { animation: scene-search 5s ease-in-out infinite; }
 .scene-flame { transform-origin: top; animation: scene-flame .25s ease-in-out infinite alternate; }
 .scene-rocket { animation: scene-rocket 2.5s ease-in-out infinite; }
+.scene-drop { animation: scene-drop 2.4s ease-in infinite; }
 .scene-smoke { opacity: .35; animation: scene-smoke 1.8s ease-out infinite; }
 .scene-star { animation: scene-star 2s ease-in-out infinite; }
 .scene-progress { animation: scene-progress linear forwards; }
@@ -51,6 +53,7 @@
 @keyframes scene-search { 0%, 100% { transform: translate(-110px, -80px); } 33% { transform: translate(110px, -20px); } 66% { transform: translate(-40px, 90px); } }
 @keyframes scene-flame { to { transform: scaleY(1.35); } }
 @keyframes scene-rocket { 50% { transform: translateY(-22px); } }
+@keyframes scene-drop { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(300px); } }
 @keyframes scene-smoke { 0% { opacity: .5; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.6) translateY(16px); } }
 @keyframes scene-star { 50% { opacity: .15; transform: scale(.5); } }
 @keyframes scene-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }

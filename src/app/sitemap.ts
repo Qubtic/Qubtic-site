@@ -27,6 +27,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services/saas-development',
     '/services/shopify-apps',
     '/services/framer-development',
+    '/services/ai-solutions',
+    '/services/mobile-app-development',
+    '/services/ui-ux-design',
+    '/services/wix-wordpress',
+    '/services/integrations-automation',
+    '/services/seo',
+    '/services/marketing-growth',
+    '/services/devops-cloud',
   ];
 
   // In a real app, you would fetch these dynamically from a CMS or database

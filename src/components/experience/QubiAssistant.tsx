@@ -12,7 +12,7 @@ const topics = [
   {
     id: 'services',
     question: 'What do you build?',
-    answer: 'Websites and web apps, SaaS platforms, Shopify apps, and Framer experiences.',
+    answer: 'Websites, SaaS, mobile apps, AI chatbots, UI/UX design, Shopify, Framer, Wix and WordPress work, plus SEO and marketing.',
     link: { href: '/services', label: 'See services' },
   },
   {
