@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { ArrowUpRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { QubiFace } from './QubiFace';
-import { OPEN_QUBI_EVENT } from './QubiRobot';
 
 /** A scripted site guide. It only points at real pages and makes no AI calls. */
 const topics = [
@@ -49,11 +48,6 @@ export function QubiAssistant() {
   const hidden = HIDDEN_ON.some((path) => pathname === path || pathname.startsWith(`${path}/`));
 
   React.useEffect(() => {
-    const show = () => {
-      setOpen(true);
-      setTeaser(false);
-    };
-    window.addEventListener(OPEN_QUBI_EVENT, show);
     let timer: number | undefined;
     if (!sessionStorage.getItem(TEASER_KEY)) {
       timer = window.setTimeout(() => {
@@ -61,10 +55,7 @@ export function QubiAssistant() {
         sessionStorage.setItem(TEASER_KEY, '1');
       }, 7000);
     }
-    return () => {
-      window.removeEventListener(OPEN_QUBI_EVENT, show);
-      window.clearTimeout(timer);
-    };
+    return () => window.clearTimeout(timer);
   }, []);
 
   React.useEffect(() => {

@@ -14,9 +14,9 @@ Date: 30 December 2026. Scope: the home page of both sites.
 
 | Gap | Status |
 | --- | --- |
-| Hero used a generic cube GIF, with no character of its own | Fixed: Qubi, an original 3D robot that follows the pointer and waves |
+| Hero animation (cube GIF) | Kept the cube at your request; the background behind it now moves with the mouse |
 | No way to guide a visitor from any page | Fixed: Qubi guide bubble with scripted answers and links (no AI backend) |
-| Flat hero background | Fixed: drifting point network that reacts to the pointer |
+| Flat hero background | Fixed: light, point network and small cubes that follow the mouse |
 | All four services shared one photo, which was also the featured project image | Fixed: one animated illustration per service |
 | Nothing explains how a project runs | Fixed: "Watch an idea ship" walkthrough with play and pause |
 | No tool or technology strip on the home page | Fixed: scrolling tool strip |
@@ -40,6 +40,5 @@ Date: 30 December 2026. Scope: the home page of both sites.
 
 ## Where the new code lives
 
-`src/components/experience/`. To remove the robot from the hero, delete `<QubiRobot />`
-in `HeroSection.tsx`. To edit the guide's answers, change `topics` in `QubiAssistant.tsx`.
-The only new runtime dependency is `three`, loaded after the page has painted.
+`src/components/experience/`. The hero background is `HeroBackdrop.tsx`, and the guide answers are `topics` in
+`QubiAssistant.tsx`. No new runtime dependencies were added.

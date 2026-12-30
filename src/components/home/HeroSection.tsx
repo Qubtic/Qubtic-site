@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { HeroBackdrop } from '@/components/experience/HeroBackdrop';
-import { QubiRobot } from '@/components/experience/QubiRobot';
 
 interface HeroSectionProps {
   settings?: {
@@ -75,11 +74,25 @@ export default function HeroSection({ settings }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right Column: Qubi, the site robot */}
+          {/* Right Column: 3D Animation Graphic */}
           <div className="relative flex items-center justify-center lg:col-span-5">
-            <div className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#164E33]/15 blur-3xl sm:h-80 sm:w-80" />
-            <div className="pointer-events-none absolute h-48 w-48 rounded-full bg-[#CCFF00]/30 blur-2xl sm:h-64 sm:w-64" />
-            <QubiRobot />
+            <div className="relative flex items-center justify-center p-4 sm:p-8">
+              {/* Soft Ambient Radial Glow Behind the Cube */}
+              <div className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#164E33]/15 blur-3xl sm:h-80 sm:w-80" />
+              <div className="pointer-events-none absolute h-48 w-48 rounded-full bg-[#CCFF00]/30 blur-2xl sm:h-64 sm:w-64" />
+
+              <div className="relative z-10">
+                <Image
+                  src="/3d-casual-life-blockchain-technologies.gif"
+                  alt="3D Qubtic Animated Cube"
+                  width={420}
+                  height={420}
+                  unoptimized
+                  priority
+                  className="h-auto w-64 drop-shadow-[0_24px_45px_rgba(22,78,51,0.28)] sm:w-80 md:w-96 lg:w-[420px]"
+                />
+              </div>
+            </div>
           </div>
         </div>
 

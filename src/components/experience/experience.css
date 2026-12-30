@@ -1,5 +1,4 @@
-/* Motion for the robot, service illustrations, walkthrough and tool marquee. */
-.qubi-float { animation: scene-float 4s ease-in-out infinite; }
+/* Motion for the guide, service illustrations, walkthrough and tool marquee. */
 .qubi-blink { animation: qubi-blink 4s infinite; transform-origin: center; transform-box: fill-box; }
 
 .scene-build,
@@ -58,6 +57,6 @@
 @keyframes tool-marquee { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  [class*='scene-'], .qubi-float, .qubi-blink, .tool-marquee { animation: none !important; }
+  [class*='scene-'], .qubi-blink, .tool-marquee { animation: none !important; }
   .scene-cursor { display: none; }
 }
