@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
+import { QubiAssistant } from '@/components/experience/QubiAssistant';
 
 export function ExperienceLayer() {
   const { scrollYProgress } = useScroll();
@@ -12,6 +13,9 @@ export function ExperienceLayer() {
   }, []);
 
   return (
-    <motion.div className="site-scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
+    <>
+      <motion.div className="site-scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
+      <QubiAssistant />
+    </>
   );
 }

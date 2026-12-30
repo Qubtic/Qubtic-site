@@ -4,6 +4,8 @@ import BestProjectSection from '@/components/home/BestProjectSection';
 import ServicesOverview from '@/components/home/ServicesOverview';
 import LatestInsightSection from '@/components/home/LatestInsightSection';
 import CTASection from '@/components/home/CTASection';
+import { ProcessSimulation } from '@/components/experience/ProcessSimulation';
+import { ToolMarquee } from '@/components/experience/ToolMarquee';
 import { getSettingsDb } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
@@ -25,6 +27,8 @@ export default async function Home() {
     <>
       <HeroSection settings={settings} />
 
+      <ToolMarquee />
+
       {/* Editorial Quote Statement Block */}
       <section className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -39,6 +43,9 @@ export default async function Home() {
 
       {/* OUR SERVICES Section */}
       <ServicesOverview />
+
+      {/* Animated walkthrough of how a project runs */}
+      <ProcessSimulation />
 
       {/* LATEST INSIGHT Section */}
       <LatestInsightSection />

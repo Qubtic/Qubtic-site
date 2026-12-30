@@ -4,7 +4,8 @@ import * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { ServiceScene } from '@/components/experience/ServiceScene';
 
 const services = [
   { number: '01', title: 'Web Design', slug: 'web-development', description: 'Fast, expressive websites built to turn attention into meaningful action.' },
@@ -15,6 +16,22 @@ const services = [
 
 export default function ServicesOverview() {
   const [activeService, setActiveService] = React.useState(0);
+  const [picked, setPicked] = React.useState(false);
+  const stageRef = React.useRef<HTMLDivElement>(null);
+  const inView = useInView(stageRef, { amount: 0.4 });
+  const reduceMotion = useReducedMotion();
+
+  // Cycle through the illustrations until the visitor chooses one.
+  React.useEffect(() => {
+    if (picked || !inView || reduceMotion) return;
+    const timer = window.setInterval(() => setActiveService((current) => (current + 1) % services.length), 6000);
+    return () => window.clearInterval(timer);
+  }, [picked, inView, reduceMotion]);
+
+  const pick = (index: number) => {
+    setPicked(true);
+    setActiveService(index);
+  };
 
   return (
     <section className="px-3 py-3 sm:px-5 sm:py-5">
@@ -55,12 +72,15 @@ export default function ServicesOverview() {
 
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <motion.div
+              ref={stageRef}
               initial={false}
               animate={{ opacity: 1, x: 0 }}
-              className="relative min-h-[360px] overflow-hidden rounded-[24px] bg-[#0E3825] lg:sticky lg:top-28 lg:min-h-[540px]"
+              className="relative min-h-[420px] overflow-hidden rounded-[24px] bg-gradient-to-br from-[#1D6343] to-[#0A2A1B] lg:sticky lg:top-28 lg:min-h-[540px]"
             >
-              <Image src="/images/services-showcase.jpg" alt="Digital product design showcase" fill className="object-cover transition-transform duration-700 hover:scale-[1.03]" sizes="(max-width: 1024px) 100vw, 42vw" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#082417]/90 via-transparent to-transparent" />
+              <div className="absolute inset-x-0 bottom-20 top-2">
+                <ServiceScene index={activeService} />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#082417]/90 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                 <div className="mb-3 flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-white/60">
                   <span>Selected service</span><span className="h-px w-8 bg-white/35" /><span>{services[activeService].number}</span>
@@ -74,7 +94,7 @@ export default function ServicesOverview() {
                 const isActive = activeService === index;
                 return (
                   <motion.div key={`${service.number}-${service.title}`} initial={false} animate={{ opacity: 1, x: 0 }}>
-                    <Link href={`/services/${service.slug}`} onMouseEnter={() => setActiveService(index)} onFocus={() => setActiveService(index)} className={`group grid gap-5 px-1 py-7 transition-all duration-300 sm:grid-cols-[52px_1fr_auto] sm:items-start sm:py-9 ${isActive ? 'text-white' : 'text-white/55 hover:text-white'}`}>
+                    <Link href={`/services/${service.slug}`} onMouseEnter={() => pick(index)} onFocus={() => pick(index)} className={`group grid gap-5 px-1 py-7 transition-all duration-300 sm:grid-cols-[52px_1fr_auto] sm:items-start sm:py-9 ${isActive ? 'text-white' : 'text-white/55 hover:text-white'}`}>
                       <span className="pt-1 font-mono text-xs text-white/45">{service.number}</span>
                       <div>
                         <h3 className="mb-3 font-heading text-2xl font-semibold tracking-[-0.045em] sm:text-3xl">{service.title}</h3>

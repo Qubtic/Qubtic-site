@@ -1,0 +1,63 @@
+/* Motion for the robot, service illustrations, walkthrough and tool marquee. */
+.qubi-float { animation: scene-float 4s ease-in-out infinite; }
+.qubi-blink { animation: qubi-blink 4s infinite; transform-origin: center; transform-box: fill-box; }
+
+.scene-build,
+.scene-rise,
+.scene-slide,
+.scene-type,
+.scene-float,
+.scene-pulse,
+.scene-spin,
+.scene-flame,
+.scene-rocket,
+.scene-smoke,
+.scene-star,
+.scene-search,
+.scene-tap { transform-box: fill-box; transform-origin: center; }
+
+.scene-build { animation: scene-build 6s cubic-bezier(.22, 1, .36, 1) infinite both; }
+.scene-rise { transform-origin: bottom; animation: scene-rise 6s cubic-bezier(.22, 1, .36, 1) infinite both; }
+.scene-slide { animation: scene-slide 6s cubic-bezier(.22, 1, .36, 1) infinite both; }
+.scene-type { transform-origin: left; animation: scene-type 6s steps(14) infinite both; }
+.scene-draw { stroke-dasharray: 700; animation: scene-draw 6s ease-in-out infinite both; }
+.scene-float { animation: scene-float 5s ease-in-out infinite; }
+.scene-pulse { animation: scene-pulse 3.5s ease-in-out infinite; }
+.scene-spin { animation: scene-spin 9s linear infinite; }
+.scene-cursor { animation: scene-cursor 6s ease-in-out infinite; }
+.scene-tap { animation: scene-tap 2.4s ease-out infinite; }
+.scene-toggle { animation: scene-toggle 3s ease-in-out infinite; }
+.scene-search { animation: scene-search 5s ease-in-out infinite; }
+.scene-flame { transform-origin: top; animation: scene-flame .25s ease-in-out infinite alternate; }
+.scene-rocket { animation: scene-rocket 2.5s ease-in-out infinite; }
+.scene-smoke { opacity: .35; animation: scene-smoke 1.8s ease-out infinite; }
+.scene-star { animation: scene-star 2s ease-in-out infinite; }
+.scene-progress { animation: scene-progress linear forwards; }
+.tool-marquee { animation: tool-marquee 38s linear infinite; }
+.tool-marquee:hover { animation-play-state: paused; }
+.scene-paused * { animation-play-state: paused !important; }
+
+@keyframes qubi-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes scene-build { 0% { opacity: 0; transform: translateY(18px) scale(.94); } 12%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes scene-rise { 0% { transform: scaleY(0); } 18%, 90% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes scene-slide { 0% { opacity: 0; transform: translateX(40px); } 14%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes scene-type { 0% { transform: scaleX(0); } 14%, 100% { transform: scaleX(1); } }
+@keyframes scene-draw { 0% { stroke-dashoffset: 700; } 35%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -700; } }
+@keyframes scene-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes scene-pulse { 50% { transform: scale(1.1); } }
+@keyframes scene-spin { to { transform: rotate(360deg); } }
+@keyframes scene-cursor { 0%, 100% { transform: translate(380px, 390px); } 35% { transform: translate(110px, 235px); } 65% { transform: translate(330px, 190px); } }
+@keyframes scene-tap { 0% { opacity: 1; transform: scale(.3); } 70%, 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes scene-toggle { 0%, 35% { transform: translateX(0); } 50%, 85% { transform: translateX(28px); } }
+@keyframes scene-search { 0%, 100% { transform: translate(-110px, -80px); } 33% { transform: translate(110px, -20px); } 66% { transform: translate(-40px, 90px); } }
+@keyframes scene-flame { to { transform: scaleY(1.35); } }
+@keyframes scene-rocket { 50% { transform: translateY(-22px); } }
+@keyframes scene-smoke { 0% { opacity: .5; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.6) translateY(16px); } }
+@keyframes scene-star { 50% { opacity: .15; transform: scale(.5); } }
+@keyframes scene-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes tool-marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='scene-'], .qubi-float, .qubi-blink, .tool-marquee { animation: none !important; }
+  .scene-cursor { display: none; }
+}
