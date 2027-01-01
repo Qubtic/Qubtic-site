@@ -1,0 +1,10 @@
+.hf { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 3rem; max-width: 80rem; margin: 0 auto; padding: 6rem 1.5rem; }
+.hf h2 { font-family: var(--font-bricolage), sans-serif; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: 700; color: #0b1f16; margin-bottom: 1rem; }
+.hf a { text-decoration: underline; font-weight: 700; color: #2c7a52; }
+.hf details { border-radius: 18px; background: #fff; margin-bottom: 0.75rem; transition: background-color 0.3s; }
+.hf details[open] { background: #e6f4c9; }
+.hf summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.5rem; font-size: 1.1rem; font-weight: 700; cursor: pointer; list-style: none; }
+.hf summary::after { content: '+'; font-size: 1.5rem; line-height: 1; transition: transform 0.3s; }
+.hf details[open] summary::after { transform: rotate(45deg); }
+.hf details p { padding: 0 1.5rem 1.35rem; line-height: 1.7; max-width: 60ch; }
+@media (max-width: 900px) { .hf { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 4rem 1.25rem; } }

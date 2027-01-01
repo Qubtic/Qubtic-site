@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Feature Request | Frame Drop Framer Plugin by Qubtic',
+  title: 'Feature Request | Frame Drop Framer Plugin',
   description:
     'Shape the future of Frame Drop by Qubtic. Request custom Framer components, bento grids, design tokens, and workflow tooling directly from our core engineering team.',
   alternates: {

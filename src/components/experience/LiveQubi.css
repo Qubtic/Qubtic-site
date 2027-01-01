@@ -1,0 +1,37 @@
+/* Helper robots that can be clicked. The frame is square, like the still pictures. */
+.lq { display: block; position: relative; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+.lq:focus-visible { outline: 3px solid #ccff00; border-radius: 24px; }
+.lq-stage { display: block; width: 100%; height: 100%; }
+.lq-stage img { display: block; width: 100%; height: auto; }
+.lq .q3-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lq > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+.lq-love { position: absolute; left: 50%; top: 18%; pointer-events: none; }
+.lq-love i { position: absolute; font-style: normal; font-size: 20px; color: #e8c48a; opacity: 0; text-shadow: 0 2px 8px rgb(0 0 0 / 0.35); animation: lq-love 1.3s ease-out forwards; }
+.lq-love i:nth-child(1) { --x: -52px; --y: -34px; }
+.lq-love i:nth-child(2) { --x: -22px; --y: -62px; color: #ccff00; animation-delay: 0.08s; }
+.lq-love i:nth-child(3) { --x: 6px; --y: -46px; animation-delay: 0.16s; }
+.lq-love i:nth-child(4) { --x: 34px; --y: -60px; color: #e8c48a; animation-delay: 0.1s; }
+.lq-love i:nth-child(5) { --x: 54px; --y: -28px; animation-delay: 0.2s; }
+@keyframes lq-love { 0% { opacity: 0; translate: 0 10px; scale: 0.4; } 25% { opacity: 1; } 100% { opacity: 0; translate: var(--x) var(--y); scale: 1.2; } }
+@media (prefers-reduced-motion: reduce) { .lq-love { display: none; } }
+
+/* Flying to a new spot: lift off, lean into the turn, and settle with a little bounce. */
+.fly-east-0 { animation: fly-east-a 1.5s cubic-bezier(0.45, 0, 0.35, 1); }
+.fly-east-1 { animation: fly-east-b 1.5s cubic-bezier(0.45, 0, 0.35, 1); }
+.fly-west-0 { animation: fly-west-a 1.5s cubic-bezier(0.45, 0, 0.35, 1); }
+.fly-west-1 { animation: fly-west-b 1.5s cubic-bezier(0.45, 0, 0.35, 1); }
+@keyframes fly-east-a { 15% { translate: 0 6px; rotate: -4deg; } 50% { translate: 0 -56px; rotate: 18deg; } 88% { translate: 0 7px; rotate: -3deg; } }
+@keyframes fly-east-b { 15% { translate: 0 6px; rotate: -4deg; } 50% { translate: 0 -56px; rotate: 18deg; } 88% { translate: 0 7px; rotate: -3deg; } }
+@keyframes fly-west-a { 15% { translate: 0 6px; rotate: 4deg; } 50% { translate: 0 -56px; rotate: -18deg; } 88% { translate: 0 7px; rotate: 3deg; } }
+@keyframes fly-west-b { 15% { translate: 0 6px; rotate: 4deg; } 50% { translate: 0 -56px; rotate: -18deg; } 88% { translate: 0 7px; rotate: 3deg; } }
+
+/* Puffs of fire left behind on the way. */
+.is-flying::before, .is-flying::after { content: ''; position: absolute; left: 50%; top: 88%; width: 9%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle, #fff6d5, #ff9a2e 45%, transparent 70%); pointer-events: none; animation: fly-puff 0.45s ease-out infinite; }
+.is-flying::after { width: 6%; animation-delay: 0.22s; }
+@keyframes fly-puff { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(260%) scale(0.3); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fly-east-0, .fly-east-1, .fly-west-0, .fly-west-1 { animation: none; }
+  .is-flying::before, .is-flying::after { display: none; }
+}

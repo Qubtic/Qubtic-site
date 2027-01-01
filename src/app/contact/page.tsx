@@ -1,4 +1,5 @@
 'use client';
+import { serviceCatalog } from '@/data/serviceCatalog';
 import './page.styles.css';
 
 import { useState } from 'react';
@@ -6,48 +7,29 @@ import Image from 'next/image';
 import { useForm, Controller } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail, Phone, MapPin, Clock, ArrowUpRight, CheckCircle2, Copy, Check, Calendar, MessageSquare, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin, ArrowUpRight, CheckCircle2, Copy, Check, MessageSquare, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { CustomSelect } from '@/components/ui/CustomSelect';
 import { TechLoader } from '@/components/ui/TechLoader';
 
 const SERVICE_OPTIONS = [
-  { value: 'Web Development', label: 'Web App Development' },
-  { value: 'SaaS Development', label: 'SaaS Product Engineering' },
-  { value: 'Shopify App', label: 'Shopify Apps & Themes' },
-  { value: 'Framer Development', label: 'Framer Sites & Plugins' },
-  { value: 'AI Solutions', label: 'AI Solutions' },
-  { value: 'Mobile App', label: 'Mobile App' },
-  { value: 'UI/UX Design', label: 'UI/UX Design' },
-  { value: 'Wix & WordPress', label: 'Wix & WordPress' },
-  { value: 'SEO & Marketing', label: 'SEO & Marketing' },
-  { value: 'Other', label: 'Custom IT Solution' },
+  ...serviceCatalog.map((item) => ({ value: item.title, label: item.title })),
+  { value: 'Something else', label: 'Something else' },
 ];
 
 const BUDGET_OPTIONS = [
-  { value: '<$1K', label: '< $1,000 (Quick Sprint)' },
-  { value: '$1K-$5K', label: '$1,000 – $5,000 (Starter Project)' },
-  { value: '$5K-$15K', label: '$5,000 – $15,000 (Growth Platform)' },
-  { value: '$15K-$30K', label: '$15,000 – $30,000 (Enterprise SaaS)' },
-  { value: '$30K+', label: '$30,000+ (Custom Architecture)' },
+  { value: '<$1K', label: 'Under $1,000' },
+  { value: '$1K-$5K', label: '$1,000 to $5,000' },
+  { value: '$5K-$15K', label: '$5,000 to $15,000' },
+  { value: '$15K-$30K', label: '$15,000 to $30,000' },
+  { value: '$30K+', label: 'Over $30,000' },
 ];
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   email: z.string().email('Please enter a valid email address'),
   company: z.string().optional(),
-  service: z.enum([
-    'Web Development',
-    'SaaS Development',
-    'Shopify App',
-    'Framer Development',
-    'AI Solutions',
-    'Mobile App',
-    'UI/UX Design',
-    'Wix & WordPress',
-    'SEO & Marketing',
-    'Other',
-  ]),
+  service: z.string().min(1, 'Please choose a service'),
   budget: z.enum(['<$1K', '$1K-$5K', '$5K-$15K', '$15K-$30K', '$30K+']),
   message: z.string().min(10, 'Message must be at least 10 characters long'),
 });
@@ -74,7 +56,7 @@ export default function ContactPage() {
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
-      service: 'Web Development',
+      service: SERVICE_OPTIONS[0].value,
       budget: '$5K-$15K',
     },
   });
@@ -121,11 +103,11 @@ export default function ContactPage() {
             </div>
 
             <h1 className="x-contact-page-h1-10">
-              Let&apos;s Build Something <span className="x-contact-page-span-11">Exceptional Together</span>
+              Tell us about <span className="x-contact-page-span-11">your project</span>
             </h1>
 
             <p className="x-contact-page-p-12">
-              Have a project in mind or need senior engineering guidance? Fill out the brief form below and our leadership team will respond within 24 business hours with a clear scoping roadmap.
+              Fill in the short form below. Tell us what you need in your own words and we will reply by email with next steps.
             </p>
           </div>
 
@@ -151,13 +133,13 @@ export default function ContactPage() {
               {/* Floating Pill Badge */}
               <div className="x-contact-page-div-19">
                 <span className="x-contact-page-span-20" />
-                <span>Direct Access to Engineers</span>
+                <span>Talk to the people who build</span>
               </div>
 
               {/* Bottom Badge */}
               <div className="x-contact-page-div-21">
                 <ShieldCheck className="x-contact-page-shield-check-22" />
-                <span>24h Response Guaranteed</span>
+                <span>Reply by email</span>
               </div>
             </div>
           </div>
@@ -176,7 +158,7 @@ export default function ContactPage() {
                   Send Us a Message
                 </h2>
                 <p className="x-contact-page-p-29">
-                  Tell us about your project scope, targets, and timeline.
+                  A few lines about what you need and when is enough.
                 </p>
               </div>
             </div>
@@ -190,7 +172,7 @@ export default function ContactPage() {
                   Message Received!
                 </h3>
                 <p className="x-contact-page-p-34">
-                  Thank you for reaching out to Qubtic. We have received your inquiry and will be in touch within 24 business hours.
+                  Thank you for reaching out to Qubtic. We have received your message and will reply by email.
                 </p>
                 <Button onClick={() => setSubmitStatus('idle')} variant="dark">
                   Send Another Inquiry
@@ -279,12 +261,12 @@ export default function ContactPage() {
 
                 <div>
                   <label className="x-contact-page-label-39">
-                    Project Overview &amp; Goals *
+                    About your project *
                   </label>
                   <textarea
                     {...register('message')}
                     rows={4}
-                    placeholder="Tell us about what you want to build, desired timeline, or key technical goals..."
+                    placeholder="What do you want to build or improve, and by when?"
                     className="x-contact-page-input-40"
                   />
                   {errors.message && (
@@ -300,10 +282,10 @@ export default function ContactPage() {
                   className="group x-contact-page-button-42"
                 >
                   {isSubmitting ? (
-                    <TechLoader size="inline" text="Sending Project Inquiry..." />
+                    <TechLoader size="inline" text="Sending..." />
                   ) : (
                     <>
-                      <span>Send Project Inquiry</span>
+                      <span>Send message</span>
                       <ArrowUpRight className="x-contact-page-arrow-up-right-43" />
                     </>
                   )}
@@ -320,7 +302,7 @@ export default function ContactPage() {
                   DIRECT CHANNELS
                 </span>
                 <h3 className="x-contact-page-h3-47">
-                  Let&apos;s Connect Directly
+                  Other ways to reach us
                 </h3>
               </div>
 
@@ -364,116 +346,32 @@ export default function ContactPage() {
 
                 <div className="x-contact-page-div-50">
                   <div className="x-contact-page-div-51">
-                    <Phone className="x-contact-page-message-square-27" />
-                  </div>
-                  <div>
-                    <span className="x-contact-page-span-52">
-                      Call Us
-                    </span>
-                    <a
-                      href="tel:+15551234567"
-                      className="x-contact-page-a-53"
-                    >
-                      +1 (555) 123-4567
-                    </a>
-                  </div>
-                </div>
-
-                <div className="x-contact-page-div-50">
-                  <div className="x-contact-page-div-51">
                     <MapPin className="x-contact-page-message-square-27" />
                   </div>
                   <div>
                     <span className="x-contact-page-span-52">
-                      Studio Location
+                      Where we work
                     </span>
                     <span className="x-contact-page-span-59">
-                      Remote-First · Worldwide Delivery
+                      We work remotely with clients anywhere
                     </span>
                   </div>
                 </div>
 
-                <div className="x-contact-page-div-50">
-                  <div className="x-contact-page-div-51">
-                    <Clock className="x-contact-page-message-square-27" />
-                  </div>
-                  <div>
-                    <span className="x-contact-page-span-52">
-                      Working Hours
-                    </span>
-                    <span className="x-contact-page-span-59">
-                      Mon – Fri, 9:00 AM – 6:00 PM EST
-                    </span>
-                  </div>
-                </div>
               </div>
-            </div>
-
-            {/* Instant Calendar Booking Box - Elevated Premium Card */}
-            <div className="group x-contact-page-div-60">
-              {/* Subtle Ambient Radial Glow */}
-              <div className="x-contact-page-div-61" />
-
-              <div className="x-contact-page-div-62">
-                <div className="x-contact-page-div-63">
-                  <Calendar className="x-contact-page-calendar-64" />
-                </div>
-                <div className="x-contact-page-div-65">
-                  <div className="x-contact-page-div-66">
-                    <span className="x-contact-page-span-67">
-                      <span className="x-contact-page-span-68" />
-                      <span className="x-contact-page-span-69" />
-                    </span>
-                    <span>LIVE CALENDAR</span>
-                  </div>
-                  <h4 className="x-contact-page-h4-70">
-                    Prefer an Instant Scoping Call?
-                  </h4>
-                  <p className="x-contact-page-p-71">
-                    Skip the email queue and reserve a slot directly with our Lead Solutions Architect.
-                  </p>
-                </div>
-              </div>
-
-              {/* Quick Pillars */}
-              <div className="x-contact-page-div-72">
-                <span className="x-contact-page-span-73">
-                  <CheckCircle2 className="x-contact-page-check-circle2-74" />
-                  <span>20-Min Call</span>
-                </span>
-                <span className="x-contact-page-span-75">
-                  <CheckCircle2 className="x-contact-page-check-circle2-74" />
-                  <span>Zero Obligation</span>
-                </span>
-                <span className="x-contact-page-span-73">
-                  <CheckCircle2 className="x-contact-page-check-circle2-74" />
-                  <span>Direct Tech Lead</span>
-                </span>
-              </div>
-
-              {/* Action Button */}
-              <a
-                href="https://calendly.com"
-                target="_blank"
-                rel="noreferrer"
-                className="group/btn x-contact-page-a-76"
-              >
-                <span>Schedule a 20-Minute Scoping Call</span>
-                <ArrowUpRight className="x-contact-page-arrow-up-right-77" />
-              </a>
             </div>
 
             {/* SLA Badge */}
             <div className="x-contact-page-div-78">
               <div className="x-contact-page-div-79">
-                24h
+                Next
               </div>
               <div>
                 <p className="x-contact-page-p-80">
-                  Guaranteed Fast Discovery Response
+                  What happens next
                 </p>
                 <p className="x-contact-page-p-81">
-                  All submitted inquiries receive a comprehensive scoping roadmap within one business day.
+                  We read your message, ask any questions and suggest a plan.
                 </p>
               </div>
             </div>

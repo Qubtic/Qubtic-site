@@ -2,13 +2,13 @@ export const mainNavLinks = [
   { label: 'Home', href: '/' },
   { 
     label: 'Product', 
-    href: '/framer/frame-drop',
+    href: 'https://app.qubtic.tech/products/framer/plugins/frame-drop',
     subItems: [
-      { label: 'Qube Auth', href: '/framer/qube-auth', badge: 'v1.0.0 New' },
-      { label: 'Frame Drop', href: '/framer/frame-drop', badge: 'v0.2.1' },
-      { label: 'Qube Auth Docs', href: '/framer/qube-auth/docs' },
-      { label: 'Frame Drop Docs', href: '/framer/frame-drop/docs' },
-      { label: 'Component Catalog', href: '/framer/qube-auth#components' },
+      { label: 'Qube Auth', href: 'https://app.qubtic.tech/products/framer/plugins/qube-auth', badge: 'Coming soon' },
+      { label: 'Frame Drop', href: 'https://app.qubtic.tech/products/framer/plugins/frame-drop', badge: 'v0.2.1' },
+      { label: 'Qube Auth Docs', href: 'https://app.qubtic.tech/docs/qube-auth' },
+      { label: 'Frame Drop Docs', href: 'https://app.qubtic.tech/docs/frame-drop' },
+      { label: 'Component Catalog', href: 'https://app.qubtic.tech/products/framer/plugins/qube-auth' },
       { label: 'Feature Request', href: '/feature-request' }
     ]
   },
@@ -31,8 +31,8 @@ export const footerLinks = {
     { label: 'SaaS Development', href: '/services/saas-development' },
     { label: 'Shopify Apps', href: '/services/shopify-apps' },
     { label: 'Framer Development', href: '/services/framer-development' },
-    { label: 'Qube Auth (Framer Suite)', href: '/framer/qube-auth' },
-    { label: 'Frame Drop (Framer Plugin)', href: '/framer/frame-drop/docs' },
+    { label: 'Qube Auth (Framer Suite)', href: 'https://app.qubtic.tech/products/framer/plugins/qube-auth' },
+    { label: 'Frame Drop (Framer Plugin)', href: 'https://app.qubtic.tech/docs/frame-drop' },
     { label: 'Feature Request', href: '/feature-request' }
   ],
   legal: [

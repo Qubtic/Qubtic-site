@@ -1,27 +1,31 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CaseStudyLayout from '@/components/portfolio/CaseStudyLayout';
-import { getProjectsDb } from '@/lib/store';
+import { getPublicProjects } from '@/lib/public-projects';
+import { productPages } from '@/data/productPages';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const projects = await getProjectsDb();
+  const projects = await getPublicProjects();
   const project = projects.find((p) => p.slug === slug);
 
   if (!project) return { title: 'Project Not Found' };
 
+  const page = productPages[slug];
+
   return {
-    title: `${project.title} | Case Study`,
-    description: project.challenge ? project.challenge.substring(0, 160) + '...' : project.title,
+    title: page ? `${project.title}: ${page.tagline}` : `${project.title} | Case Study`,
+    description: page?.intro ?? (project.challenge ? project.challenge.substring(0, 160) + '...' : project.title),
+    alternates: { canonical: `https://qubtic.tech/portfolio/${slug}` },
   };
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const projects = await getProjectsDb();
+  const projects = await getPublicProjects();
   const project = projects.find((p) => p.slug === slug);
 
   if (!project) {
@@ -43,27 +47,35 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   const formattedProject = {
     title: project.title,
-    client: project.client || 'Client',
+    client: project.client,
     category: project.category,
-    year: project.year || '2026',
+    year: project.year,
+    imageFit: project.imageFit,
     liveUrl: project.liveUrl,
     image: project.image,
     challenge: project.challenge || '',
     solution: project.solution || '',
     results: formattedResults,
     techStack: project.techStack || [],
-    testimonial: {
-      quote: project.testimonial?.quote || 'Exceptional delivery and technical architecture.',
-      author: project.testimonial?.author || project.client || 'Client Lead',
-      role: project.testimonial?.role || 'Director',
-    },
+    testimonial: project.testimonial?.quote ? project.testimonial : undefined,
   };
 
+  const page = productPages[slug];
+  const faqData = page && JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+  }).replace(/</g, '\\u003c');
+
   return (
+    <>
+    {faqData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqData }} />}
     <CaseStudyLayout
+      page={page}
       project={formattedProject}
       prevSlug={prevSlug}
       nextSlug={nextSlug}
     />
+    </>
   );
 }

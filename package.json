@@ -18,7 +18,7 @@
 	},
 	"dependencies": {
 		"@hookform/resolvers": "^5.9.1",
-		"@next/env": "16.4.3",
+		"@next/env": "16.5.3",
 		"@polar-sh/sdk": "1.0.2",
 		"@supabase/supabase-js": "^2.112.3",
 		"@types/markdown-it": "^14.2.0",
@@ -29,13 +29,14 @@
 		"lottie-web": "^5.13.0",
 		"lucide-react": "^1.33.0",
 		"markdown-it": "^15.0.0",
-		"next": "^16.4.3",
+		"next": "16.5.3",
 		"next-cloudinary": "^7.0.0",
 		"nodemailer": "^10.3.1",
 		"react": "19.2.8",
 		"react-dom": "19.2.8",
 		"react-hook-form": "^7.85.0",
 		"react-icons": "^5.7.0",
+		"three": "^0.188.0",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
@@ -43,9 +44,10 @@
 		"@types/node": "^20",
 		"@types/react": "^19",
 		"@types/react-dom": "^19",
+		"@types/three": "^0.188.0",
 		"babel-plugin-react-compiler": "1.0.0",
 		"eslint": "^9",
-		"eslint-config-next": "^16.4.3",
+		"eslint-config-next": "16.5.3",
 		"typescript": "^5"
 	}
 }

@@ -13,6 +13,7 @@ interface Project {
   metric?: string;
   techStack?: string[];
   image?: string;
+  imageFit?: 'contain';
   liveUrl?: string;
 }
 
@@ -36,12 +37,18 @@ export default function PortfolioGallery({ initialProjects }: PortfolioGalleryPr
     return matchesCategory && matchesTech;
   });
 
+  // Only categories that have a project get a tab.
   const filterOptions = [
     { label: 'All Projects', value: 'all' },
-    { label: 'Web Applications', value: 'website' },
-    { label: 'SaaS Platforms', value: 'saas' },
-    { label: 'Shopify Apps', value: 'shopify' },
-    { label: 'Framer Sites', value: 'framer' },
+    ...[
+      { label: 'Web Applications', value: 'website' },
+      { label: 'SaaS Platforms', value: 'saas' },
+      { label: 'AI Solutions', value: 'ai' },
+      { label: 'Framer Plugins', value: 'framer-plugin' },
+      { label: 'Wix Apps', value: 'wix' },
+      { label: 'Shopify Apps', value: 'shopify' },
+      { label: 'Framer Sites', value: 'framer' },
+    ].filter((option) => initialProjects.some((project) => project.category === option.value)),
   ];
 
   return (
@@ -108,6 +115,7 @@ export default function PortfolioGallery({ initialProjects }: PortfolioGalleryPr
                 metric={project.metric}
                 techStack={project.techStack}
                 image={project.image}
+                imageFit={project.imageFit}
                 liveUrl={project.liveUrl}
                 index={originalIndex}
               />

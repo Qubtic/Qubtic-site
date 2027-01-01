@@ -306,7 +306,7 @@
   .x-tech-loader-span-31 {
     font-family: var(--font-mono);
     --tw-font-weight: var(--font-weight-bold);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: var(--font-weight-bold);
     --tw-tracking: .25em;
     letter-spacing: .25em;
@@ -384,7 +384,7 @@
     text-transform: uppercase;
     justify-content: space-between;
     align-items: center;
-    font-size: 10px;
+    font-size: 12px;
     display: flex;
   }
 
@@ -427,7 +427,7 @@
   }
 
   .x-tech-loader-text-42 {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .x-tech-loader-container-43 {

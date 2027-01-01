@@ -6,14 +6,15 @@ import ServiceCard from '@/components/services/ServiceCard';
 import { ArrowUpRight, CheckCircle2, Layers, Cpu, Sparkles, ArrowDown } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { getServicesDb } from '@/lib/store';
+import { serviceGroups } from '@/data/serviceCatalog';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: 'Digital Engineering Services | Qubtic Digital Product Studio',
+  title: 'Web Development, App, CRM, AI and SEO Services',
   description:
-    'Web and SaaS development, AI integrations, mobile apps, UI/UX design, Shopify, Framer, Wix and WordPress, SEO, marketing and DevOps.',
+    'Websites on WordPress, Shopify, Wix, Webflow, Framer and React, web and mobile apps, custom software, CRM and ERP, AI, SEO, marketing, audits and security.',
   alternates: {
     canonical: 'https://qubtic.tech/services',
   },
@@ -55,16 +56,16 @@ export default async function ServicesPage() {
               <div className="x-services-page-div-8">
                 <span className="x-services-page-span-9" />
                 <span className="x-services-page-span-10">
-                  ENGINEERING CAPABILITIES
+                  OUR SERVICES
                 </span>
               </div>
 
               <h1 className="x-services-page-h1-11">
-                End-To-End Digital <span className="x-services-page-span-12">Product Engineering</span>
+                Services to build and <span className="x-services-page-span-12">grow your business</span>
               </h1>
 
               <p className="x-services-page-p-13">
-                We architect, design, and engineer mission-critical digital systems. From high-converting web applications to multi-tenant SaaS platforms and bespoke Shopify extensions, our code is built for speed, resilience, and maximum commercial impact.
+                From a new website to a full business system, we help you plan it, build it and get it found. Pick the area you need, or tell us the problem and we will suggest where to start.
               </p>
 
               <div className="x-services-page-div-14">
@@ -72,14 +73,14 @@ export default async function ServicesPage() {
                   href="#services-grid"
                   className="group x-services-page-link-15"
                 >
-                  <span>Explore Capabilities</span>
+                  <span>See all services</span>
                   <ArrowDown className="x-services-page-arrow-down-16" />
                 </Link>
                 <Link
                   href="/contact"
                   className="group x-services-page-link-17"
                 >
-                  <span>Request Custom Quote</span>
+                  <span>Ask for a quote</span>
                   <ArrowUpRight className="x-services-page-arrow-up-right-18" />
                 </Link>
               </div>
@@ -91,8 +92,8 @@ export default async function ServicesPage() {
                     <CheckCircle2 className="x-services-page-check-circle2-22" />
                   </div>
                   <div>
-                    <p className="x-services-page-p-23">99.9%</p>
-                    <p className="x-services-page-p-24">SLA &amp; Uptime</p>
+                    <p className="x-services-page-p-23">Websites</p>
+                    <p className="x-services-page-p-24">Custom or CMS</p>
                   </div>
                 </div>
                 <div className="x-services-page-div-20">
@@ -100,8 +101,8 @@ export default async function ServicesPage() {
                     <Layers className="x-services-page-check-circle2-22" />
                   </div>
                   <div>
-                    <p className="x-services-page-p-23">Full-Stack</p>
-                    <p className="x-services-page-p-24">Architecture</p>
+                    <p className="x-services-page-p-23">Software</p>
+                    <p className="x-services-page-p-24">Web and mobile</p>
                   </div>
                 </div>
                 <div className="x-services-page-div-25">
@@ -109,8 +110,8 @@ export default async function ServicesPage() {
                     <Cpu className="x-services-page-check-circle2-22" />
                   </div>
                   <div>
-                    <p className="x-services-page-p-23">100%</p>
-                    <p className="x-services-page-p-24">Modern Stack</p>
+                    <p className="x-services-page-p-23">Growth</p>
+                    <p className="x-services-page-p-24">SEO and marketing</p>
                   </div>
                 </div>
               </div>
@@ -127,7 +128,7 @@ export default async function ServicesPage() {
                 <div className="x-services-page-div-30">
                   <Image
                     src="/images/service.gif"
-                    alt="Qubtic Digital Engineering Services"
+                    alt="Qubtic services"
                     width={540}
                     height={540}
                     unoptimized
@@ -139,7 +140,7 @@ export default async function ServicesPage() {
                 {/* Glassmorphism Badge 1 - Top Right */}
                 <div className="x-services-page-div-32">
                   <span className="x-services-page-span-33" />
-                  Full-Cycle Engineering
+                  Plan, build and grow
                 </div>
 
                 {/* Glassmorphism Badge 2 - Bottom Left */}
@@ -148,8 +149,8 @@ export default async function ServicesPage() {
                     <Sparkles className="x-services-page-sparkles-36" />
                   </div>
                   <div>
-                    <p className="x-services-page-p-37">Production-Ready Code</p>
-                    <p className="x-services-page-p-38">Scalable &amp; High-Performance</p>
+                    <p className="x-services-page-p-37">Clear next steps</p>
+                    <p className="x-services-page-p-38">Explained in plain words</p>
                   </div>
                 </div>
               </div>
@@ -162,36 +163,53 @@ export default async function ServicesPage() {
       <div className="x-services-page-div-39" id="services-grid">
         <div className="x-services-page-div-40">
           <span className="x-services-page-span-41">
-            SPECIALIZED DISCIPLINES
+            WHAT WE DO
           </span>
           <h2 className="x-services-page-h2-42">
-            Tailored Engineering Solutions
+            Find the service you need
           </h2>
         </div>
 
-        <div className="x-services-page-div-43">
-          {services.map((service, index) => (
-            <ServiceCard
-              key={service.slug}
-              title={service.title}
-              description={service.shortDescription}
-              icon={service.icon}
-              slug={service.slug}
-              index={index}
-            />
+        <nav className="x-services-jump" aria-label="Service groups">
+          {serviceGroups.map((group) => (
+            <a key={group} href={`#${group.toLowerCase().replace(/[^a-z]+/g, '-')}`} data-group={group.toLowerCase().replace(/[^a-z]+/g, '-')}>{group}</a>
           ))}
-        </div>
+        </nav>
+
+        {[...serviceGroups, 'More services'].map((group) => {
+          const items = services.filter((service) => (service.group || 'More services') === group);
+          if (!items.length) return null;
+          const id = group.toLowerCase().replace(/[^a-z]+/g, '-');
+
+          return (
+            <section key={group} id={id} className="x-services-page-group">
+              <h3 className="x-services-page-group-title">{group}</h3>
+              <div className="x-services-page-div-43">
+                {items.map((service, index) => (
+                  <ServiceCard
+                    key={service.slug}
+                    title={service.title}
+                    description={service.shortDescription}
+                    icon={service.icon}
+                    slug={service.slug}
+                    index={index}
+                  />
+                ))}
+              </div>
+            </section>
+          );
+        })}
 
         {/* Bottom CTA Block */}
         <div className="x-services-page-div-44">
           <h2 className="x-services-page-h2-45">
-            Ready to Build Something Extraordinary?
+            Not sure what you need?
           </h2>
           <p className="x-services-page-p-46">
-            Schedule an architectural discovery session with our engineering leads to discuss your scope, tech stack, and roadmap.
+            Describe your business and the problem in a few lines. We will reply with a suggestion.
           </p>
           <Button href="/contact" variant="outline" size="lg" className="x-services-page-button-47">
-            <span>Start a Project</span>
+            <span>Contact us</span>
             <ArrowUpRight className="x-services-page-arrow-up-right-48" />
           </Button>
         </div>

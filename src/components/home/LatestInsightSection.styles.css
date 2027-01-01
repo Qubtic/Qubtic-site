@@ -236,7 +236,7 @@
     padding-inline: calc(var(--spacing) * 3);
     padding-block: calc(var(--spacing) * 1.5);
     --tw-font-weight: var(--font-weight-semibold);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: var(--font-weight-semibold);
     --tw-tracking: .12em;
     letter-spacing: .12em;

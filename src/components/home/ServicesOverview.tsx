@@ -6,15 +6,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
-import { ServiceScene } from '@/components/experience/ServiceScene';
+import { ServiceShowcase } from './ServiceShowcase';
 
 const services = [
-  { number: '01', title: 'Web & SaaS Development', slug: 'web-development', description: 'Fast websites and scalable products, built to turn attention into action.' },
-  { number: '02', title: 'UI/UX Design', slug: 'ui-ux-design', description: 'Clear product experiences that feel intuitive from the very first interaction.' },
-  { number: '03', title: 'AI Solutions', slug: 'ai-solutions', description: 'Support chatbots, LLM features and MCP servers that do real work.' },
-  { number: '04', title: 'Mobile Apps', slug: 'mobile-app-development', description: 'iOS and Android apps from one React Native codebase.' },
-  { number: '05', title: 'SEO', slug: 'seo', description: 'Technical and on-page work that helps people find you in search.' },
-  { number: '06', title: 'Marketing & Growth', slug: 'marketing-growth', description: 'Tracking, email and CRM automation that show what brings customers in.' },
+  { number: '01', title: 'Websites and CMS', slug: 'websites-and-cms', description: 'WordPress, Shopify, Wix, Webflow, Framer and custom React websites.' },
+  { number: '02', title: 'Apps and Custom Software', slug: 'apps-and-custom-software', description: 'Web apps, mobile apps and software made for how you work.' },
+  { number: '03', title: 'AI and Business Systems', slug: 'ai-and-business-systems', description: 'AI chatbots, agents, MCP connections, automation, CRM and ERP.' },
+  { number: '04', title: 'Growth', slug: 'growth', description: 'SEO, marketing and business development.' },
+  { number: '05', title: 'Audit and Security', slug: 'audit-and-security', description: 'Website audits and security checks with a clear list of fixes.' },
 ];
 
 export default function ServicesOverview() {
@@ -64,7 +63,7 @@ export default function ServicesOverview() {
                 <span className="x-services-overview-span-11">What We Do</span>
               </div>
               <h2 className="x-services-overview-h2-12">
-                Ideas, shaped into digital experiences.
+                What we can do for your business
               </h2>
             </div>
             <Link href="/services" className="group x-services-overview-link-13">
@@ -81,7 +80,7 @@ export default function ServicesOverview() {
               className="x-services-overview-div-16"
             >
               <div className="x-services-overview-div-17">
-                <ServiceScene index={activeService} />
+                <ServiceShowcase index={activeService} />
               </div>
               <div className="x-services-overview-div-18" />
               <div className="x-services-overview-div-19">
@@ -97,7 +96,7 @@ export default function ServicesOverview() {
                 const isActive = activeService === index;
                 return (
                   <motion.div key={`${service.number}-${service.title}`} initial={false} animate={{ opacity: 1, x: 0 }}>
-                    <Link href={`/services/${service.slug}`} onMouseEnter={() => pick(index)} onFocus={() => pick(index)} className={`group x-services-overview-link-24 ${isActive ? 'x-services-overview-link-25' : 'x-services-overview-link-26'}`}>
+                    <Link href={`/services#${service.slug}`} onMouseEnter={() => pick(index)} onFocus={() => pick(index)} className={`group x-services-overview-link-24 ${isActive ? 'x-services-overview-link-25' : 'x-services-overview-link-26'}`}>
                       <span className="x-services-overview-span-27">{service.number}</span>
                       <div>
                         <h3 className="x-services-overview-h3-28">{service.title}</h3>

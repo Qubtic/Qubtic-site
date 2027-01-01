@@ -19,7 +19,7 @@ import {
 import { Button } from '@/components/ui/Button';
 
 export const metadata: Metadata = {
-  title: 'Refund & Cancellation Policy | Qubtic Digital Product Studio',
+  title: 'Refund & Cancellation Policy',
   description:
     'Comprehensive Refund & Cancellation Policy outlining Qubtic terms for milestone billing, pre-kickoff discovery, retainer cancellations, and 30-day bug warranty.',
   alternates: {

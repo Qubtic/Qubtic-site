@@ -4,17 +4,8 @@ import * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { 
-  ArrowUpRight, 
-  Menu, 
-  X, 
-  ChevronDown, 
-  BookOpen, 
-  Layers, 
-  SlidersHorizontal,
-  Compass,
-  GitBranch
-} from 'lucide-react';
+import { ArrowUpRight, Menu, X, ChevronDown } from 'lucide-react';
+import { ProductMenu } from './ProductMenu';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import '@/styles/navbar.css';
@@ -27,7 +18,7 @@ interface NavLinkItem {
 
 const navLinks: NavLinkItem[] = [
   { name: 'Home', href: '/' },
-  { name: 'Product', href: '/framer/frame-drop', isProduct: true },
+  { name: 'Product', href: 'https://app.qubtic.tech/products/framer/plugins/frame-drop', isProduct: true },
   { name: 'Services', href: '/services' },
   { name: 'Work', href: '/portfolio' },
   { name: 'Pricing', href: '/pricing' },
@@ -118,7 +109,7 @@ export function Navbar() {
     return null;
   }
 
-  const isProductActive = pathname?.startsWith('/framer') || pathname === '/feature-request';
+  const isProductActive = pathname?.startsWith('/framer') || pathname === '/feature-request' || pathname === '/estate';
 
   return (
     <header className={cn('qubtic-navbar-header', isScrolled && 'qubtic-navbar-header--scrolled')}>
@@ -203,194 +194,7 @@ export function Navbar() {
                 className="qubtic-dropdown"
               >
                 <div className="qubtic-dropdown__card">
-                  {/* Header Bar */}
-                  <div className="qubtic-dropdown__header">
-                    <span className="qubtic-dropdown__header-title">
-                      Featured Products
-                    </span>
-                    <span className="qubtic-dropdown__header-meta">
-                      Framer Ecosystem
-                    </span>
-                  </div>
-
-                  {/* Product List */}
-                  <div className="qubtic-dropdown__list" role="list">
-                    {/* Qube Auth */}
-                    <Link
-                      href="/framer/qube-auth"
-                      onClick={closeProductMenu}
-                      className="qubtic-dropdown__list-item"
-                      role="listitem"
-                    >
-                      <div className="qubtic-dropdown__product-icon">
-                        <Image
-                          src="/images/qube-auth/qube-auth-logo.png"
-                          alt="Qube Auth Logo"
-                          width={24}
-                          height={24}
-                          className="qubtic-dropdown__product-img"
-                        />
-                      </div>
-                      <div className="qubtic-dropdown__item-content">
-                        <div className="qubtic-dropdown__title-row">
-                          <h3 className="qubtic-dropdown__title">Qube Auth</h3>
-                          <span className="qubtic-dropdown__badge">
-                            v1.0 · New
-                          </span>
-                        </div>
-                        <p className="qubtic-dropdown__desc">
-                          Full-stack auth, user licensing &amp; Supabase toolkit for Framer.
-                        </p>
-                      </div>
-                      <div className="qubtic-dropdown__action">
-                        <ArrowUpRight className="qubtic-dropdown__arrow" />
-                      </div>
-                    </Link>
-
-                    {/* Frame Drop */}
-                    <Link
-                      href="/framer/frame-drop"
-                      onClick={closeProductMenu}
-                      className="qubtic-dropdown__list-item"
-                      role="listitem"
-                    >
-                      <div className="qubtic-dropdown__product-icon">
-                        <Image
-                          src="/images/brand/frame-drop-icon-transparent.png"
-                          alt="Frame Drop Logo"
-                          width={24}
-                          height={24}
-                          className="qubtic-dropdown__product-img"
-                        />
-                      </div>
-                      <div className="qubtic-dropdown__item-content">
-                        <div className="qubtic-dropdown__title-row">
-                          <h3 className="qubtic-dropdown__title">Frame Drop</h3>
-                          <span className="qubtic-dropdown__badge qubtic-dropdown__badge--live">
-                            v0.2 · Live
-                          </span>
-                        </div>
-                        <p className="qubtic-dropdown__desc">
-                          Native Framer component studio with 34+ responsive section drops.
-                        </p>
-                      </div>
-                      <div className="qubtic-dropdown__action">
-                        <ArrowUpRight className="qubtic-dropdown__arrow" />
-                      </div>
-                    </Link>
-
-                    {/* WhatsApp Commerce */}
-                    <Link
-                      href="/auth/whatsapp-commerce"
-                      onClick={closeProductMenu}
-                      className="qubtic-dropdown__list-item qubtic-dropdown__list-item--soon"
-                      role="listitem"
-                    >
-                      <div className="qubtic-dropdown__product-icon qubtic-dropdown__product-icon--whatsapp">
-                        <Image
-                          src="/images/brand/whatsapp-commerce-logo.png"
-                          alt="WhatsApp Commerce Logo"
-                          width={24}
-                          height={24}
-                          className="qubtic-dropdown__product-img"
-                        />
-                      </div>
-                      <div className="qubtic-dropdown__item-content">
-                        <div className="qubtic-dropdown__title-row">
-                          <h3 className="qubtic-dropdown__title">WhatsApp Commerce</h3>
-                          <span className="qubtic-dropdown__badge qubtic-dropdown__badge--soon">
-                            Coming Soon
-                          </span>
-                        </div>
-                        <p className="qubtic-dropdown__desc">
-                          Framer CMS store builder, Excel sync &amp; instant WhatsApp click-to-chat checkout.
-                        </p>
-                      </div>
-                      <div className="qubtic-dropdown__action">
-                        <span className="qubtic-dropdown__action-pill">Early Access</span>
-                        <ArrowUpRight className="qubtic-dropdown__arrow" />
-                      </div>
-                    </Link>
-
-                    {/* E-com Link (WooCommerce) */}
-                    <Link
-                      href="/feature-request"
-                      onClick={closeProductMenu}
-                      className="qubtic-dropdown__list-item qubtic-dropdown__list-item--soon"
-                      role="listitem"
-                    >
-                      <div className="qubtic-dropdown__product-icon qubtic-dropdown__product-icon--woo">
-                        <Image
-                          src="/images/brand/ecom-link-icon.svg"
-                          alt="E-com Link (WooCommerce) Logo"
-                          width={24}
-                          height={24}
-                          className="qubtic-dropdown__product-img"
-                        />
-                      </div>
-                      <div className="qubtic-dropdown__item-content">
-                        <div className="qubtic-dropdown__title-row">
-                          <h3 className="qubtic-dropdown__title">E-com Link</h3>
-                          <span className="qubtic-dropdown__badge qubtic-dropdown__badge--soon">
-                            Coming Soon
-                          </span>
-                        </div>
-                        <p className="qubtic-dropdown__desc">
-                          WooCommerce catalog sync &amp; automated checkout bridge for Framer.
-                        </p>
-                      </div>
-                      <div className="qubtic-dropdown__action">
-                        <span className="qubtic-dropdown__action-pill">WooCommerce</span>
-                        <ArrowUpRight className="qubtic-dropdown__arrow" />
-                      </div>
-                    </Link>
-                  </div>
-
-                  {/* Quick Product Links Strip */}
-                  <div className="qubtic-dropdown__footer">
-                    <div className="qubtic-dropdown__footer-links">
-                      <Link
-                        href="/framer/frame-drop/docs"
-                        onClick={closeProductMenu}
-                        className="qubtic-dropdown__footer-link"
-                      >
-                        <BookOpen className="qubtic-dropdown__footer-icon" />
-                        <span>Docs</span>
-                      </Link>
-                      <Link
-                        href="/framer/frame-drop/docs#catalog"
-                        onClick={closeProductMenu}
-                        className="qubtic-dropdown__footer-link"
-                      >
-                        <Layers className="qubtic-dropdown__footer-icon" />
-                        <span>Catalog</span>
-                      </Link>
-                      <Link
-                        href="/framer/frame-drop/roadmap"
-                        onClick={closeProductMenu}
-                        className="qubtic-dropdown__footer-link"
-                      >
-                        <Compass className="qubtic-dropdown__footer-icon" />
-                        <span>Roadmap</span>
-                      </Link>
-                      <Link
-                        href="/framer/frame-drop/version-control"
-                        onClick={closeProductMenu}
-                        className="qubtic-dropdown__footer-link"
-                      >
-                        <GitBranch className="qubtic-dropdown__footer-icon" />
-                        <span>Version Control</span>
-                      </Link>
-                    </div>
-                    <Link
-                      href="/feature-request"
-                      onClick={closeProductMenu}
-                      className="qubtic-dropdown__footer-cta"
-                    >
-                      <span>Requests</span>
-                      <ArrowUpRight className="qubtic-dropdown__footer-cta-arrow" />
-                    </Link>
-                  </div>
+                  <ProductMenu onNavigate={closeProductMenu} />
                 </div>
               </motion.div>
             </div>
@@ -440,9 +244,6 @@ export function Navbar() {
                         >
                           <div className="qubtic-mobile-product-btn-left">
                             <span>{link.name}</span>
-                            <span className="qubtic-mobile-product-pill">
-                              Frame Drop
-                            </span>
                           </div>
                           <ChevronDown className={cn("qubtic-mobile-product-chevron", isMobileProductOpen && "qubtic-mobile-product-chevron--open")} />
                         </button>
@@ -456,151 +257,7 @@ export function Navbar() {
                               transition={{ duration: 0.2 }}
                               className="qubtic-mobile-accordion-content"
                             >
-                              <div className="qubtic-mobile-sublist">
-                                <Link
-                                  href="/framer/qube-auth"
-                                  onClick={() => setIsOpen(false)}
-                                  className="qubtic-mobile-sublink qubtic-mobile-sublink--featured"
-                                >
-                                  <div className="qubtic-mobile-sublink-left">
-                                    <Image
-                                      src="/images/qube-auth/qube-auth-logo.png"
-                                      alt="Qube Auth Logo"
-                                      width={16}
-                                      height={16}
-                                      className="qubtic-mobile-sublink-img"
-                                    />
-                                    <span>Qube Auth (Framer Suite)</span>
-                                  </div>
-                                  <span className="qubtic-mobile-sublink-badge qubtic-mobile-sublink-badge--new">NEW</span>
-                                </Link>
-
-                                <Link
-                                  href="/framer/qube-auth/docs"
-                                  onClick={() => setIsOpen(false)}
-                                  className="qubtic-mobile-sublink"
-                                >
-                                  <div className="qubtic-mobile-sublink-left">
-                                    <BookOpen className="qubtic-mobile-sublink-icon" />
-                                    <span>Qube Auth Docs</span>
-                                  </div>
-                                  <ArrowUpRight className="qubtic-mobile-sublink-arrow" />
-                                </Link>
-
-                                <Link
-                                  href="/framer/frame-drop"
-                                  onClick={() => setIsOpen(false)}
-                                  className="qubtic-mobile-sublink"
-                                >
-                                  <div className="qubtic-mobile-sublink-left">
-                                    <Image
-                                      src="/images/brand/frame-drop-icon-transparent.png"
-                                      alt="Frame Drop Logo"
-                                      width={16}
-                                      height={16}
-                                      className="qubtic-mobile-sublink-img"
-                                    />
-                                    <span>Frame Drop Overview</span>
-                                  </div>
-                                  <span className="qubtic-mobile-sublink-badge qubtic-mobile-sublink-badge--live">v0.2.1</span>
-                                </Link>
-
-                                <Link
-                                  href="/framer/frame-drop/docs"
-                                  onClick={() => setIsOpen(false)}
-                                  className="qubtic-mobile-sublink"
-                                >
-                                  <div className="qubtic-mobile-sublink-left">
-                                    <BookOpen className="qubtic-mobile-sublink-icon" />
-                                    <span>Documentation</span>
-                                  </div>
-                                  <ArrowUpRight className="qubtic-mobile-sublink-arrow" />
-                                </Link>
-
-                                <Link
-                                  href="/framer/frame-drop/docs#catalog"
-                                  onClick={() => setIsOpen(false)}
-                                  className="qubtic-mobile-sublink"
-                                >
-                                  <div className="qubtic-mobile-sublink-left">
-                                    <Layers className="qubtic-mobile-sublink-icon" />
-                                    <span>Component Catalog (34+)</span>
-                                  </div>
-                                  <ArrowUpRight className="qubtic-mobile-sublink-arrow" />
-                                </Link>
-
-                                <Link
-                                  href="/framer/frame-drop/roadmap"
-                                  onClick={() => setIsOpen(false)}
-                                  className="qubtic-mobile-sublink"
-                                >
-                                  <div className="qubtic-mobile-sublink-left">
-                                    <Compass className="qubtic-mobile-sublink-icon" />
-                                    <span>Product Roadmap</span>
-                                  </div>
-                                  <ArrowUpRight className="qubtic-mobile-sublink-arrow" />
-                                </Link>
-
-                                <Link
-                                  href="/framer/frame-drop/version-control"
-                                  onClick={() => setIsOpen(false)}
-                                  className="qubtic-mobile-sublink"
-                                >
-                                  <div className="qubtic-mobile-sublink-left">
-                                    <GitBranch className="qubtic-mobile-sublink-icon" />
-                                    <span>Version Control &amp; Rollback</span>
-                                  </div>
-                                  <ArrowUpRight className="qubtic-mobile-sublink-arrow" />
-                                </Link>
-
-                                <Link
-                                  href="/auth/whatsapp-commerce"
-                                  onClick={() => setIsOpen(false)}
-                                  className="qubtic-mobile-sublink qubtic-mobile-sublink--soon"
-                                >
-                                  <div className="qubtic-mobile-sublink-left">
-                                    <Image
-                                      src="/images/brand/whatsapp-commerce-logo.png"
-                                      alt="WhatsApp Commerce Logo"
-                                      width={16}
-                                      height={16}
-                                      className="qubtic-mobile-sublink-img"
-                                    />
-                                    <span>WhatsApp Commerce</span>
-                                  </div>
-                                  <span className="qubtic-mobile-sublink-badge qubtic-mobile-sublink-badge--soon">SOON</span>
-                                </Link>
-
-                                <Link
-                                  href="/feature-request"
-                                  onClick={() => setIsOpen(false)}
-                                  className="qubtic-mobile-sublink qubtic-mobile-sublink--soon"
-                                >
-                                  <div className="qubtic-mobile-sublink-left">
-                                    <Image
-                                      src="/images/brand/ecom-link-icon.svg"
-                                      alt="E-com Link (WooCommerce) Logo"
-                                      width={16}
-                                      height={16}
-                                      className="qubtic-mobile-sublink-img"
-                                    />
-                                    <span>E-com Link (WooCommerce)</span>
-                                  </div>
-                                  <span className="qubtic-mobile-sublink-badge qubtic-mobile-sublink-badge--soon">SOON</span>
-                                </Link>
-
-                                <Link
-                                  href="/feature-request"
-                                  onClick={() => setIsOpen(false)}
-                                  className="qubtic-mobile-sublink"
-                                >
-                                  <div className="qubtic-mobile-sublink-left">
-                                    <SlidersHorizontal className="qubtic-mobile-sublink-icon" />
-                                    <span>Feature Request &amp; Wishlist</span>
-                                  </div>
-                                  <ArrowUpRight className="qubtic-mobile-sublink-arrow" />
-                                </Link>
-                              </div>
+                              <ProductMenu onNavigate={() => setIsOpen(false)} />
                             </motion.div>
                           )}
                         </AnimatePresence>

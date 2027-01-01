@@ -58,7 +58,7 @@
 
   .x-qubi-assistant-p-7 {
     color: #fff9;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   @supports (color: color-mix(in lab, red, red)) {

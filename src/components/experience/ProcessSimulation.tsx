@@ -10,11 +10,11 @@ import { ServiceScene } from './ServiceScene';
 const STEP_MS = 5000;
 
 const steps = [
-  { title: 'Discover', line: 'We map your goals, users and constraints before drawing anything.' },
-  { title: 'Design', line: 'Flows and screens become a clickable prototype you can react to.' },
-  { title: 'Build', line: 'We engineer it in small slices, so you see progress as it happens.' },
-  { title: 'Launch', line: 'We test, deploy and watch the first real visitors closely.' },
-  { title: 'Grow', line: 'We read the numbers together and improve what matters.' },
+  { title: 'Discover', line: 'We learn your goals, your customers and your limits.' },
+  { title: 'Plan', line: 'We agree on the pages, screens and features before we build.' },
+  { title: 'Build', line: 'We build in small steps, so you can see progress and give feedback.' },
+  { title: 'Launch', line: 'We test it, put it online and watch how the first visitors use it.' },
+  { title: 'Grow', line: 'We look at the results with you and improve what matters.' },
 ];
 
 const ink = '#164E33';
@@ -123,9 +123,9 @@ export function ProcessSimulation() {
       <div ref={ref} className={`x-process-simulation-div-3 ${running ? '' : 'scene-paused'}`}>
         <div className="x-process-simulation-div-4">
           <h2 className="x-process-simulation-h2-5">
-            Watch an idea ship.
+            How a project works
           </h2>
-          <p className="x-process-simulation-p-6">Five stages, from the first conversation to steady growth.</p>
+          <p className="x-process-simulation-p-6">Five simple steps, from our first talk to steady growth.</p>
 
           <div className="x-process-simulation-div-7">
             <div className="x-process-simulation-div-8">

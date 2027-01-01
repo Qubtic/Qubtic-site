@@ -229,7 +229,7 @@ export async function sendFeatureRequestEmail(params: SendFeatureRequestEmailPar
           </p>
           
           <div style="margin: 24px 0; padding: 16px; background: #f0ede5; border-radius: 12px; font-size: 13px; color: #0c3823;">
-            <strong>Want to explore current components?</strong> Check out our 25+ production-ready sections in the <a href="https://qubtic.tech/framer/frame-drop/docs" style="color: #0c3823; font-weight: bold;">Frame Drop Component Catalog</a>.
+            <strong>Want to explore current components?</strong> Check out our 25+ production-ready sections in the <a href="https://app.qubtic.tech/docs/frame-drop" style="color: #0c3823; font-weight: bold;">Frame Drop Component Catalog</a>.
           </div>
 
           <p style="font-size: 14px; color: #141915; margin-bottom: 4px;">Best regards,</p>

@@ -18,9 +18,9 @@ interface HeroSectionProps {
 
 export default function HeroSection({ settings }: HeroSectionProps) {
   const reduceMotion = useReducedMotion();
-  const title = settings?.heroTitle || 'We build digital products that scale your revenue';
-  const subtitle = settings?.heroSubtitle || 'Qubtic is an elite software and design agency. We partner with fast-growing brands to build high-converting websites, SaaS platforms, and custom Shopify apps.';
-  const ctaText = settings?.primaryCtaText || 'Explore our work';
+  const title = 'Websites, apps and software that help your business grow';
+  const subtitle = 'Qubtic builds websites, web and mobile apps, CRM and ERP systems, AI tools and automations. We also help people find you through SEO and marketing.';
+  const ctaText = 'See our work';
 
   return (
     <section className="x-hero-section-section-1">
@@ -67,6 +67,12 @@ export default function HeroSection({ settings }: HeroSectionProps) {
               </Link>
             </div>
 
+            <ul className="hero-offer">
+              <li><Link href="#what-we-build">Websites</Link></li>
+              <li><Link href="#what-we-build">SaaS products</Link></li>
+              <li><Link href="#what-we-build">AI solutions</Link></li>
+            </ul>
+
             <div className="x-hero-section-div-17">
               <span>Scroll to explore</span>
               <motion.span animate={reduceMotion ? undefined : { y: [0, 5, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}>
@@ -104,13 +110,13 @@ export default function HeroSection({ settings }: HeroSectionProps) {
           className="x-hero-section-div-25"
         >
           <div className="x-hero-section-div-26">
-            <Image src="/images/hero-banner.jpg" alt="Qubtic product team collaborating" fill priority className="x-hero-section-image-27" sizes="100vw" />
+            <Image src="/images/hero-banner.jpg" alt="A team working together on a project" fill priority className="x-hero-section-image-27" sizes="100vw" />
             <div className="x-hero-section-div-28" />
           </div>
 
           <div className="x-hero-section-div-29">
             <span className="x-hero-section-span-30" />
-            Strategy · Design · Engineering
+            Websites · Software · Growth
           </div>
 
           <div className="x-hero-section-div-31">
@@ -118,8 +124,8 @@ export default function HeroSection({ settings }: HeroSectionProps) {
           </div>
 
           <div className="x-hero-section-div-33">
-            <div><p className="x-hero-section-p-34">50+</p><p className="x-hero-section-p-35">Products shipped globally</p></div>
-            <div><p className="x-hero-section-p-34">4.9/5</p><p className="x-hero-section-p-35">Partner satisfaction</p></div>
+            <div><p className="x-hero-section-p-34">Framer & Wix</p><p className="x-hero-section-p-35">Published plugins and apps</p></div>
+            <div><p className="x-hero-section-p-34">Qubtic Estate</p><p className="x-hero-section-p-35">Our own real estate CRM</p></div>
           </div>
         </motion.div>
       </div>

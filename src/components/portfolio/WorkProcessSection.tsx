@@ -8,26 +8,26 @@ import Link from 'next/link';
 const steps = [
   {
     number: '01',
-    title: 'Discovery & Product Architecture',
-    description: 'We translate complex requirements into actionable tech blueprints, user flows, and clear sprint roadmaps.',
+    title: 'Understand and plan',
+    description: 'We turn your needs into a clear plan with features, steps and dates.',
     icon: Compass,
   },
   {
     number: '02',
-    title: 'Agile Sprint Engineering',
-    description: 'Our senior developers write clean, maintainable code with continuous integration and weekly demo checkpoints.',
+    title: 'Build in steps',
+    description: 'We write maintainable code and show you progress regularly.',
     icon: Code2,
   },
   {
     number: '03',
-    title: 'Rigorous QA & Performance Testing',
-    description: 'We execute automated test suites, accessibility audits, and Core Web Vitals optimizations for maximum speed.',
+    title: 'Test carefully',
+    description: 'We check that it works, loads quickly and is easy to use for everyone.',
     icon: ShieldCheck,
   },
   {
     number: '04',
-    title: 'Seamless Production Launch',
-    description: 'We deploy to serverless or cloud infrastructure with zero downtime and ongoing performance monitoring.',
+    title: 'Launch and support',
+    description: 'We put it online, watch how it runs and help you after launch.',
     icon: Rocket,
   },
 ];
@@ -46,10 +46,10 @@ export default function WorkProcessSection() {
             HOW WE WORK
           </span>
           <h2 className="x-work-process-section-h2-7">
-            Our Collaborative Engineering Process
+            How we work with you
           </h2>
           <p className="x-work-process-section-p-8">
-            From initial concept to deployment, we work as a natural extension of your team to build digital products designed for scale.
+            From the first idea to launch, you know what is happening and what comes next.
           </p>
         </div>
 
@@ -99,7 +99,7 @@ export default function WorkProcessSection() {
             href="/contact"
             className="x-work-process-section-link-20"
           >
-            <span>Ready to Build With Us?</span>
+            <span>Ready to start?</span>
             <ArrowRight className="x-work-process-section-arrow-right-21" />
           </Link>
         </div>

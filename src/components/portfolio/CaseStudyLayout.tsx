@@ -7,6 +7,8 @@ import { ArrowLeft, ArrowRight, TrendingUp, ExternalLink, Globe } from 'lucide-r
 import { Button } from '@/components/ui/Button';
 import { TechIcon } from '@/components/ui/TechIcon';
 import { CloudImage } from '@/components/ui/CloudImage';
+import { ProductClose, ProductStory } from '@/components/portfolio/ProductStory';
+import type { ProductPage } from '@/data/productPages';
 
 interface Testimonial {
   quote: string;
@@ -29,8 +31,9 @@ interface Project {
   solution: string;
   results: ResultItem[];
   techStack: string[];
-  testimonial: Testimonial;
+  testimonial?: Testimonial;
   image?: string;
+  imageFit?: 'contain';
   liveUrl?: string;
 }
 
@@ -38,9 +41,20 @@ interface CaseStudyLayoutProps {
   project: Project;
   prevSlug?: string;
   nextSlug?: string;
+  page?: ProductPage;
 }
 
-export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStudyLayoutProps) {
+const categoryLabels: Record<string, string> = {
+  website: 'Web Application',
+  saas: 'SaaS Platform',
+  ai: 'AI Solution',
+  shopify: 'Shopify App',
+  framer: 'Framer Site',
+  'framer-plugin': 'Framer Plugin',
+  wix: 'Wix App',
+};
+
+export default function CaseStudyLayout({ project, prevSlug, nextSlug, page }: CaseStudyLayoutProps) {
   return (
     <div className="x-case-study-layout-div-1">
       <div className="x-case-study-layout-div-2">
@@ -62,16 +76,31 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
           <div className="x-case-study-layout-div-7">
             <div className="x-case-study-layout-div-8">
               <span className="x-case-study-layout-span-9">
-                {project.category}
+                {categoryLabels[project.category] || project.category}
               </span>
               <span className="x-case-study-layout-span-10">
-                Client: {project.client} · Year {project.year}
+                {[project.client && `Client: ${project.client}`, project.year && `Year ${project.year}`].filter(Boolean).join(' · ')}
               </span>
             </div>
 
             <h1 className="x-case-study-layout-h1-11">
               {project.title}
             </h1>
+
+            {page && (
+              <>
+                <p className="product-tagline">{page.tagline}</p>
+                <p className="product-lead">{page.intro}</p>
+                <div className="product-actions">
+                  <Link href="/contact" className="product-button product-button--solid">
+                    {page.cta.button}
+                  </Link>
+                  <a href="#details" className="product-button">
+                    See how it works
+                  </a>
+                </div>
+              </>
+            )}
           </div>
 
           {project.liveUrl && (
@@ -82,7 +111,7 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
               className="group x-case-study-layout-a-12"
             >
               <Globe className="x-case-study-layout-globe-13" />
-              <span>Live Preview</span>
+              <span>Visit</span>
               <ExternalLink className="x-case-study-layout-external-link-14" />
             </a>
           )}
@@ -95,7 +124,7 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
             alt={project.title}
             fill
             priority
-            className="x-case-study-layout-cloud-image-16"
+            className={project.imageFit ? 'x-case-study-layout-cloud-image-16 x-case-study-layout-image--contain' : 'x-case-study-layout-cloud-image-16'}
             sizes="(max-width: 1280px) 100vw, 1280px"
             crop={{ type: 'auto', source: true }}
           />
@@ -108,7 +137,7 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
               className="x-case-study-layout-a-17"
             >
               <span className="x-case-study-layout-span-18" />
-              <span>Launch Live Demo ↗</span>
+              <span>Open it ↗</span>
             </a>
           )}
         </div>
@@ -140,6 +169,8 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
           </div>
         </div>
 
+        {page && <ProductStory page={page} />}
+
         {/* Key Measurable Results with footer-bg.jpg texture overlay */}
         <div className="x-case-study-layout-div-24">
           {/* Visible Ambient Background Image matching Footer */}
@@ -159,15 +190,12 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
             <div className="x-case-study-layout-div-29">
               <div>
                 <span className="x-case-study-layout-span-30">
-                  BUSINESS IMPACT &amp; METRICS
+                  WHAT IT DOES
                 </span>
                 <h2 className="x-case-study-layout-h2-31">
-                  Measurable Results
+                  Highlights
                 </h2>
               </div>
-              <span className="x-case-study-layout-span-32">
-                VERIFIED CASE METRICS
-              </span>
             </div>
 
             <div className="x-case-study-layout-div-33">
@@ -190,7 +218,7 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
                         <TrendingUp className="x-case-study-layout-trending-up-38" />
                       </span>
                       <span className="x-case-study-layout-span-39">
-                        KEY RESULT 0{idx + 1}
+                        HIGHLIGHT 0{idx + 1}
                       </span>
                     </div>
 
@@ -213,7 +241,7 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
 
         {/* Tech Stack & Testimonial */}
         <div className="x-case-study-layout-div-43">
-          <div className="x-case-study-layout-div-44">
+          <div className={project.testimonial ? 'x-case-study-layout-div-44' : 'x-case-study-layout-div-44 x-case-study-layout-stack--full'}>
             <div>
               <span className="x-case-study-layout-span-21">
                 STACK
@@ -235,6 +263,7 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
             </div>
           </div>
 
+          {project.testimonial && (
           <div className="x-case-study-layout-div-49">
             <p className="x-case-study-layout-p-50">
               &ldquo;{project.testimonial.quote}&rdquo;
@@ -244,11 +273,14 @@ export default function CaseStudyLayout({ project, prevSlug, nextSlug }: CaseStu
                 {project.testimonial.author}
               </span>
               <span className="x-case-study-layout-span-52">
-                {project.testimonial.role}, {project.client}
+                {[project.testimonial.role, project.client].filter(Boolean).join(', ')}
               </span>
             </div>
           </div>
+          )}
         </div>
+
+        {page && <ProductClose page={page} />}
 
         {/* Navigation Between Projects */}
         <div className="x-case-study-layout-div-53">

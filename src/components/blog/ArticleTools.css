@@ -1,0 +1,195 @@
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.share-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #e5e0d8;
+  border-radius: 14px;
+  background: #fff;
+  color: #0c3823;
+  cursor: pointer;
+  /* A raised key that sinks when pressed. */
+  box-shadow: 0 4px 0 #cfc4a8;
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s, color 0.2s;
+}
+
+.share-button:hover,
+.share-button:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 #cfc4a8;
+  color: #fff;
+}
+
+.share-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #cfc4a8;
+}
+
+.share-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.share-button--facebook:hover,
+.share-button--facebook:focus-visible {
+  background: #1877f2;
+}
+
+.share-button--x:hover,
+.share-button--x:focus-visible {
+  background: #000;
+}
+
+.share-button--linkedin:hover,
+.share-button--linkedin:focus-visible {
+  background: #0a66c2;
+}
+
+.share-button--whatsapp:hover,
+.share-button--whatsapp:focus-visible {
+  background: #128c4a;
+}
+
+.share-button--copy:hover,
+.share-button--copy:focus-visible {
+  background: #0c3823;
+}
+
+.share-note {
+  color: #1f7a4d;
+}
+
+.reader {
+  position: sticky;
+  top: 6.5rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 0.6rem;
+  border: 1px solid #e5e0d8;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.95);
+  box-shadow: 0 14px 30px -20px rgb(12 56 35 / 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.reader button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reader svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.reader-play {
+  padding: 0.65rem 1.15rem;
+  background: #0c3823;
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+.reader-small {
+  min-width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #e5e0d8;
+  color: #0c3823;
+  font-size: 0.8rem;
+}
+
+.reader-progress {
+  flex: 1;
+  min-width: 2rem;
+  height: 6px;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #eee8da;
+}
+
+.reader-progress::-webkit-progress-bar {
+  background: #eee8da;
+}
+
+.reader-progress::-webkit-progress-value {
+  background: #1f7a4d;
+}
+
+.reader-progress::-moz-progress-bar {
+  background: #1f7a4d;
+}
+
+.reader-wave {
+  display: none;
+  align-items: center;
+  gap: 3px;
+  height: 1.5rem;
+}
+
+.reader[data-state='playing'] .reader-wave {
+  display: inline-flex;
+}
+
+.reader-wave i {
+  width: 4px;
+  height: 100%;
+  border-radius: 4px;
+  background: #1f7a4d;
+  animation: reader-wave 0.9s ease-in-out infinite;
+}
+
+.reader-wave i:nth-child(2) { animation-delay: 0.15s; }
+.reader-wave i:nth-child(3) { animation-delay: 0.3s; }
+.reader-wave i:nth-child(4) { animation-delay: 0.45s; }
+.reader-wave i:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes reader-wave {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+/* The block being read gets a soft tint, the sentence a stronger one, the word the strongest. */
+.is-reading {
+  border-radius: 8px;
+  background-color: #f8f0dc !important;
+  box-shadow: 0 0 0 8px #f8f0dc;
+}
+
+::highlight(reading-sentence) {
+  background-color: #f1dca8;
+  color: #141915;
+}
+
+::highlight(reading-word) {
+  background-color: #0c3823;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-button {
+    transition: none;
+  }
+
+  .reader-wave i {
+    animation: none;
+  }
+}

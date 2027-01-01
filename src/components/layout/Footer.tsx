@@ -25,27 +25,24 @@ const menuLinks = [
 ];
 
 const serviceLinks = [
-  { name: 'Web Development', href: '/services/web-development' },
-  { name: 'SaaS Engineering', href: '/services/saas-development' },
-  { name: 'Shopify Apps & Stores', href: '/services/shopify-apps' },
-  { name: 'Framer Sites & Plugins', href: '/services/framer-development' },
-  { name: 'AI Chatbots & Integrations', href: '/services/ai-solutions' },
-  { name: 'Mobile Apps', href: '/services/mobile-app-development' },
-  { name: 'UI/UX Design', href: '/services/ui-ux-design' },
-  { name: 'SEO', href: '/services/seo' },
-  { name: 'Marketing & Growth', href: '/services/marketing-growth' },
+  { name: 'Websites and CMS', href: '/services#websites-and-cms' },
+  { name: 'Apps and Custom Software', href: '/services#apps-and-custom-software' },
+  { name: 'AI, CRM and Automation', href: '/services#ai-and-business-systems' },
+  { name: 'SEO and Marketing', href: '/services#growth' },
+  { name: 'Audit and Security', href: '/services#audit-and-security' },
   { name: 'All Services', href: '/services' },
-  { name: 'Dedicated Retainers', href: '/pricing' },
+  { name: 'Ongoing Support', href: '/pricing' },
 ];
 
 const productLinks = [
-  { name: 'WhatsApp Commerce (Plugin)', href: '/auth/whatsapp-commerce' },
-  { name: 'Frame Drop (Plugin)', href: '/framer/frame-drop' },
-  { name: 'Frame Drop Docs', href: '/framer/frame-drop/docs' },
-  { name: 'Product Roadmap', href: '/framer/frame-drop/roadmap' },
-  { name: 'Version Control & Safety', href: '/framer/frame-drop/version-control' },
-  { name: 'Qube Auth (Framer Suite)', href: '/framer/qube-auth' },
-  { name: 'Qube Auth Docs', href: '/framer/qube-auth/docs' },
+  { name: 'Qubtic Estate (Real Estate CRM)', href: '/estate' },
+  { name: 'Email Commerce (Plugin)', href: 'https://app.qubtic.tech/products/framer/plugins/email-commerce' },
+  { name: 'Frame Drop (Plugin)', href: 'https://app.qubtic.tech/products/framer/plugins/frame-drop' },
+  { name: 'Frame Drop Docs', href: 'https://app.qubtic.tech/docs/frame-drop' },
+  { name: 'Product Roadmap', href: 'https://app.qubtic.tech/roadmap/frame-drop' },
+  { name: 'Version Control & Safety', href: 'https://app.qubtic.tech/docs/frame-drop#release-notes' },
+  { name: 'Qube Auth (Framer Suite)', href: 'https://app.qubtic.tech/products/framer/plugins/qube-auth' },
+  { name: 'Qube Auth Docs', href: 'https://app.qubtic.tech/docs/qube-auth' },
   { name: 'Feature Requests', href: '/feature-request' },
 ];
 
@@ -100,7 +97,7 @@ export function Footer() {
               />
             </Link>
             <p className="x-footer-p-10">
-              Qubtic is a digital product studio combining strategy, design, and senior engineering to build mission-critical digital experiences.
+              Qubtic builds websites, apps and business software, and helps companies grow online.
             </p>
             <div className="x-footer-div-11">
               <span className="x-footer-span-12" />

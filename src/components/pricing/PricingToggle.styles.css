@@ -89,7 +89,7 @@
     padding-inline: calc(var(--spacing) * 2);
     padding-block: calc(var(--spacing) * .5);
     --tw-font-weight: var(--font-weight-black);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: var(--font-weight-black);
     color: #141915;
     background-color: #cf0;

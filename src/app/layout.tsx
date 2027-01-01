@@ -1,8 +1,10 @@
 import './layout.styles.css';
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Bricolage_Grotesque, Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import './typography.css';
+import { serviceCatalog } from '@/data/serviceCatalog';
 import '@/components/experience/experience.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -21,6 +23,12 @@ const fontHeading = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700', '800'],
 });
 
+const fontHero = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-bricolage',
+  weight: ['400', '500', '600', '700', '800'],
+});
+
 export const viewport: Viewport = {
   themeColor: '#00381F',
   width: 'device-width',
@@ -29,28 +37,26 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | Qubtic Digital Product Studio',
-    default: 'Qubtic | Premier Digital Product Studio & Software Engineering',
+    template: '%s | Qubtic',
+    default: 'Qubtic | Web Development, Apps, CRM, AI and SEO Services',
   },
   description:
-    'Qubtic is an engineering-first digital product studio building high-performance web applications, scalable SaaS platforms, custom Shopify apps, and bespoke Framer experiences.',
+    'Qubtic builds websites, web and mobile apps, CRM and ERP systems, AI integrations and automations, and helps businesses grow with SEO and marketing.',
   keywords: [
     'Qubtic',
-    'Qubtic Studio',
-    'Qubtic Tech',
-    'qubtic.tech',
-    'Qubtic Digital Product Studio',
-    'Qubtic Web Development',
-    'Qubtic SaaS Engineering',
-    'Digital Product Studio',
-    'Software Engineering Agency',
-    'Qubtic Development Agency',
-    'SaaS Platform Development',
-    'Custom Web Applications',
-    'Shopify App Developers',
-    'Framer Design Studio',
-    'Full-Stack Architecture',
-    'Modern Web Engineering',
+    'web development company',
+    'website design and development',
+    'WordPress, Shopify, Wix, Webflow and Framer websites',
+    'web app development',
+    'mobile app development',
+    'custom software development',
+    'CRM and ERP development',
+    'AI integration',
+    'business automation',
+    'SEO services',
+    'digital marketing',
+    'website audit',
+    'website security',
   ],
   authors: [{ name: 'Qubtic', url: 'https://qubtic.tech' }],
   creator: 'Qubtic',
@@ -72,9 +78,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Qubtic | Premier Digital Product Studio & Software Engineering',
+    title: 'Qubtic | Web Development, Apps, CRM, AI and SEO Services',
     description:
-      'We design, architect, and engineer mission-critical digital products: High-Performance Web Applications, Custom SaaS Platforms, Shopify Apps, and Framer Experiences.',
+      'Qubtic builds websites, web and mobile apps, CRM and ERP systems, AI integrations and automations, and helps businesses grow with SEO and marketing.',
     url: 'https://qubtic.tech',
     siteName: 'Qubtic',
     images: [
@@ -90,9 +96,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Qubtic | Premier Digital Product Studio & Software Engineering',
+    title: 'Qubtic | Web Development, Apps, CRM, AI and SEO Services',
     description:
-      'We design, architect, and engineer mission-critical digital products: High-Performance Web Applications, Custom SaaS Platforms, Shopify Apps, and Framer Experiences.',
+      'Qubtic builds websites, web and mobile apps, CRM and ERP systems, AI integrations and automations, and helps businesses grow with SEO and marketing.',
     images: ['/images/hero-banner.jpg'],
     creator: '@qubtic',
     site: '@qubtic',
@@ -137,9 +143,9 @@ export default function RootLayout({
         },
         image: 'https://qubtic.tech/images/brand/qubtic-icon.png',
         description:
-          'Qubtic is a premier digital product studio combining strategy, design, and senior engineering to build mission-critical digital experiences.',
+          'Qubtic builds websites, web and mobile apps, CRM and ERP systems, AI integrations and automations, and helps businesses grow with SEO and marketing.',
         email: 'hello@qubtic.tech',
-        priceRange: '$$$',
+        
         areaServed: 'Worldwide',
         sameAs: [
           'https://twitter.com/qubtic',
@@ -156,91 +162,14 @@ export default function RootLayout({
             availableLanguage: ['English'],
           },
         ],
-        knowsAbout: [
-          'Web Application Development',
-          'SaaS Product Engineering',
-          'Next.js & React Frameworks',
-          'Shopify App Development',
-          'Framer Design & Development',
-          'Cloud Architecture & DevOps',
-        ],
+        knowsAbout: serviceCatalog.map((item) => item.title),
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: 'Qubtic Engineering Services',
-          itemListElement: [
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Custom Web Application Development',
-                url: 'https://qubtic.tech/services/web-development',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'SaaS Product Engineering',
-                url: 'https://qubtic.tech/services/saas-development',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Shopify Apps & Store Engineering',
-                url: 'https://qubtic.tech/services/shopify-apps',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Framer Development & Interactive Experiences',
-                url: 'https://qubtic.tech/services/framer-development',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'AI Chatbots & Integrations',
-                url: 'https://qubtic.tech/services/ai-solutions',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Mobile App Development',
-                url: 'https://qubtic.tech/services/mobile-app-development',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'UI/UX Design',
-                url: 'https://qubtic.tech/services/ui-ux-design',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'SEO',
-                url: 'https://qubtic.tech/services/seo',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Marketing & Business Growth',
-                url: 'https://qubtic.tech/services/marketing-growth',
-              },
-            },
-          ],
+          name: 'Qubtic services',
+          itemListElement: serviceCatalog.map((item) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: item.title, url: `https://qubtic.tech/services/${item.slug}` },
+          })),
         },
       },
       {
@@ -248,7 +177,7 @@ export default function RootLayout({
         '@id': 'https://qubtic.tech/#website',
         url: 'https://qubtic.tech',
         name: 'Qubtic',
-        description: 'Premier Digital Product Studio & Software Engineering',
+        description: 'Qubtic builds websites, web and mobile apps, CRM and ERP systems, AI integrations and automations, and helps businesses grow with SEO and marketing.',
         publisher: {
           '@id': 'https://qubtic.tech/#organization',
         },
@@ -257,7 +186,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${fontHeading.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${fontHeading.variable} ${fontHero.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.png?v=4" type="image/png" sizes="any" />
         <link rel="icon" href="/apple-icon.png?v=4" type="image/png" />

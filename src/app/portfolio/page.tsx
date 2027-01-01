@@ -5,22 +5,22 @@ import WorkProcessSection from '@/components/portfolio/WorkProcessSection';
 import PortfolioGallery from '@/components/portfolio/PortfolioGallery';
 import { Button } from '@/components/ui/Button';
 import { ArrowUpRight } from 'lucide-react';
-import { getProjectsDb } from '@/lib/store';
+import { getPublicProjects } from '@/lib/public-projects';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: 'Our Work & Case Studies | Qubtic Digital Product Studio',
+  title: 'Our Work',
   description:
-    'Explore featured case studies and production software engineered by Qubtic across full-stack web apps, scalable SaaS platforms, Shopify applications, and Framer sites.',
+    'Software, web apps, Framer plugins and Wix apps built by Qubtic.',
   alternates: {
     canonical: 'https://qubtic.tech/portfolio',
   },
 };
 
 export default async function PortfolioPage() {
-  const storeProjects = await getProjectsDb();
+  const storeProjects = await getPublicProjects();
 
   const projectsData = storeProjects.map((p) => ({
     title: p.title,
@@ -29,6 +29,8 @@ export default async function PortfolioPage() {
     metric: p.metric || '',
     shortDescription: p.shortDescription,
     techStack: p.techStack || [],
+    image: p.image,
+    imageFit: p.imageFit,
   }));
 
   return (
@@ -40,13 +42,13 @@ export default async function PortfolioPage() {
         {/* Section Header */}
         <div className="x-portfolio-page-div-3">
           <span className="x-portfolio-page-span-4">
-            FEATURED PORTFOLIO
+            OUR PROJECTS
           </span>
           <h2 className="x-portfolio-page-h2-5">
-            Explore Case Studies
+            Projects we have built
           </h2>
           <p className="x-portfolio-page-p-6">
-            Filter by category or technology stack to view comprehensive breakdowns of client challenges, technical architecture, and results.
+            Software and plugins we have built. Filter by category or technology to see what each one does.
           </p>
         </div>
 
@@ -61,13 +63,13 @@ export default async function PortfolioPage() {
         {/* Bottom CTA Block */}
         <div className="x-portfolio-page-div-8">
           <h2 className="x-portfolio-page-h2-9">
-            Have a Project in Mind?
+            Have a project in mind?
           </h2>
           <p className="x-portfolio-page-p-10">
-            Let&apos;s build a digital product that elevates your brand and accelerates measurable growth.
+            Tell us what you need and we will suggest how to build it.
           </p>
           <Button href="/contact" variant="outline" size="lg" className="x-portfolio-page-button-11">
-            <span>Start a Project With Us</span>
+            <span>Contact us</span>
             <ArrowUpRight className="x-portfolio-page-arrow-up-right-12" />
           </Button>
         </div>

@@ -482,7 +482,7 @@
     gap: calc(var(--spacing) * 2);
     font-family: var(--font-mono);
     --tw-font-weight: var(--font-weight-medium);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: var(--font-weight-medium);
     color: #141915;
     display: flex;
@@ -492,7 +492,7 @@
     padding-inline: calc(var(--spacing) * 2);
     padding-block: calc(var(--spacing) * .5);
     --tw-font-weight: var(--font-weight-bold);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: var(--font-weight-bold);
     --tw-tracking: var(--tracking-wider);
     letter-spacing: var(--tracking-wider);
@@ -1029,7 +1029,7 @@
 
   .x-feature-request-page-span-78 {
     --tw-font-weight: var(--font-weight-bold);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: var(--font-weight-bold);
     color: #cf0;
   }
@@ -1040,7 +1040,7 @@
   }
 
   .x-feature-request-page-span-80 {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .x-feature-request-page-div-81 {
@@ -1162,7 +1162,7 @@
     padding-block: calc(var(--spacing) * .5);
     font-family: var(--font-mono);
     --tw-font-weight: var(--font-weight-bold);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: var(--font-weight-bold);
     --tw-tracking: var(--tracking-wider);
     letter-spacing: var(--tracking-wider);
@@ -1257,7 +1257,7 @@
     padding-inline: calc(var(--spacing) * 3.5);
     padding-block: calc(var(--spacing) * 3);
     --tw-font-weight: var(--font-weight-semibold);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: var(--font-weight-semibold);
     color: #0c3823;
   }
@@ -1282,7 +1282,7 @@
     padding-block: calc(var(--spacing) * .5);
     color: #164e33;
     background-color: oklab(37.9538% -.0693139 .0273551 / .1);
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .x-feature-request-page-div-97 {
@@ -1301,7 +1301,7 @@
     padding-inline: calc(var(--spacing) * 1.5);
     padding-block: calc(var(--spacing) * .5);
     --tw-font-weight: var(--font-weight-bold);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: var(--font-weight-bold);
     color: #0c3823;
     background-color: oklab(93.0708% -.124798 .191511 / .4);
@@ -1314,7 +1314,7 @@
     padding-block: calc(var(--spacing) * .5);
     color: #666c64;
     background-color: oklab(52.3544% -.010625 .00963077 / .1);
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .x-feature-request-page-link-100 {

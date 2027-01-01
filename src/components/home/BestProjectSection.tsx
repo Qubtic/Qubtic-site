@@ -5,40 +5,51 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { cn } from '@/lib/utils';
 
 const projects = [
   {
-    title: 'Lakote Real Estate',
-    location: 'Jakarta, Indonesia',
-    href: '/portfolio/nexthub',
-    image: '/images/services-showcase.jpg',
-    category: 'Digital platform',
-    year: '2026',
-    summary: 'A refined property discovery experience designed around clarity, confidence, and effortless exploration.',
+    title: 'Qubtic Estate',
+    platform: 'Our own software',
+    href: '/estate',
+    image: '/images/estate/pipeline.webp',
+    category: 'Real estate CRM',
+    status: 'Live',
+    summary: 'Customers, site visits, sales, instalments, commissions and your whole team in one place.',
   },
   {
-    title: 'Musikalis Music Platform',
-    location: 'Kuala Lumpur, Malaysia',
-    href: '/portfolio/analytix-pro',
-    image: '/images/project-music.jpg',
-    category: 'Product design',
-    year: '2025',
+    title: 'Mail Marketing SaaS',
+    platform: 'Email, CRM and automation',
+    href: '/portfolio/mail-marketing-saas',
+    image: '/images/projects/mail-marketing.svg',
+    screenshot: true,
+    category: 'SaaS product',
+    status: 'Live',
   },
   {
-    title: 'Bankot Financial Web',
-    location: 'Sydney, Australia',
-    href: '/portfolio/stocksync',
-    image: '/images/work-2.jpg',
-    category: 'Web experience',
-    year: '2025',
+    title: 'Bookify',
+    platform: 'Bus tickets for Bangladesh',
+    href: 'https://bookify-six-phi.vercel.app/',
+    image: '/images/projects/bookify-home.png',
+    screenshot: true,
+    category: 'Web app',
+    status: 'Live',
   },
   {
-    title: 'Course Online Platform',
-    location: 'Dubai, UAE',
-    href: '/portfolio/pixel-studio',
-    image: '/images/hero-banner.jpg',
-    category: 'Learning platform',
-    year: '2024',
+    title: 'Frame Drop',
+    platform: 'Framer Marketplace',
+    href: 'https://app.qubtic.tech/products/framer/plugins/frame-drop',
+    image: '/images/brand/frame-drop-icon-transparent.png',
+    category: 'Framer plugin',
+    status: 'Live',
+  },
+  {
+    title: 'Spin Qube',
+    platform: 'Wix App Market',
+    href: 'https://www.wix.com/app-market/qubtic-spin-qube-1',
+    image: '/images/brand/spin-qube-logo.png',
+    category: 'Wix app',
+    status: 'Live',
   },
 ];
 
@@ -79,13 +90,13 @@ export default function BestProjectSection() {
                 <div className="x-best-project-section-div-13" />
                 <div className="x-best-project-section-div-14">
                   <span className="x-best-project-section-span-15">Featured</span>
-                  <span className="x-best-project-section-span-15">{featured.year}</span>
+                  <span className="x-best-project-section-span-15">{featured.status}</span>
                 </div>
               </div>
 
               <div className="x-best-project-section-div-16">
                 <div>
-                  <p className="x-best-project-section-p-17">{featured.category} · {featured.location}</p>
+                  <p className="x-best-project-section-p-17">{featured.category} · {featured.platform}</p>
                   <h3 className="x-best-project-section-h3-18">{featured.title}</h3>
                   <p className="x-best-project-section-p-19">{featured.summary}</p>
                 </div>
@@ -103,18 +114,23 @@ export default function BestProjectSection() {
                 initial={false}
                 animate={{ opacity: 1, x: 0 }}
               >
-                <Link href={project.href} className="group x-best-project-section-link-23">
+                <Link
+                  href={project.href}
+                  target={project.href.startsWith('https://') ? '_blank' : undefined}
+                  rel={project.href.startsWith('https://') ? 'noopener noreferrer' : undefined}
+                  className="group x-best-project-section-link-23"
+                >
                   <div className="x-best-project-section-div-24">
-                    <Image src={project.image} alt={project.title} fill className="x-best-project-section-image-25" sizes="(max-width: 1024px) 38vw, 18vw" />
+                    <Image src={project.image} alt={project.title} fill className={cn('x-best-project-section-image-25', project.screenshot && 'x-best-project-section-image-25--screenshot')} sizes="(max-width: 1024px) 38vw, 18vw" />
                   </div>
                   <div className="x-best-project-section-div-26">
                     <div className="x-best-project-section-div-27">
                       <span>{project.category}</span>
-                      <span>{project.year}</span>
+                      <span>{project.status}</span>
                     </div>
                     <h3 className="x-best-project-section-h3-28">{project.title}</h3>
                     <div className="x-best-project-section-div-29">
-                      <p className="x-best-project-section-p-30">{project.location}</p>
+                      <p className="x-best-project-section-p-30">{project.platform}</p>
                       <span className="x-best-project-section-span-31">
                         <ArrowRight className="x-best-project-section-arrow-right-32" />
                       </span>

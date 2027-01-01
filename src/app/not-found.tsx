@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { NotFoundAnimation } from '@/components/404/NotFoundAnimation';
 
 export const metadata = {
-  title: 'Page Not Found (404) | Qubtic',
+  title: 'Page Not Found (404)',
   description: 'The page you are looking for does not exist or has been moved.',
 };
 

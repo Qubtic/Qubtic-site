@@ -1779,7 +1779,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                     Framer Plugin Members ({framerUsers.length})
                   </h3>
                   <p className="x-admin-dashboard-p-152">
-                    User accounts authenticated across Qubtic Framer plugins (Telegram Commerce, WhatsApp Commerce, Frame Drop, Qube Auth, and future extensions) stored in Supabase.
+                    User accounts authenticated across Qubtic Framer plugins (Telegram Commerce, Email Commerce, Frame Drop, Qube Auth, and future extensions) stored in Supabase.
                   </p>
                 </div>
                 <div className="x-admin-dashboard-div-185">
@@ -1993,7 +1993,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                           ) : u.plugin_slug === 'whatsapp-commerce' ? (
                             <span className="x-admin-dashboard-span-222">
                               <Mail className="x-admin-dashboard-mail-208" />
-                              <span>WhatsApp Commerce</span>
+                              <span>Email Commerce</span>
                             </span>
                           ) : u.plugin_slug === 'frame-drop' ? (
                             <span className="x-admin-dashboard-span-223">

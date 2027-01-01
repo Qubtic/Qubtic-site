@@ -127,11 +127,11 @@ export default function FeatureRequestPage() {
               Home
             </Link>
             <span>/</span>
-            <Link href="/framer/frame-drop" className="x-feature-request-page-link-7">
+            <Link href="https://app.qubtic.tech/products/framer/plugins/frame-drop" className="x-feature-request-page-link-7">
               Framer
             </Link>
             <span>/</span>
-            <Link href="/framer/frame-drop" className="x-feature-request-page-link-8">
+            <Link href="https://app.qubtic.tech/products/framer/plugins/frame-drop" className="x-feature-request-page-link-8">
               <Image
                 src="/images/brand/frame-drop-icon-transparent.png"
                 alt="Frame Drop"
@@ -151,7 +151,7 @@ export default function FeatureRequestPage() {
               v0.3.0 Sprint Backlog Open
             </span>
             <Link
-              href="/framer/frame-drop/docs"
+              href="https://app.qubtic.tech/docs/frame-drop"
               className="x-feature-request-page-link-14"
             >
               <span>Explore 34+ Drops</span>
@@ -241,7 +241,7 @@ export default function FeatureRequestPage() {
                 {/* Bottom Bar */}
                 <div className="x-feature-request-page-div-41">
                   <span>34+ Native Framer Sections</span>
-                  <Link href="/framer/frame-drop" className="x-feature-request-page-link-42">
+                  <Link href="https://app.qubtic.tech/products/framer/plugins/frame-drop" className="x-feature-request-page-link-42">
                     Explore Studio &rarr;
                   </Link>
                 </div>
@@ -590,7 +590,7 @@ export default function FeatureRequestPage() {
 
               {/* Action Button */}
               <Link
-                href="/framer/frame-drop/docs"
+                href="https://app.qubtic.tech/docs/frame-drop"
                 className="group/btn x-feature-request-page-link-100"
               >
                 <span>Explore Current Component Catalog</span>

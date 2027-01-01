@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { supabase } from './supabase';
-import { addedServices } from '@/data/addedServices';
+import { retiredServiceSlugs, serviceCatalog } from '@/data/serviceCatalog';
 
 const STORE_DIR = path.join(process.cwd(), 'src', 'data', 'store');
 
@@ -65,10 +65,13 @@ export interface ProjectItem {
     rating?: number;
   };
   image?: string;
+  imageFit?: 'contain';
 }
 
 export interface ServiceItem {
   id?: string;
+  /** Heading the service is listed under on the services page. */
+  group?: string;
   slug: string;
   title: string;
   shortDescription: string;
@@ -237,8 +240,8 @@ const defaultBlog: BlogPostItem[] = [
 
 const defaultSettings: SiteSettings = {
   heroBadge: 'AGENCY & SOFTWARE STUDIO',
-  heroTitle: 'WE SHIP DIGITAL PRODUCTS THAT SCALE YOUR REVENUE',
-  heroSubtitle: 'qubtic is an elite software & design agency.',
+  heroTitle: 'We build software and apps that grow your business',
+  heroSubtitle: 'Qubtic is a product engineering studio. From SaaS platforms and AI tools to custom Framer and Shopify plugins, we turn ideas into reliable software.',
   primaryCtaText: 'Explore Our Work',
   contactEmail: 'hello@qubtic.tech',
   contactPhone: '+1 (555) 234-5678',
@@ -354,9 +357,10 @@ export async function deleteProjectDb(slug: string): Promise<boolean> {
 
 // --- SERVICES ---
 export async function getServicesDb(): Promise<ServiceItem[]> {
+  // The catalog in code comes first. Services added from the admin panel follow it.
   const stored = await getStoredServices();
-  const known = new Set(stored.map((item) => item.slug));
-  return [...stored, ...addedServices.filter((item) => !known.has(item.slug))];
+  const known = new Set([...serviceCatalog.map((item) => item.slug), ...Object.keys(retiredServiceSlugs)]);
+  return [...serviceCatalog, ...stored.filter((item) => !known.has(item.slug))];
 }
 
 async function getStoredServices(): Promise<ServiceItem[]> {

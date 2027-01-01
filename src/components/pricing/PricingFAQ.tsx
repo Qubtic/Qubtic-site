@@ -9,27 +9,27 @@ const faqs = [
   {
     question: "What's included in each development plan?",
     answer:
-      'Every plan includes dedicated senior engineering, responsive design, cross-browser testing, SEO technical setup, and post-launch support. Higher tiers include custom backend architectures, complex integrations, and dedicated staging environments.',
+      'Every plan includes development, layouts for phones and computers, browser testing, basic SEO setup and support after launch. Larger plans add custom back ends, integrations and a test environment.',
   },
   {
-    question: 'Do you offer custom pricing for enterprise projects?',
+    question: 'Can you quote for a larger or unusual project?',
     answer:
-      'Yes. If your project has specific compliance, security, multi-region scalability, or legacy system migration requirements, we create custom tailored scope proposals.',
+      'Yes. If you have special security or legal needs, or an old system to move, we write a quote for that scope.',
   },
   {
-    question: "What is your project payment structure?",
+    question: "How do I pay?",
     answer:
-      'Our standard billing structure is 50% upfront to kick off discovery and architecture, and 50% upon final user acceptance testing and production deployment.',
+      'Usually half when we start and half when you have tested the work and it goes live.',
   },
   {
     question: 'How long does a typical project take to deliver?',
     answer:
-      'Websites typically take 2–4 weeks, Shopify apps and custom storefronts take 3–6 weeks, while end-to-end SaaS products take 6–12 weeks depending on feature complexity.',
+      'As a guide, websites take 2 to 4 weeks, Shopify apps and online stores 3 to 6 weeks, and SaaS products 6 to 12 weeks, depending on the features.',
   },
   {
-    question: 'Do you provide ongoing maintenance and SLA support?',
+    question: 'Do you look after the project after launch?',
     answer:
-      'Yes, we offer ongoing retainer tiers covering uptime monitoring, security patches, new feature sprints, and guaranteed SLA response times.',
+      'Yes. We offer ongoing plans for monitoring, security updates and new features.',
   },
 ];
 

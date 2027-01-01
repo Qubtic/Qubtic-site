@@ -132,7 +132,7 @@ export function TechLoader({
                 className="x-tech-loader-div-25"
               >
                 <Image
-                  src="/images/brand/qubtic-mark-white.png"
+                  src="/images/brand/qubtic-mark-clear.png"
                   alt="Qubtic Core"
                   fill
                   priority

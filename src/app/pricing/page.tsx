@@ -53,28 +53,28 @@ export default function PricingPage() {
             <div className="x-pricing-page-div-7">
               <span className="x-pricing-page-span-8">
                 <span className="x-pricing-page-span-9" />
-                TRANSPARENT VALUE
+                PRICING
               </span>
               <h1 className="x-pricing-page-h1-10">
-                Pricing Plans Built for Scale
+                Clear pricing for your project
               </h1>
               <p className="x-pricing-page-p-11">
-                Honest, milestone-driven pricing for startups, creators, and scaling enterprises. No surprise fees or hidden lock-ins.
+                Pay in stages as the work is done. We agree the scope and price before we start.
               </p>
 
               {/* Value Highlights */}
               <div className="x-pricing-page-div-12">
                 <div className="x-pricing-page-div-13">
                   <ShieldCheck className="x-pricing-page-shield-check-14" />
-                  <span className="x-pricing-page-span-15">Milestone Guarantees</span>
+                  <span className="x-pricing-page-span-15">Pay by milestone</span>
                 </div>
                 <div className="x-pricing-page-div-13">
                   <Zap className="x-pricing-page-shield-check-14" />
-                  <span className="x-pricing-page-span-15">Rapid Delivery</span>
+                  <span className="x-pricing-page-span-15">Agreed timeline</span>
                 </div>
                 <div className="x-pricing-page-div-13">
                   <Award className="x-pricing-page-shield-check-14" />
-                  <span className="x-pricing-page-span-15">Full Source IP</span>
+                  <span className="x-pricing-page-span-15">You own the code</span>
                 </div>
               </div>
             </div>
@@ -147,13 +147,13 @@ export default function PricingPage() {
         <div className="x-pricing-page-div-28">
           <div className="x-pricing-page-div-29" />
           <h3 className="x-pricing-page-h3-30">
-            Need a Custom Architecture or Retainer?
+            Need something different?
           </h3>
           <p className="x-pricing-page-p-31">
-            We configure dedicated development squads, long-term SLA retainers, and enterprise system migrations tailored to your exact roadmap.
+            For CRM and ERP systems, ongoing support, SEO or marketing, we prepare a quote for your needs.
           </p>
           <Button href="/contact" variant="outline" size="md" className="x-pricing-page-button-32">
-            <span>Request Custom Proposal</span>
+            <span>Ask for a quote</span>
             <ArrowUpRight className="x-pricing-page-arrow-up-right-33" />
           </Button>
         </div>
@@ -163,7 +163,7 @@ export default function PricingPage() {
           <SectionHeading
             badge="QUESTIONS & ANSWERS"
             title="Frequently Asked Questions"
-            subtitle="Everything you need to know about our billing, milestone delivery, and warranties."
+            subtitle="How payment, timelines and support work."
             align="center"
           />
           <PricingFAQ />

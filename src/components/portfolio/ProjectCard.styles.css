@@ -44,6 +44,7 @@
 
   .x-project-card-cloud-image-4 {
     object-fit: cover;
+    object-position: left top;
     transition-property: transform, translate, scale, rotate;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
@@ -121,7 +122,7 @@
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     background-color: oklab(23.4479% -.0399245 .0143286 / .45);
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .x-project-card-span-8 {
@@ -151,7 +152,7 @@
     padding-inline: calc(var(--spacing) * 3);
     padding-block: calc(var(--spacing) * 1.5);
     --tw-font-weight: var(--font-weight-semibold);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: var(--font-weight-semibold);
     --tw-tracking: .12em;
     letter-spacing: .12em;
@@ -343,7 +344,7 @@
     align-items: center;
     gap: calc(var(--spacing) * 3);
     --tw-font-weight: var(--font-weight-semibold);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: var(--font-weight-semibold);
     --tw-tracking: .16em;
     letter-spacing: .16em;
@@ -639,5 +640,13 @@
   .x-project-card-arrow-up-right-27 {
     height: calc(var(--spacing) * 5);
     width: calc(var(--spacing) * 5);
+  }
+}
+
+@layer utilities {
+  .x-project-card-cloud-image-4.x-project-card-image--contain {
+    object-fit: contain;
+    padding: calc(var(--spacing) * 8);
+    background-color: #0e3825;
   }
 }

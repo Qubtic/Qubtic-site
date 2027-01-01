@@ -7,92 +7,17 @@ import { motion } from 'framer-motion';
 import { Gem, Handshake, Target, BookOpen, ArrowUpRight, CheckCircle2, Award, Users, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
-const timeline = [
-  {
-    year: '2022',
-    title: 'Studio Founded',
-    description: 'Qubtic was born with a mission to deliver elite digital engineering and design to ambitious brands.',
-  },
-  {
-    year: '2023',
-    title: 'First 20 Scale Projects',
-    description: 'Expanded into full-stack SaaS engineering, supporting venture-backed startups across 5 countries.',
-  },
-  {
-    year: '2024',
-    title: 'Shopify Apps Ecosystem',
-    description: 'Launched our dedicated Shopify app division, building automation tools for top-tier e-commerce brands.',
-  },
-  {
-    year: '2025',
-    title: 'Framer Plugin Innovations',
-    description: 'Became an authorized Framer partner, crafting bespoke interactive templates and developer plugins.',
-  },
-  {
-    year: '2026',
-    title: 'Global Delivery Powerhouse',
-    description: 'Over 50+ enterprise products shipped worldwide with a 99% client satisfaction benchmark.',
-  },
+const ownWork = [
+  { label: 'Real estate', title: 'Qubtic Estate', description: 'Our own CRM for property businesses: customers, site visits, sales, commissions and teams.' },
+  { label: 'Framer', title: 'Plugins and a template', description: 'We have published Framer plugins and a template on the Framer Marketplace.' },
+  { label: 'Wix', title: 'Wix app', description: 'We have published our own app for Wix websites.' },
 ];
 
 const values = [
-  {
-    icon: Gem,
-    title: 'Craft Over Shortcuts',
-    description:
-      'We obsess over clean code architecture, type safety, sub-second load times, and pixel-precise UI interactions.',
-  },
-  {
-    icon: Handshake,
-    title: 'Radical Transparency',
-    description:
-      'No black boxes or hidden roadblocks. You receive direct access to our engineers, sprint boards, and roadmap demos.',
-  },
-  {
-    icon: Target,
-    title: 'Business Metric Focus',
-    description:
-      'Stunning software is useless if it does not drive revenue, retention, or conversion. We build to generate ROI.',
-  },
-  {
-    icon: BookOpen,
-    title: 'Continuous Innovation',
-    description:
-      'We embrace modern frameworks, edge computing, and AI-accelerated workflows to give your company an unfair advantage.',
-  },
-];
-
-const team = [
-  {
-    name: 'Alex Chen',
-    role: 'CEO & Solutions Architect',
-    bio: '10+ years leading software architecture, previously engineering scalable web systems for global brands.',
-    initials: 'AC',
-  },
-  {
-    name: 'Marcus Rivera',
-    role: 'Head of Engineering',
-    bio: 'Specialist in distributed microservices, TypeScript, Next.js App Router, and Postgres optimizations.',
-    initials: 'MR',
-  },
-  {
-    name: 'Sarah Kim',
-    role: 'Lead Product Designer',
-    bio: 'Award-winning UX/UI designer focused on high-conversion design systems, typography, and micro-interactions.',
-    initials: 'SK',
-  },
-  {
-    name: 'James Okafor',
-    role: 'Senior Full Stack Lead',
-    bio: 'Expert in GraphQL, Shopify App Bridge, automated CI/CD pipelines, and secure API gateways.',
-    initials: 'JO',
-  },
-  {
-    name: 'Emily Zhang',
-    role: 'Client Delivery Manager',
-    bio: 'Agile delivery lead ensuring every project milestone is shipped on time, within scope, and bug-free.',
-    initials: 'EZ',
-  },
+  { icon: Gem, title: 'Quality work', description: 'We write tidy code and test on phones and computers before we hand anything over.' },
+  { icon: Handshake, title: 'Honest advice', description: 'We tell you what you need and what you do not, and we do not promise results no one can guarantee.' },
+  { icon: Target, title: 'Your goals first', description: 'Every feature should help you win customers, save time or serve people better.' },
+  { icon: BookOpen, title: 'Plain language', description: 'We explain our work without jargon, so you can make decisions with confidence.' },
 ];
 
 export default function AboutPage() {
@@ -110,16 +35,16 @@ export default function AboutPage() {
             <div className="x-about-page-div-7">
               <span className="x-about-page-span-8" />
               <span className="x-about-page-span-9">
-                OUR STORY &amp; MISSION
+                ABOUT QUBTIC
               </span>
             </div>
 
             <h1 className="x-about-page-h1-10">
-              Engineering Digital Products That <span className="x-about-page-span-11">Move The Needle</span>
+              Software that helps <span className="x-about-page-span-11">businesses grow</span>
             </h1>
 
             <p className="x-about-page-p-12">
-              Qubtic was founded on the belief that extraordinary digital products are built at the intersection of engineering rigor and human-centered design. We help forward-thinking companies launch web apps, SaaS platforms, and custom digital tools that scale effortlessly.
+              Qubtic builds websites, web and mobile apps, CRM and ERP systems and automations. We also help businesses get found through SEO and marketing. We make our own products too, so we know what it takes to run one.
             </p>
 
             <div className="x-about-page-div-13">
@@ -127,14 +52,14 @@ export default function AboutPage() {
                 href="/portfolio"
                 className="group x-about-page-link-14"
               >
-                <span>Explore Our Work</span>
+                <span>See our work</span>
                 <ArrowUpRight className="x-about-page-arrow-up-right-15" />
               </Link>
               <Link
                 href="/contact"
                 className="group x-about-page-link-16"
               >
-                <span>Partner With Us</span>
+                <span>Contact us</span>
                 <ArrowUpRight className="x-about-page-arrow-up-right-15" />
               </Link>
             </div>
@@ -146,8 +71,8 @@ export default function AboutPage() {
                   <CheckCircle2 className="x-about-page-check-circle2-20" />
                 </div>
                 <div>
-                  <p className="x-about-page-p-21">50+</p>
-                  <p className="x-about-page-p-22">Products Shipped</p>
+                  <p className="x-about-page-p-21">Framer</p>
+                  <p className="x-about-page-p-22">Published plugins</p>
                 </div>
               </div>
               <div className="x-about-page-div-18">
@@ -155,8 +80,8 @@ export default function AboutPage() {
                   <Users className="x-about-page-check-circle2-20" />
                 </div>
                 <div>
-                  <p className="x-about-page-p-21">100%</p>
-                  <p className="x-about-page-p-22">In-House Squad</p>
+                  <p className="x-about-page-p-21">Wix</p>
+                  <p className="x-about-page-p-22">Published app</p>
                 </div>
               </div>
               <div className="x-about-page-div-18">
@@ -164,8 +89,8 @@ export default function AboutPage() {
                   <Award className="x-about-page-check-circle2-20" />
                 </div>
                 <div>
-                  <p className="x-about-page-p-21">99%</p>
-                  <p className="x-about-page-p-22">Client Satisfaction</p>
+                  <p className="x-about-page-p-21">Estate</p>
+                  <p className="x-about-page-p-22">Our own CRM</p>
                 </div>
               </div>
             </div>
@@ -181,7 +106,7 @@ export default function AboutPage() {
               <div className="x-about-page-div-27">
                 <Image
                   src="/images/about.gif"
-                  alt="About Qubtic Engineering 3D Animation"
+                  alt="Animated illustration of Qubtic at work"
                   fill
                   unoptimized
                   priority
@@ -193,13 +118,13 @@ export default function AboutPage() {
               {/* Glassmorphism Badge 1 - Top Right */}
               <div className="x-about-page-div-29">
                 <Sparkles className="x-about-page-sparkles-30" />
-                <span>Senior Engineering Studio</span>
+                <span>Software studio</span>
               </div>
 
               {/* Glassmorphism Badge 2 - Bottom Left */}
               <div className="x-about-page-div-31">
                 <span className="x-about-page-span-32" />
-                <span>Modern Web &amp; SaaS Architecture</span>
+                <span>Websites, apps and systems</span>
               </div>
             </div>
           </div>
@@ -215,10 +140,10 @@ export default function AboutPage() {
         >
           <div className="x-about-page-div-34" />
           <span className="x-about-page-span-35">
-            OUR CORE BELIEF
+            WHAT WE BELIEVE
           </span>
           <p className="x-about-page-p-36">
-            {"“Great software shouldn't just look beautiful-it must operate flawlessly, convert visitors into customers, and scale reliably for millions of interactions.”"}
+            {"Good software should be easy to use, work reliably and earn its place in your business."}
           </p>
         </motion.div>
 
@@ -226,15 +151,15 @@ export default function AboutPage() {
         <div className="x-about-page-div-37">
           <div className="x-about-page-div-38">
             <span className="x-about-page-span-39">
-              OUR JOURNEY
+              OUR OWN PRODUCTS
             </span>
             <h2 className="x-about-page-h2-40">
-              How We Grew
+              What we have built
             </h2>
           </div>
 
           <div className="x-about-page-div-41">
-            {timeline.map((item, idx) => (
+            {ownWork.map((item, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
@@ -245,7 +170,7 @@ export default function AboutPage() {
               >
                 <div>
                   <span className="x-about-page-span-43">
-                    {item.year}
+                    {item.label}
                   </span>
                   <h3 className="x-about-page-h3-44">
                     {item.title}
@@ -263,10 +188,10 @@ export default function AboutPage() {
         <div className="x-about-page-div-37">
           <div className="x-about-page-div-38">
             <span className="x-about-page-span-39">
-              HOW WE OPERATE
+              HOW WE WORK
             </span>
             <h2 className="x-about-page-h2-40">
-              Our Core Principles
+              What you can expect
             </h2>
           </div>
 
@@ -299,54 +224,16 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Team Section */}
-        <div className="x-about-page-div-37">
-          <div className="x-about-page-div-38">
-            <span className="x-about-page-span-39">
-              THE SQUAD
-            </span>
-            <h2 className="x-about-page-h2-40">
-              Leadership &amp; Engineering
-            </h2>
-          </div>
-
-          <div className="x-about-page-div-52">
-            {team.map((member, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="x-about-page-div-53"
-              >
-                <div className="x-about-page-div-54">
-                  {member.initials}
-                </div>
-                <h3 className="x-about-page-h3-55">
-                  {member.name}
-                </h3>
-                <p className="x-about-page-p-56">
-                  {member.role}
-                </p>
-                <p className="x-about-page-p-45">
-                  {member.bio}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
         {/* CTA Footer Block */}
         <div className="x-about-page-div-57">
           <h3 className="x-about-page-h3-58">
-            Let&apos;s Build Your Next Digital Solution
+            Have something in mind?
           </h3>
           <p className="x-about-page-p-59">
-            Tell us about your roadmap, timeline, and goals. We respond within 24 business hours.
+            Tell us what you want to build or improve, and we will reply by email.
           </p>
           <Button href="/contact" variant="forest" size="lg">
-            <span>Get in Touch with Our Team</span>
+            <span>Contact us</span>
             <ArrowUpRight className="x-about-page-arrow-up-right-60" />
           </Button>
         </div>

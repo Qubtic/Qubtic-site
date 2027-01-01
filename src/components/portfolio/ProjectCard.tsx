@@ -15,6 +15,7 @@ interface ProjectCardProps {
   metric?: string;
   techStack?: string[];
   image?: string;
+  imageFit?: 'contain';
   liveUrl?: string;
   index: number;
 }
@@ -22,8 +23,11 @@ interface ProjectCardProps {
 const categoryLabels: Record<string, string> = {
   website: 'Web Development',
   saas: 'SaaS Platform',
+  ai: 'AI Solution',
   shopify: 'Shopify App',
   framer: 'Framer Site',
+  'framer-plugin': 'Framer Plugin',
+  wix: 'Wix App',
 };
 
 const projectImages: Record<string, string> = {
@@ -43,6 +47,7 @@ export default function ProjectCard({
   metric,
   techStack = [],
   image,
+  imageFit,
   index,
 }: ProjectCardProps) {
   const reduceMotion = useReducedMotion();
@@ -66,7 +71,7 @@ export default function ProjectCard({
             src={imgSrc}
             alt={title}
             fill
-            className="x-project-card-cloud-image-4"
+            className={imageFit ? 'x-project-card-cloud-image-4 x-project-card-image--contain' : 'x-project-card-cloud-image-4'}
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
             crop={{ type: 'auto', source: true }}
           />

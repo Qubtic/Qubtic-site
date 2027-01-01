@@ -3,7 +3,7 @@ import './WorkHeroSection.styles.css';
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, Users, CheckCircle2, Award } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Users } from 'lucide-react';
 
 export default function WorkHeroSection() {
   return (
@@ -20,16 +20,16 @@ export default function WorkHeroSection() {
             <div className="x-work-hero-section-div-7">
               <span className="x-work-hero-section-span-8" />
               <span className="x-work-hero-section-span-9">
-                PROVEN TRACK RECORD
+                OUR WORK
               </span>
             </div>
 
             <h1 className="x-work-hero-section-h1-10">
-              Engineering Digital Products That <span className="x-work-hero-section-span-11">Scale Growth</span>
+              Real products we <span className="x-work-hero-section-span-11">have built</span>
             </h1>
 
             <p className="x-work-hero-section-p-12">
-              A curated selection of scalable software platforms, custom web applications, Shopify apps, and design systems engineered by Qubtic in direct collaboration with our partners.
+              Business software, web apps, Framer plugins and a Wix app, all built by Qubtic.
             </p>
 
             <div className="x-work-hero-section-div-13">
@@ -37,7 +37,7 @@ export default function WorkHeroSection() {
                 href="#case-studies"
                 className="group x-work-hero-section-link-14"
               >
-                <span>Explore Case Studies</span>
+                <span>See the projects</span>
                 <ArrowDown className="x-work-hero-section-arrow-down-15" />
               </Link>
               <Link
@@ -47,37 +47,6 @@ export default function WorkHeroSection() {
                 <span>Start a Project</span>
                 <ArrowUpRight className="x-work-hero-section-arrow-up-right-17" />
               </Link>
-            </div>
-
-            {/* Quick Metrics Pills */}
-            <div className="x-work-hero-section-div-18">
-              <div className="x-work-hero-section-div-19">
-                <div className="x-work-hero-section-div-20">
-                  <CheckCircle2 className="x-work-hero-section-check-circle2-21" />
-                </div>
-                <div>
-                  <p className="x-work-hero-section-p-22">50+</p>
-                  <p className="x-work-hero-section-p-23">Projects Delivered</p>
-                </div>
-              </div>
-              <div className="x-work-hero-section-div-19">
-                <div className="x-work-hero-section-div-20">
-                  <Users className="x-work-hero-section-check-circle2-21" />
-                </div>
-                <div>
-                  <p className="x-work-hero-section-p-22">100%</p>
-                  <p className="x-work-hero-section-p-23">In-House Team</p>
-                </div>
-              </div>
-              <div className="x-work-hero-section-div-24">
-                <div className="x-work-hero-section-div-20">
-                  <Award className="x-work-hero-section-check-circle2-21" />
-                </div>
-                <div>
-                  <p className="x-work-hero-section-p-22">4.9/5</p>
-                  <p className="x-work-hero-section-p-23">Client Rating</p>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -92,7 +61,7 @@ export default function WorkHeroSection() {
               <div className="x-work-hero-section-div-29">
                 <Image
                   src="/images/work-team.png"
-                  alt="Qubtic Team Collaboration"
+                  alt="A team working together on a project"
                   fill
                   priority
                   className="x-work-hero-section-image-30"
@@ -103,7 +72,7 @@ export default function WorkHeroSection() {
               {/* Glassmorphism Badge 1 - Top Right */}
               <div className="x-work-hero-section-div-31">
                 <span className="x-work-hero-section-span-32" />
-                Collaborative Team Sprints
+                We work with you
               </div>
 
               {/* Glassmorphism Badge 2 - Bottom Left */}
@@ -112,8 +81,8 @@ export default function WorkHeroSection() {
                   <Users className="x-work-hero-section-users-35" />
                 </div>
                 <div>
-                  <p className="x-work-hero-section-p-36">Cross-Functional Experts</p>
-                  <p className="x-work-hero-section-p-37">Design, Product &amp; Tech</p>
+                  <p className="x-work-hero-section-p-36">From idea to launch</p>
+                  <p className="x-work-hero-section-p-37">Plan, build and support</p>
                 </div>
               </div>
             </div>

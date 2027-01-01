@@ -4,16 +4,22 @@ import './QubiAssistant.styles.css';
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Volume2, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { QubiFace } from './QubiFace';
+import { QubiRobot3D } from './QubiRobot3D';
+import { useQubiGuide } from './useQubiGuide';
+import './QubiGuide.css';
+import { Love, useFlight } from './LiveQubi';
+import { giggle } from './qubiVoice';
+import { READING_EVENT } from '@/components/blog/ArticleReader';
 
 /** A scripted site guide. It only points at real pages and makes no AI calls. */
 const topics = [
   {
     id: 'services',
     question: 'What do you build?',
-    answer: 'Websites, SaaS, mobile apps, AI chatbots, UI/UX design, Shopify, Framer, Wix and WordPress work, plus SEO and marketing.',
+    answer: 'Websites, web and mobile apps, custom software, CRM and ERP, AI and automation, SEO, marketing, audits and security.',
     link: { href: '/services', label: 'See services' },
   },
   {
@@ -25,7 +31,7 @@ const topics = [
   {
     id: 'work',
     question: 'Show me your work',
-    answer: 'Here are some of the products we have designed and built.',
+    answer: 'Here are some of the products we have built.',
     link: { href: '/portfolio', label: 'View work' },
   },
   {
@@ -37,26 +43,25 @@ const topics = [
 ];
 
 const HIDDEN_ON = ['/admin', '/auth', '/billing', '/framer/auth', '/portfolio/admin'];
-const TEASER_KEY = 'qubtic_qubi_teaser';
 
 export function QubiAssistant() {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
-  const [teaser, setTeaser] = React.useState(false);
   const [asked, setAsked] = React.useState<string[]>([]);
+  const [hover, setHover] = React.useState(false);
+  const [joy, setJoy] = React.useState(0);
   const logRef = React.useRef<HTMLDivElement>(null);
   const toggleRef = React.useRef<HTMLButtonElement>(null);
   const hidden = HIDDEN_ON.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+  const [reading, setReading] = React.useState(false);
+  const guide = useQubiGuide(pathname, open || hidden || reading);
+  // No swooping while Qubi is busy reading an article aloud.
+  const flight = useFlight(reading ? -1 : guide.index);
 
   React.useEffect(() => {
-    let timer: number | undefined;
-    if (!sessionStorage.getItem(TEASER_KEY)) {
-      timer = window.setTimeout(() => {
-        setTeaser(true);
-        sessionStorage.setItem(TEASER_KEY, '1');
-      }, 7000);
-    }
-    return () => window.clearTimeout(timer);
+    const onReading = (event: Event) => setReading((event as CustomEvent<boolean>).detail);
+    window.addEventListener(READING_EVENT, onReading);
+    return () => window.removeEventListener(READING_EVENT, onReading);
   }, []);
 
   React.useEffect(() => {
@@ -120,8 +125,11 @@ export function QubiAssistant() {
                 );
               })}
             </div>
-            {remaining.length > 0 && (
+            {(remaining.length > 0 || guide.quiet) && (
               <div className="x-qubi-assistant-div-15">
+                {guide.quiet && (
+                  <button type="button" onClick={() => { guide.hush(false); setOpen(false); }} className="x-qubi-assistant-button-16">Start the tour again</button>
+                )}
                 {remaining.map((topic) => (
                   <button key={topic.id} type="button" onClick={() => setAsked((current) => [...current, topic.id])} className="x-qubi-assistant-button-16">
                     {topic.question}
@@ -133,26 +141,48 @@ export function QubiAssistant() {
         )}
       </AnimatePresence>
 
-      {teaser && !open && (
-        <motion.div initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} className="x-qubi-assistant-div-17">
-          <button type="button" className="x-qubi-assistant-button-18" onClick={() => { setOpen(true); setTeaser(false); }}>
-            Planning a project? I can point you to the right place.
-          </button>
-          <button type="button" aria-label="Dismiss" onClick={() => setTeaser(false)} className="x-qubi-assistant-button-19">
-            <X className="x-qubi-assistant-x-20" />
-          </button>
-        </motion.div>
-      )}
+      <AnimatePresence>
+        {guide.shown && !open && !reading && (
+          <motion.div
+            key={guide.text}
+            initial={{ opacity: 0, y: 14, scale: 0.85 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            className="qg-bubble"
+          >
+            <button type="button" className="qg-close" aria-label="Stop the tour" onClick={() => guide.hush(true)}>
+              <X size={14} />
+            </button>
+            <p className="qg-text" aria-hidden="true">{guide.text.slice(0, guide.typed)}</p>
+            <p className="qg-sr" role="status">{guide.text}</p>
+            <div className="qg-actions">
+              {guide.total > 1 && (
+                <button type="button" className="qg-next" onClick={guide.next}>
+                  {guide.index === guide.total - 1 ? 'Back to top' : 'Next'} <ArrowRight size={13} />
+                </button>
+              )}
+              <button type="button" onClick={guide.speak} aria-label="Read this aloud">
+                <Volume2 size={14} />
+              </button>
+              {guide.total > 1 && <span className="qg-count">{guide.index + 1} of {guide.total}</span>}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <button
         ref={toggleRef}
         type="button"
-        onClick={() => { setOpen((value) => !value); setTeaser(false); }}
+        onClick={() => { giggle(); setJoy((count) => count + 1); setOpen((value) => !value); }}
+        onPointerEnter={() => setHover(true)}
+        onPointerLeave={() => setHover(false)}
         aria-expanded={open}
         aria-label={open ? 'Close Qubi guide' : 'Open Qubi guide'}
-        className="x-qubi-assistant-button-21"
+        className={`qg-button ${flight.className}`}
+        data-flying={guide.flying}
       >
-        <QubiFace className="x-qubi-assistant-qubi-face-22" />
+        <QubiRobot3D mood={guide.mood} talking={guide.talking || reading} flying={guide.flying || flight.flying} part={guide.index} hover={hover} joy={joy} />
+        <Love burst={joy} />
       </button>
     </div>
   );

@@ -67,11 +67,11 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
           </p>
           <div className="x-service-detail-div-10">
             <Button href="/contact" variant="forest" size="md">
-              <span>Request Scoping Call</span>
+              <span>Talk to us</span>
               <ArrowUpRight className="x-service-detail-arrow-up-right-11" />
             </Button>
             <Button href="/pricing" variant="outline" size="md">
-              <span>View Pricing Plans</span>
+              <span>See pricing</span>
             </Button>
           </div>
         </div>
@@ -79,7 +79,7 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         {/* Long Description Overview */}
         <div className="x-service-detail-div-12">
           <h2 className="x-service-detail-h2-13">
-            Overview &amp; Architecture
+            Overview
           </h2>
           <div className="x-service-detail-div-14">
             {service.longDescription.map((p, i) => (
@@ -92,10 +92,10 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         <div className="x-service-detail-div-15">
           <div className="x-service-detail-div-16">
             <span className="x-service-detail-span-17">
-              OUR STEP-BY-STEP WORKFLOW
+              HOW WE WORK
             </span>
             <h2 className="x-service-detail-h2-18">
-              Delivery Process
+              Our process
             </h2>
           </div>
 
@@ -128,7 +128,7 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
               WHAT YOU RECEIVE
             </span>
             <h2 className="x-service-detail-h2-18">
-              Core Deliverables
+              What is included
             </h2>
           </div>
 
@@ -148,10 +148,10 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         {/* Tech Stack */}
         <div className="x-service-detail-div-27">
           <span className="x-service-detail-span-28">
-            TECHNICAL FOUNDATION
+            TOOLS
           </span>
           <h2 className="x-service-detail-h2-29">
-            Technologies &amp; Frameworks
+            What we work with
           </h2>
           <div className="x-service-detail-div-30">
             {service.techStack.map((tech, idx) => (
@@ -172,7 +172,7 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
               QUESTIONS &amp; ANSWERS
             </span>
             <h2 className="x-service-detail-h2-18">
-              Service FAQ
+              Common questions
             </h2>
           </div>
 

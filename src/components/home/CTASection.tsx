@@ -27,13 +27,13 @@ export default function CTASection() {
         <div className="x-ctasection-div-6">
           {/* Main Heading */}
           <h2 className="x-ctasection-h2-7">
-            Ready To Launch Your Digital <br className="x-ctasection-br-8" />
-            Marketing Project?
+            Have a project <br className="x-ctasection-br-8" />
+            in mind?
           </h2>
 
           {/* Subtitle */}
           <p className="x-ctasection-p-9">
-            Ready to launch your digital marketing project? Let us craft strategies that drive results and growth.
+            Tell us what you need. We will suggest a clear next step.
           </p>
 
           {/* Centered Dark Green Pill Button with Mail Icon */}
@@ -43,7 +43,7 @@ export default function CTASection() {
               className="x-ctasection-link-11"
             >
               <Mail className="x-ctasection-mail-12" />
-              <span>Lets&apos; Talk</span>
+              <span>Let&apos;s talk</span>
             </Link>
           </div>
         </div>

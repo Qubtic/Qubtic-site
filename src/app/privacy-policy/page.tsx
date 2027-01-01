@@ -22,7 +22,7 @@ import {
 import { Button } from '@/components/ui/Button';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Qubtic Digital Product Studio',
+  title: 'Privacy Policy',
   description:
     'Comprehensive Privacy Policy outlining Qubtic data protection practices, GDPR & CCPA compliance, source code confidentiality, and user rights.',
   alternates: {

@@ -14,8 +14,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!service) return { title: 'Service Not Found' };
 
   return {
-    title: `${service.title} - qubtic Services`,
+    title: service.title,
     description: service.shortDescription,
+    alternates: { canonical: `https://qubtic.tech/services/${service.slug}` },
   };
 }
 

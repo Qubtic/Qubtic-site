@@ -1,9 +1,9 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Start a Project with Qubtic',
+  title: 'Contact Us',
   description:
-    'Start a conversation with Qubtic. Request a custom quote, technical consultation, or schedule an instant 20-minute scoping call directly with our solutions team.',
+    'Tell Qubtic about your website, app, software, SEO or marketing project. Send a message and we will reply by email.',
   alternates: {
     canonical: 'https://qubtic.tech/contact',
   },

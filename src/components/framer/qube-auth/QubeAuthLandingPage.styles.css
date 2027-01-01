@@ -1,7 +1,0 @@
-@layer theme, base, components, utilities;
-@layer utilities {
-  .x-qube-auth-landing-page-arrow-up-right-1 {
-    height: calc(var(--spacing) * 4);
-    width: calc(var(--spacing) * 4);
-  }
-}

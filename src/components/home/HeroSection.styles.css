@@ -158,15 +158,15 @@
   }
 
   .x-hero-section-h1-11 {
-    font-family: var(--font-sora);
+    font-family: var(--font-bricolage), var(--font-sora), sans-serif;
     font-size: var(--text-4xl);
     line-height: var(--tw-leading, var(--text-4xl--line-height));
     --tw-leading: .96;
-    --tw-font-weight: var(--font-weight-semibold);
+    --tw-font-weight: 700;
     line-height: .96;
-    font-weight: var(--font-weight-semibold);
-    --tw-tracking: -.06em;
-    letter-spacing: -.06em;
+    font-weight: 700;
+    --tw-tracking: -.03em;
+    letter-spacing: -.03em;
     color: #111512;
     text-transform: uppercase;
   }
@@ -320,7 +320,7 @@
     align-items: center;
     gap: calc(var(--spacing) * 3);
     --tw-font-weight: var(--font-weight-semibold);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: var(--font-weight-semibold);
     --tw-tracking: .16em;
     letter-spacing: .16em;
@@ -518,7 +518,7 @@
     padding-inline: calc(var(--spacing) * 4);
     padding-block: calc(var(--spacing) * 2.5);
     --tw-font-weight: var(--font-weight-semibold);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: var(--font-weight-semibold);
     --tw-tracking: .15em;
     letter-spacing: .15em;

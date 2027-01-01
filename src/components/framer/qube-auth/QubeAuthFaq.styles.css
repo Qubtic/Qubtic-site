@@ -1,7 +1,0 @@
-@layer theme, base, components, utilities;
-@layer utilities {
-  .x-qube-auth-faq-help-circle-1 {
-    height: calc(var(--spacing) * 3.5);
-    width: calc(var(--spacing) * 3.5);
-  }
-}

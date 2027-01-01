@@ -7,9 +7,9 @@ import { motion } from 'framer-motion';
 import { CloudImage } from '@/components/ui/CloudImage';
 
 const insights = [
-  { title: '4 ways to reduce technical debt during front-end dev', slug: 'why-nextjs-is-best-for-business', image: '/images/technical-debt-card.png', category: 'Development', readTime: '6 min' },
-  { title: 'Top AI apps right now: design edition', slug: 'how-to-build-successful-saas', image: '/images/insight-2.jpg', category: 'Design tools', readTime: '8 min' },
-  { title: 'Why the last thing you should cut corners on this year is your branding', slug: 'web-performance-optimization-guide', image: '/images/insight-3.jpg', category: 'Branding', readTime: '5 min' },
+  { title: 'Why Next.js is a good choice for business websites', slug: 'why-nextjs-is-best-for-business', image: '/images/blog/nextjs-website.webp', category: 'Development', readTime: '2 min' },
+  { title: 'How to build a SaaS product that can grow', slug: 'how-to-build-successful-saas', image: '/images/blog/saas-build.webp', category: 'Software', readTime: '2 min' },
+  { title: 'A simple guide to website speed and Core Web Vitals', slug: 'web-performance-optimization-guide', image: '/images/blog/web-speed.webp', category: 'Performance', readTime: '2 min' },
 ];
 
 export default function LatestInsightSection() {
@@ -23,7 +23,7 @@ export default function LatestInsightSection() {
         >
           <div className="x-latest-insight-section-div-4">
             <h2 className="x-latest-insight-section-h2-5">
-              Latest insight
+              From our blog
             </h2>
           </div>
           <Link href="/blog" className="group x-latest-insight-section-link-6">

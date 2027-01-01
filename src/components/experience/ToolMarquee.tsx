@@ -1,10 +1,10 @@
 import './ToolMarquee.styles.css';
-import { SiFigma, SiFramer, SiNextdotjs, SiNodedotjs, SiPostgresql, SiReact, SiShopify, SiStripe, SiSupabase, SiTailwindcss, SiTypescript, SiVercel } from 'react-icons/si';
+import { SiFramer, SiNextdotjs, SiNodedotjs, SiPostgresql, SiReact, SiShopify, SiStripe, SiSupabase, SiTailwindcss, SiTypescript, SiVercel, SiWix, SiWordpress, SiWebflow } from 'react-icons/si';
 
 const tools = [
   [SiNextdotjs, 'Next.js'], [SiReact, 'React'], [SiTypescript, 'TypeScript'], [SiNodedotjs, 'Node.js'],
   [SiTailwindcss, 'Tailwind CSS'], [SiPostgresql, 'PostgreSQL'], [SiSupabase, 'Supabase'], [SiShopify, 'Shopify'],
-  [SiFramer, 'Framer'], [SiFigma, 'Figma'], [SiVercel, 'Vercel'], [SiStripe, 'Stripe'],
+  [SiFramer, 'Framer'], [SiWordpress, 'WordPress'], [SiWix, 'Wix'], [SiWebflow, 'Webflow'], [SiVercel, 'Vercel'], [SiStripe, 'Stripe'],
 ] as const;
 
 export function ToolMarquee() {

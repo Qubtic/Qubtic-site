@@ -8,15 +8,8 @@
   }
 
   .x-process-simulation-section-2 {
-    padding-inline: calc(var(--spacing) * 3);
-    padding-block: calc(var(--spacing) * 3);
-  }
-
-  @media (min-width: 40rem) {
-    .x-process-simulation-section-2 {
-      padding-inline: calc(var(--spacing) * 5);
-      padding-block: calc(var(--spacing) * 5);
-    }
+    padding-inline: 0;
+    padding-block: 0;
   }
 
   .x-process-simulation-div-3 {
@@ -24,7 +17,7 @@
     padding-block: calc(var(--spacing) * 14);
     color: var(--color-white);
     background-color: #082417;
-    border-radius: 28px;
+    border-radius: 0;
     position: relative;
     overflow: hidden;
   }
@@ -32,7 +25,6 @@
   @media (min-width: 40rem) {
     .x-process-simulation-div-3 {
       padding-inline: calc(var(--spacing) * 10);
-      border-radius: 40px;
     }
   }
 

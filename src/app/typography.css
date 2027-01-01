@@ -1,0 +1,50 @@
+/* Site-wide reading and heading rules. Loaded after globals.css. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Card text was 12px, too small to read comfortably. */
+.x-service-card-p-5 {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Home hero: display face in sentence case, and the three offers. */
+.x-hero-section-h1-11 { font-family: var(--font-bricolage), sans-serif; text-transform: none; line-height: 1; letter-spacing: -0.035em; }
+.hero-offer { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.75rem; }
+.hero-offer a { display: flex; align-items: center; gap: 8px; border-radius: 99px; background: rgb(255 255 255 / 0.75); padding: 7px 16px; font-size: 14px; font-weight: 700; color: #0b1f16; transition: transform 0.25s; }
+.hero-offer a:hover { transform: translateY(-3px); }
+.hero-offer a::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: #2c7a52; }
+.hero-offer li:nth-child(2) a::before { background: #ccff00; }
+.hero-offer li:nth-child(3) a::before { background: #e8c48a; }
+
+/* One colour for each service group, on the home list and the services page. */
+#websites-and-cms { --group: #2c7a52; }
+.x-services-overview-div-23 > div:nth-child(1) { --group: #ccff00; }
+.x-services-overview-div-23 > div:nth-child(2) { --group: #a9cbb8; }
+.x-services-overview-div-23 > div:nth-child(3) { --group: #e8c48a; }
+.x-services-overview-div-23 > div:nth-child(4) { --group: #b7d97a; }
+.x-services-overview-div-23 > div:nth-child(5) { --group: #f3e3c2; }
+.x-services-overview-div-23 .x-services-overview-span-27 { color: var(--group); }
+.x-services-overview-div-23 .x-services-overview-span-33 { background: var(--group); }
+#apps-and-custom-software { --group: #164e33; }
+#ai-and-business-systems { --group: #4d7c0f; }
+#growth { --group: #8a6424; }
+#audit-and-security { --group: #0c3823; }
+.x-services-page-group .x-services-page-group-title { color: var(--group); border-bottom-color: var(--group); }
+.x-services-page-group .x-service-card-div-2 { background: var(--group); }
+.x-services-page-group .x-service-card-icon-3 { color: #fff; }

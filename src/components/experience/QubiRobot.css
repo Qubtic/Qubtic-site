@@ -1,0 +1,39 @@
+.qr { width: 100%; height: auto; overflow: visible; }
+.qr-shadow { fill: rgb(0 0 0 / 0.18); transform-origin: 60px 144px; animation: qr-shadow 3s ease-in-out infinite; }
+.qr-float { animation: qr-float 3s ease-in-out infinite; }
+.qr-head { transform-origin: 60px 84px; animation: qr-tilt 6s ease-in-out infinite; transition: 0.3s; }
+.qr-eyes { transform-origin: 60px 50px; animation: qr-blink 4.5s infinite; }
+.qr-bulb { transform-origin: 60px 9px; animation: qr-bulb 1.6s ease-in-out infinite; }
+.qr-core { transform-origin: 60px 101px; animation: qr-bulb 2.4s ease-in-out infinite; }
+.qr-jet { transform-origin: 60px 118px; opacity: 0.55; transform: scaleY(0.45); transition: 0.25s; }
+.qr[data-flying='true'] .qr-jet { opacity: 1; animation: qr-flame 0.16s linear infinite alternate; }
+
+.qr-left { transform-origin: 25px 88px; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); transform: rotate(8deg); }
+.qr-right { transform-origin: 95px 88px; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); transform: rotate(-8deg); }
+.qr[data-mood='wave'] .qr-right { animation: qr-wave 1s ease-in-out 3; }
+.qr[data-mood='point'] .qr-left { transform: rotate(100deg); }
+.qr[data-mood='cheer'] .qr-left { transform: rotate(145deg); }
+.qr[data-mood='cheer'] .qr-right { transform: rotate(-145deg); }
+.qr[data-mood='think'] .qr-right { transform: rotate(-120deg); }
+.qr[data-mood='think'] .qr-head { rotate: -7deg; }
+
+.qr-happy, .qr-mouth { opacity: 0; }
+.qr[data-mood='cheer'] .qr-eyes { opacity: 0; }
+.qr[data-mood='cheer'] .qr-happy { opacity: 1; }
+.qr[data-talking='true'] .qr-smile { opacity: 0; }
+.qr[data-talking='true'] .qr-mouth { opacity: 1; transform-origin: 60px 66px; animation: qr-talk 0.28s ease-in-out infinite alternate; }
+
+@keyframes qr-float { 50% { transform: translateY(-7px); } }
+@keyframes qr-shadow { 50% { transform: scale(0.8); opacity: 0.6; } }
+@keyframes qr-tilt { 25% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } }
+@keyframes qr-blink { 0%, 92%, 100% { transform: none; } 95% { transform: scaleY(0.1); } }
+@keyframes qr-bulb { 50% { transform: scale(1.25); } }
+@keyframes qr-flame { from { transform: scaleY(0.8); } to { transform: scaleY(1.25); } }
+@keyframes qr-talk { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+@keyframes qr-wave { 0%, 100% { transform: rotate(-8deg); } 30% { transform: rotate(-150deg); } 55% { transform: rotate(-115deg); } 80% { transform: rotate(-150deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .qr * { animation: none !important; transition: none !important; }
+  .qr-jet { display: none; }
+}
+.qr-face { transition: transform 0.2s ease-out; }

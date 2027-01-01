@@ -22,12 +22,12 @@ const basePrices: Record<ProjectType, { label: string; base: number; weeks: stri
 };
 
 const featureList: FeatureOption[] = [
-  { id: 'design-system', label: 'Bespoke Figma UI/UX Design System', price: 1200 },
+  { id: 'design-system', label: 'Custom page layouts and styling', price: 1200 },
   { id: 'billing', label: 'Stripe Billing & Subscription Engine', price: 1500 },
   { id: 'database', label: 'Multi-Tenant Database & Migrations', price: 1800 },
   { id: 'ai-api', label: 'AI Assistant / Custom API Integrations', price: 2000 },
-  { id: 'seo-audit', label: 'Advanced SEO & Schema JSON-LD Setup', price: 800 },
-  { id: 'sla-support', label: '60-Day Dedicated SLA Support & Warranty', price: 1000 },
+  { id: 'seo-audit', label: 'SEO setup and structured data', price: 800 },
+  { id: 'sla-support', label: '60 days of support after launch', price: 1000 },
 ];
 
 export default function InteractiveCostEstimator() {
@@ -57,14 +57,14 @@ export default function InteractiveCostEstimator() {
         <div>
           <div className="x-interactive-cost-estimator-div-3">
             <Calculator className="x-interactive-cost-estimator-calculator-4" />
-            <span>INSTANT PROJECT SCOPING</span>
+            <span>QUICK ESTIMATE</span>
           </div>
           <h2 className="x-interactive-cost-estimator-h2-5">
-            Interactive Cost Estimator
+            Estimate your project cost
           </h2>
         </div>
         <p className="x-interactive-cost-estimator-p-6">
-          Select your requirements below to calculate a transparent ballpark estimate and scope breakdown.
+          Choose what you need to see a rough price. The final quote depends on the details.
         </p>
       </div>
 
@@ -148,10 +148,10 @@ export default function InteractiveCostEstimator() {
             </div>
           </div>
 
-          {/* Step 3: Delivery Velocity */}
+          {/* Step 3: Delivery speed */}
           <div>
             <label className="x-interactive-cost-estimator-label-9">
-              3. Delivery Velocity
+              3. Delivery speed
             </label>
             <div className="x-interactive-cost-estimator-div-10">
               <button
@@ -164,10 +164,10 @@ export default function InteractiveCostEstimator() {
                 }`}
               >
                 <span className="x-interactive-cost-estimator-span-31">
-                  Standard Velocity
+                  Standard speed
                 </span>
                 <span className="x-interactive-cost-estimator-span-32">
-                  Thorough sprint cycles ({basePrices[projectType].weeks})
+                  Normal pace ({basePrices[projectType].weeks})
                 </span>
               </button>
               <button
@@ -181,14 +181,14 @@ export default function InteractiveCostEstimator() {
               >
                 <div className="x-interactive-cost-estimator-div-33">
                   <span className="x-interactive-cost-estimator-span-34">
-                    Fast-Track Sprint
+                    Fast track
                   </span>
                   <span className="x-interactive-cost-estimator-span-35">
                     PRIORITY
                   </span>
                 </div>
                 <span className="x-interactive-cost-estimator-span-32">
-                  Dedicated double-velocity sprint squads
+                  Faster delivery with more people on the work
                 </span>
               </button>
             </div>
@@ -199,7 +199,7 @@ export default function InteractiveCostEstimator() {
         <div className="x-interactive-cost-estimator-div-36">
           <div>
             <span className="x-interactive-cost-estimator-span-37">
-              ESTIMATED PROJECT INVESTMENT
+              ESTIMATED COST
             </span>
             <div className="x-interactive-cost-estimator-div-38">
               <span className="x-interactive-cost-estimator-span-39">
@@ -218,7 +218,7 @@ export default function InteractiveCostEstimator() {
               <ul className="x-interactive-cost-estimator-ul-43">
                 <li className="x-interactive-cost-estimator-li-44">
                   <Check className="x-interactive-cost-estimator-check-45" />
-                  <span>{basePrices[projectType].label} Core Architecture</span>
+                  <span>{basePrices[projectType].label} core build</span>
                 </li>
                 {selectedFeatures.map((featId) => {
                   const feat = featureList.find((f) => f.id === featId);
@@ -232,7 +232,7 @@ export default function InteractiveCostEstimator() {
                 })}
                 <li className="x-interactive-cost-estimator-li-44">
                   <Check className="x-interactive-cost-estimator-check-45" />
-                  <span>100% Code Ownership &amp; IP Transfer Upon Final Payment</span>
+                  <span>You own the code once it is paid for</span>
                 </li>
               </ul>
             </div>
@@ -245,11 +245,11 @@ export default function InteractiveCostEstimator() {
               size="lg"
               className="group x-interactive-cost-estimator-button-46"
             >
-              <span>Book Discovery Call With This Scope</span>
+              <span>Ask about this estimate</span>
               <ArrowUpRight className="x-interactive-cost-estimator-arrow-up-right-47" />
             </Button>
             <p className="x-interactive-cost-estimator-p-48">
-              No obligation · Full proposal &amp; timeline returned in 24h
+              No obligation. We reply by email.
             </p>
           </div>
         </div>

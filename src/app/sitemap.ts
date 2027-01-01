@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
+import { serviceCatalog } from '@/data/serviceCatalog';
+import { getBlogPosts } from '@/lib/blog';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://qubtic.tech';
 
   const staticPages = [
@@ -10,41 +12,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/blog',
     '/portfolio',
+    '/estate',
     '/terms',
     '/terms-of-service',
     '/privacy-policy',
-    '/refund-policy',
-    '/framer/qube-auth',
-    '/framer/qube-auth/docs',
-    '/framer/frame-drop',
-    '/framer/frame-drop/docs',
-    '/framer/auth-bridge',
+    '/refund-policy',    '/framer/auth-bridge',
     '/feature-request',
   ];
 
-  const servicePages = [
-    '/services/web-development',
-    '/services/saas-development',
-    '/services/shopify-apps',
-    '/services/framer-development',
-    '/services/ai-solutions',
-    '/services/mobile-app-development',
-    '/services/ui-ux-design',
-    '/services/wix-wordpress',
-    '/services/integrations-automation',
-    '/services/seo',
-    '/services/marketing-growth',
-    '/services/devops-cloud',
-  ];
+  const servicePages = serviceCatalog.map((item) => `/services/${item.slug}`);
 
-  // In a real app, you would fetch these dynamically from a CMS or database
-  const blogSlugs = [
-    'why-nextjs-is-best-for-business',
-    'how-to-build-successful-saas',
-    'top-10-shopify-apps',
-    'framer-vs-webflow',
-    'web-performance-optimization-guide'
-  ];
+  const blogPosts = await getBlogPosts();
 
   const sitemapEntries: MetadataRoute.Sitemap = [
     ...staticPages.map((route) => ({
@@ -59,9 +37,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),
-    ...blogSlugs.map((slug) => ({
+    ...blogPosts.map(({ slug, published }) => ({
       url: `${baseUrl}/blog/${slug}`,
-      lastModified: new Date().toISOString(),
+      lastModified: published ?? new Date().toISOString(),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import FramerAuthBridgeSimulator from '@/components/framer/auth/FramerAuthBridgeSimulator';
 
 export const metadata: Metadata = {
-  title: 'Framer Plugin Auth Bridge & Simulator — Qubtic',
+  title: 'Framer Plugin Auth Bridge & Simulator',
   description:
     'Test external authentication handshakes for Framer Marketplace plugins with live cross-window postMessage inspection.',
 };

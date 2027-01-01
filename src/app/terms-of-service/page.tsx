@@ -22,7 +22,7 @@ import {
 import { Button } from '@/components/ui/Button';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Qubtic Digital Product Studio',
+  title: 'Terms of Service',
   description:
     'Comprehensive Terms of Service governing Qubtic software engineering, web development, SaaS product design, Shopify apps, and digital consultancy agreements.',
   alternates: {

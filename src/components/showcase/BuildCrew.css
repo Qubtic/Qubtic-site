@@ -1,0 +1,73 @@
+.bc { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+
+/* The robots glide to their next job when the step changes. */
+.bc-bot.lq { position: absolute; width: 25%; filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.4)); transition: left 1.5s cubic-bezier(0.6, 0, 0.3, 1), top 1.5s cubic-bezier(0.45, 0, 0.35, 1); }
+.bc-lead { left: -6%; top: 2%; }
+.bc-helper { width: 20%; left: 87%; top: 2%; }
+.bc[data-stage='1'] .bc-lead { left: 70%; top: 8%; }
+.bc[data-stage='1'] .bc-helper { left: -5%; top: 66%; }
+.bc[data-stage='2'] .bc-lead { left: 5%; top: 72%; }
+.bc[data-stage='2'] .bc-helper { left: 84%; top: 6%; }
+.bc[data-stage='3'] .bc-lead { left: -6%; top: 58%; }
+.bc[data-stage='3'] .bc-helper { left: 46%; top: 74%; }
+.bc[data-stage='4'] .bc-lead { left: 24%; top: 68%; }
+.bc[data-stage='4'] .bc-helper { left: 84%; top: -4%; }
+
+.bc-lead .bc-arm { animation: bc-sketch 1s ease-in-out infinite; }
+.bc[data-stage='1'] .bc-lead .bc-arm { animation-name: bc-roll; }
+.bc[data-stage='2'] .bc-lead .bc-arm { animation: bc-hammer 0.6s ease-in infinite; }
+.bc[data-stage='3'] .bc-lead .bc-arm { animation: bc-lift 1.8s ease-in-out infinite; }
+.bc[data-stage='4'] .bc-lead .bc-arm { animation: bc-sketch 1.4s ease-in-out infinite; }
+.bc-crate { animation: bc-lift 1.6s ease-in-out infinite; }
+
+.bc-tool { display: none; }
+.bc[data-stage='0'] .bc-tool-0, .bc[data-stage='1'] .bc-tool-1, .bc[data-stage='2'] .bc-tool-2,
+.bc[data-stage='3'] .bc-tool-3, .bc[data-stage='4'] .bc-tool-4 { display: block; }
+.bc-flame { transform-origin: 8px -5px; animation: bc-jet 0.18s ease-in-out infinite alternate; }
+.bc-shout { animation: bc-glow 0.8s ease-in-out infinite; }
+
+/* A note saying which agent is busy. */
+.bc-job { position: absolute; left: 50%; top: -9%; translate: -50% 0; display: flex; align-items: center; gap: 10px; white-space: nowrap; padding: 8px 16px; border-radius: 99px; background: rgb(244 239 230 / 0.97); color: #0b1f16; box-shadow: 0 14px 34px rgb(0 0 0 / 0.4); animation: bc-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.bc-job p { display: flex; flex-direction: column; line-height: 1.25; }
+.bc-job b { font-size: 13px; }
+.bc-job small { font-size: 11px; color: #46604f; }
+.bc-ping { width: 10px; height: 10px; border-radius: 50%; background: #2c7a52; box-shadow: 0 0 0 0 rgb(44 122 82 / 0.6); animation: bc-ping 1.5s infinite; }
+.bc-dots { display: flex; gap: 3px; }
+.bc-dots i { width: 5px; height: 5px; border-radius: 50%; background: #2c7a52; animation: bc-dot 0.9s ease-in-out infinite; }
+.bc-dots i:nth-child(2) { animation-delay: 0.15s; }
+.bc-dots i:nth-child(3) { animation-delay: 0.3s; }
+
+/* Little blocks fly from the tool while the team works. */
+.bc-sparks { position: absolute; left: 20%; top: 74%; transition: left 1s, top 1s; }
+.bc[data-stage='0'] .bc-sparks { left: 10%; top: 6%; }
+.bc[data-stage='1'] .bc-sparks { left: 84%; top: 10%; }
+.bc[data-stage='3'] .bc-sparks { left: 10%; top: 58%; }
+.bc[data-stage='4'] .bc-sparks { left: 40%; top: 70%; }
+.bc-sparks i { position: absolute; width: 8px; height: 8px; border-radius: 2px; background: #2c7a52; opacity: 0; animation: bc-spark 1.2s ease-out infinite; }
+.bc-sparks i:nth-child(2) { --dx: -34px; --dy: -22px; background: #a9cbb8; animation-delay: 0.2s; }
+.bc-sparks i:nth-child(3) { --dx: 12px; --dy: -46px; animation-delay: 0.4s; }
+.bc-sparks i:nth-child(4) { --dx: 44px; --dy: 8px; background: #e8c48a; animation-delay: 0.6s; }
+.bc-sparks i:nth-child(5) { --dx: -20px; --dy: -40px; background: #e8c48a; animation-delay: 0.8s; }
+.bc-sparks i:nth-child(6) { --dx: -40px; --dy: 10px; animation-delay: 1s; }
+
+@keyframes bc-jet { to { transform: scaleY(1.45); } }
+@keyframes bc-glow { 50% { opacity: 0.35; } }
+@keyframes bc-sketch { 25% { rotate: -14deg; } 75% { rotate: 10deg; } }
+@keyframes bc-roll { 50% { translate: 0 12px; rotate: 6deg; } }
+@keyframes bc-hammer { 0%, 100% { rotate: -38deg; } 60% { rotate: 22deg; } }
+@keyframes bc-lift { 50% { translate: 0 -8px; } }
+@keyframes bc-ping { 70% { box-shadow: 0 0 0 9px rgb(44 122 82 / 0); } }
+@keyframes bc-dot { 40% { translate: 0 -5px; } }
+@keyframes bc-in { from { opacity: 0; translate: -50% 12px; } }
+@keyframes bc-spark { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: var(--dx, 30px) var(--dy, -30px); rotate: 180deg; } }
+
+@media (max-width: 900px) {
+  .bc-bot { width: 27%; }
+  .bc-helper { display: none; }
+  .bc-job { padding: 5px 12px; gap: 7px; top: -8%; }
+  .bc-job small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bc *, .bc-job { animation: none !important; }
+  .bc-sparks { display: none; }
+}

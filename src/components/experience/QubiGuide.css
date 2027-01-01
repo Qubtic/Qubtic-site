@@ -1,0 +1,38 @@
+.qg-button { position: relative; display: block; width: 192px; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 12px 16px rgb(8 36 23 / 0.35)); transition: scale 0.3s, rotate 0.4s; }
+.qg-button:hover { scale: 1.06; }
+.qg-button:focus-visible { outline: 3px solid #ccff00; outline-offset: 4px; border-radius: 24px; }
+
+.qg-bubble { position: relative; width: min(280px, 100vw - 2rem); margin-right: 24px; padding: 14px 16px 12px; border: 2px solid #0c3823; border-radius: 20px 20px 4px 20px; background: #fff; color: #0b1f16; box-shadow: 0 18px 40px rgb(8 36 23 / 0.22); }
+.qg-text { font-size: 14px; line-height: 1.5; font-weight: 500; }
+.qg-actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.qg-actions button { display: inline-flex; align-items: center; gap: 5px; border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1.5px solid #0c3823; color: #0c3823; }
+.qg-actions button.qg-next { background: #0c3823; color: #fff; }
+.qg-actions .qg-count { margin-left: auto; font-size: 12px; color: #55675c; }
+.qg-close { position: absolute; top: -10px; left: -10px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #0c3823; color: #fff; cursor: pointer; }
+
+@media (max-width: 640px) {
+  .qg-button { width: 108px; }
+  .qg-bubble { width: min(240px, 100vw - 2rem); margin-right: 6px; padding: 11px 12px 10px; }
+  .qg-text { font-size: 13px; }
+  .qg-count { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .qg-hop { display: block; animation: none; } .qg-button, .qg-button[data-flying='true'] { transition: none; rotate: none; } }
+.qg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.qg-bubble { transform-origin: bottom right; }
+.q3 { display: block; position: relative; width: 100%; aspect-ratio: 0.85; }
+/* Wider than the button, so an outstretched arm is never cut off at the sides. */
+.q3-canvas { position: absolute; top: 0; left: -30%; width: 160%; height: 100%; pointer-events: none; }
+.q3 > .qr { width: 70%; margin: 8% 15% 0; }
+/* The bubble sits just above Qubi's head, with a tail pointing down to it. */
+.qg-bubble { margin-bottom: -10px; margin-right: 40px; border-radius: 20px; }
+.qg-bubble::after { content: ''; position: absolute; right: 38px; bottom: -9px; width: 14px; height: 14px; background: #fff; border-right: 2px solid #0c3823; border-bottom: 2px solid #0c3823; rotate: 45deg; }
+@media (max-width: 640px) { .qg-bubble { margin-right: 14px; } .qg-bubble::after { right: 30px; } }
+/* Step aside while the phone menu is open. */
+body:has(.qubtic-mobile-drawer) .qg-button, body:has(.qubtic-mobile-drawer) .qg-bubble { display: none; }
+/* Wait until the loading screen has gone. */
+body:has(.x-site-preloader-div-1, .x-tech-loader-div-8) .qg-button, body:has(.x-site-preloader-div-1, .x-tech-loader-div-8) .qg-bubble { display: none; }
+/* On phones the build story tells its own tale, so the bubble steps back and Qubi shrinks. */
+@media (max-width: 640px) {
+  body:has(.bs[data-inview='true']) .qg-bubble { display: none; }
+  body:has(.bs[data-inview='true']) .qg-button { width: 80px; }
+}

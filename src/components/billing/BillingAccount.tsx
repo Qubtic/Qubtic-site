@@ -29,7 +29,7 @@ export function BillingAccount() {
 						value={plugin}
 						onChange={(event) => setPlugin(event.target.value)}
 					>
-						<option value="whatsapp-commerce">WhatsApp Commerce</option>
+						<option value="whatsapp-commerce">Email Commerce</option>
 						<option value="telegram-commerce">Telegram Commerce</option>
 						<option value="frame-drop">FrameDrop</option>
 						<option value="qube-auth">Qube Auth</option>

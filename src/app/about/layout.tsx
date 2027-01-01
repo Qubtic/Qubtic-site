@@ -1,9 +1,9 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Our Studio | Qubtic Digital Product Engineering',
+  title: 'About Us',
   description:
-    'Learn about Qubtic Digital Product Studio, our mission, senior engineering philosophy, and track record building scalable web apps and digital products.',
+    'Qubtic is a software studio that builds websites, apps and business systems, and publishes its own Framer plugins, Wix app and Framer template.',
   alternates: {
     canonical: 'https://qubtic.tech/about',
   },

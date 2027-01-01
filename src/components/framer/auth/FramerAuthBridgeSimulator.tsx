@@ -200,13 +200,13 @@ export class QubticFramerAuth {
 
           <div className="x-framer-auth-bridge-simulator-div-9">
             <Link
-              href="/framer/qube-auth"
+              href="https://app.qubtic.tech/products/framer/plugins/qube-auth"
               className="x-framer-auth-bridge-simulator-link-10"
             >
               Qube Auth Overview
             </Link>
             <Link
-              href="/framer/qube-auth/docs"
+              href="https://app.qubtic.tech/docs/qube-auth"
               className="x-framer-auth-bridge-simulator-link-11"
             >
               <span>View API Docs</span>

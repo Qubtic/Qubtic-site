@@ -60,7 +60,7 @@
   .x-portfolio-gallery-span-6 {
     margin-right: calc(var(--spacing) * 2);
     --tw-font-weight: var(--font-weight-bold);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: var(--font-weight-bold);
     --tw-tracking: var(--tracking-widest);
     letter-spacing: var(--tracking-widest);

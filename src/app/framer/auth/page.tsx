@@ -5,7 +5,7 @@ import QubticFramerAuthPortal from '@/components/framer/auth/QubticFramerAuthPor
 import { TechLoader } from '@/components/ui/TechLoader';
 
 export const metadata: Metadata = {
-  title: 'Framer Plugin Authentication — Qubtic Ecosystem',
+  title: 'Framer Plugin Authentication',
   description: 'External authentication gateway for Framer marketplace plugins.',
   robots: { index: false, follow: false },
 };
