@@ -99,7 +99,24 @@ export function BuildStory() {
             </div>
           </div>
           <pre className="bs-code">{code.map((line) => (<code key={line}>{line}</code>))}</pre>
-          <div className="bs-phone"><i /><strong>Fresh coffee, daily</strong><span /><u /><u /></div>
+          {/* The same shop, as it looks on a phone. */}
+          <div className="bs-phone">
+            <div className="bp-screen">
+              <div className="bp-top"><b>Your Business</b><i /></div>
+              <div className="bp-hero">
+                <svg viewBox="0 0 100 70">
+                  <circle cx="50" cy="36" r="30" fill="#e8c48a" />
+                  <path className="bs-steam" d="M42 26 q-6 -8 0 -16" /><path className="bs-steam bs-steam-2" d="M56 26 q-6 -8 0 -16" />
+                  <path d="M32 32 H66 V44 Q66 60 49 60 Q32 60 32 44 Z" fill="#f4efe6" />
+                  <path d="M66 36 q12 0 10 10 q-2 7 -11 6" fill="none" stroke="#f4efe6" strokeWidth="5" />
+                </svg>
+                <strong>Fresh coffee, daily</strong>
+                <span>Order online</span>
+              </div>
+              {shelf.slice(0, 2).map(({ name, art }) => (<div key={name} className="bp-item"><svg viewBox="0 0 100 60">{art}</svg><span>{name}<u /></span><em>+</em></div>))}
+              <div className="bp-home" />
+            </div>
+          </div>
           <div className="bs-search">
             <div className="bs-query"><span className="bs-type"><span>coffee near me</span></span></div>
             <div className="bs-result is-you"><b>Your Business</b><small>yourbusiness.com</small></div>

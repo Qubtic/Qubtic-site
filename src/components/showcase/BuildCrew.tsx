@@ -30,7 +30,7 @@ const script: Action[][] = [
   [
     { who: 'maker', think: 'It needs its own web address.', doing: 'Connecting the address', done: 'Address is set.', spot: [66, 2] },
     { who: 'planner', think: 'Ready to go live?', doing: 'Publishing the site', done: 'We are live!', spot: [38, 6] },
-    { who: 'maker', think: 'Most people will visit on a phone.', doing: 'Building the phone view', done: 'It fits the phone.', spot: [54, 62] },
+    { who: 'maker', think: 'Most people will visit on a phone.', doing: 'Building the phone view', done: 'It fits the phone.', spot: [14, 62] },
   ],
   [
     { who: 'planner', think: 'What do people search for?', doing: 'Adding search words', done: 'Words added.', spot: [24, 66] },

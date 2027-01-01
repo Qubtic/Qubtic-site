@@ -55,11 +55,31 @@
 .bs-code code { display: block; white-space: pre; opacity: 0; transform: translateX(-12px); transition: 0.35s; }
 [data-stage='2'] .bs-code { opacity: 1; transform: none; }
 [data-stage='2'] .bs-code code { opacity: 1; transform: none; }
-.bs-phone { right: 0; bottom: 0; width: 25%; aspect-ratio: 9 / 18; display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 7px solid #141915; border-radius: 26px; background: #0c3823; color: #f4efe6; box-shadow: 0 20px 50px rgb(0 0 0 / 0.5); }
-.bs-phone i { height: 38%; border-radius: 14px; background: radial-gradient(circle at 55% 45%, #e8c48a 0 38%, #ccff00 39% 100%); }
-.bs-phone strong { font-size: 13px; line-height: 1.2; }
-.bs-phone span { height: 20px; width: 70%; border-radius: 20px; background: #ccff00; }
-.bs-phone u { height: 8px; border-radius: 8px; background: rgb(255 255 255 / 0.25); }
+.bs-phone { right: 0; bottom: 0; width: 25%; aspect-ratio: 9 / 18.5; padding: 6px; border-radius: 30px; background: #101613; box-shadow: 0 24px 55px rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.18); container-type: inline-size; }
+.bs-phone::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 11px; width: 30%; height: 11px; translate: -50% 0; border-radius: 12px; background: #101613; }
+.bp-screen { display: flex; flex-direction: column; gap: 4cqw; height: 100%; padding: 17cqw 6cqw 3cqw; overflow: hidden; border-radius: 24px; background: #fcfbf6; color: #0b1f16; }
+.bp-top { display: flex; align-items: center; justify-content: space-between; font-size: 7cqw; font-weight: 800; color: #0c3823; }
+.bp-top i { width: 10cqw; height: 7cqw; background: linear-gradient(#0c3823 0 0) top / 100% 2px no-repeat, linear-gradient(#0c3823 0 0) center / 100% 2px no-repeat, linear-gradient(#0c3823 0 0) bottom / 100% 2px no-repeat; }
+.bp-hero { display: flex; flex-direction: column; align-items: center; gap: 3cqw; padding: 4cqw 4cqw 6cqw; border-radius: 9cqw; background: #0c3823; color: #f4efe6; text-align: center; }
+.bp-hero svg { width: 74%; }
+.bp-hero .bs-steam { stroke: #f4efe6; }
+.bp-hero strong { font-size: 9cqw; line-height: 1.15; }
+.bp-hero span { padding: 2.5cqw 8cqw; border-radius: 20cqw; background: #ccff00; color: #0b1f16; font-size: 6cqw; font-weight: 800; }
+.bp-item { display: flex; align-items: center; gap: 4cqw; padding: 2.5cqw; border-radius: 6cqw; background: #f0ebe0; font-size: 6.5cqw; font-weight: 700; }
+.bp-item svg { width: 26cqw; height: 18cqw; border-radius: 4cqw; background: #e8c48a; }
+.bp-item:nth-of-type(4) svg { background: #a9cbb8; }
+.bp-item span { display: flex; flex: 1; flex-direction: column; gap: 2cqw; }
+.bp-item u { width: 70%; height: 2.5cqw; border-radius: 4cqw; background: #cfc8b8; }
+.bp-item em { display: grid; place-items: center; width: 11cqw; height: 11cqw; border-radius: 50%; background: #0c3823; color: #f4efe6; font-style: normal; font-size: 8cqw; line-height: 1; }
+.bp-home { width: 36%; height: 3px; margin: auto auto 0; border-radius: 3px; background: #141915; }
+
+/* The phone page is put together piece by piece once the phone arrives. */
+.bs-stage[data-stage='3'][data-n='3'] .bp-screen > * { animation: bp-in 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) backwards; }
+.bs-stage[data-stage='3'][data-n='3'] .bp-screen > :nth-child(2) { animation-delay: 0.25s; }
+.bs-stage[data-stage='3'][data-n='3'] .bp-screen > :nth-child(3) { animation-delay: 0.5s; }
+.bs-stage[data-stage='3'][data-n='3'] .bp-screen > :nth-child(4) { animation-delay: 0.7s; }
+@keyframes bp-in { from { opacity: 0; translate: 0 14px; scale: 0.94; } }
+@media (prefers-reduced-motion: reduce) { .bp-screen > * { animation: none !important; } }
 [data-stage='3'] .bs-phone { opacity: 1; transform: none; }
 .bs-search { right: 0; bottom: 0; width: 56%; padding: 14px; border-radius: 16px; background: #fff; box-shadow: 0 20px 50px rgb(0 0 0 / 0.5); }
 .bs-query { border: 1px solid #ddd6c8; border-radius: 99px; padding: 5px 14px; font-size: 12px; }
@@ -81,7 +101,9 @@
   .bs-progress { margin-top: 0.75rem; }
   .bs-card span, .bs-hero small { display: none; }
   .bs-code { font-size: 9px; width: 70%; padding: 10px; }
-  .bs-phone { width: 27%; border-width: 4px; padding: 6px; gap: 5px; }
+  .bs-phone { width: 27%; padding: 4px; border-radius: 20px; }
+  .bp-screen { border-radius: 16px; }
+  .bs-phone::before { top: 7px; height: 7px; }
   .bs-search { width: 66%; padding: 9px; }
   .bs-search svg { display: none; }
 }
