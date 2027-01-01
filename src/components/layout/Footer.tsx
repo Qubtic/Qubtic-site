@@ -18,7 +18,6 @@ const menuLinks = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/services' },
   { name: 'Our Work', href: '/portfolio' },
-  { name: 'Pricing', href: '/pricing' },
   { name: 'About Us', href: '/about' },
   { name: 'Insights', href: '/blog' },
   { name: 'Contact', href: '/contact' },
@@ -31,7 +30,7 @@ const serviceLinks = [
   { name: 'SEO and Marketing', href: '/services#growth' },
   { name: 'Audit and Security', href: '/services#audit-and-security' },
   { name: 'All Services', href: '/services' },
-  { name: 'Ongoing Support', href: '/pricing' },
+  { name: 'Ongoing Support', href: '/contact' },
 ];
 
 const productLinks = [

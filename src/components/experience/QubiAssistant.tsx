@@ -25,8 +25,8 @@ const topics = [
   {
     id: 'pricing',
     question: 'What does it cost?',
-    answer: 'It depends on scope. The pricing page has our packages and an estimator.',
-    link: { href: '/pricing', label: 'Open pricing' },
+    answer: 'It depends on scope. Tell us what you need and we will send you a price.',
+    link: { href: '/contact', label: 'Ask for a quote' },
   },
   {
     id: 'work',

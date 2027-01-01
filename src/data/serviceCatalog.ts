@@ -145,7 +145,7 @@ export const serviceCatalog: ServiceItem[] = [
     "A help desk assistant reads your guides, policies and product pages, then answers questions in plain language. This method is called retrieval-augmented generation, or RAG.\n\nWhen it is not sure, it can pass the question to a person.",
     ["Help desks for businesses and schools","Answers from your own documents (RAG)","Website chat widgets","Open models such as LLaMA, or OpenAI, Claude and Gemini","Handover to a person","Conversation review"],
     ["RAG","LLaMA","Python","Flask","OpenAI API","Claude API"],
-    ["We collect the documents and common questions.","We build the assistant and connect your content.","We test it with real questions and fix weak answers.","We add it to your site and keep reviewing it."],
+    ["We collect the documents and common questions.","We agree what it should answer and when to pass to a person.","We build it, connect your content and test it with real questions.","We add it to your site and keep reviewing it."],
     [["Can it run on an open model?","Yes. We can use an open model such as LLaMA, or a hosted one, depending on your budget and privacy needs."]],
   ),
   service(

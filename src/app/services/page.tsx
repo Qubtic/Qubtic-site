@@ -2,7 +2,7 @@ import './page.styles.css';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import ServiceCard from '@/components/services/ServiceCard';
+import ServiceChapter from '@/components/services/ServiceChapter';
 import { ArrowUpRight, CheckCircle2, Layers, Cpu, Sparkles, ArrowDown } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { getServicesDb } from '@/lib/store';
@@ -180,22 +180,11 @@ export default async function ServicesPage() {
           const items = services.filter((service) => (service.group || 'More services') === group);
           if (!items.length) return null;
           const id = group.toLowerCase().replace(/[^a-z]+/g, '-');
+          const art = Math.max(0, (serviceGroups as readonly string[]).indexOf(group));
 
           return (
             <section key={group} id={id} className="x-services-page-group">
-              <h3 className="x-services-page-group-title">{group}</h3>
-              <div className="x-services-page-div-43">
-                {items.map((service, index) => (
-                  <ServiceCard
-                    key={service.slug}
-                    title={service.title}
-                    description={service.shortDescription}
-                    icon={service.icon}
-                    slug={service.slug}
-                    index={index}
-                  />
-                ))}
-              </div>
+              <ServiceChapter title={group} art={art} services={items.map(({ slug, title, shortDescription, icon, features }) => ({ slug, title, shortDescription, icon, features: features || [] }))} />
             </section>
           );
         })}

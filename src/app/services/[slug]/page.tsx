@@ -47,6 +47,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
   const serviceData = {
     title: service.title,
+    group: service.group,
     subtitle: service.shortDescription,
     longDescription: longDescArray,
     process: formattedProcess,

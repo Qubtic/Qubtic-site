@@ -521,9 +521,6 @@ export default function TermsOfServicePage() {
               <span>Initiate Project Discovery</span>
               <ArrowUpRight className="x-terms-of-service-page-arrow-up-right-57" />
             </Button>
-            <Button href="/pricing" variant="outline" size="lg" className="x-terms-of-service-page-button-81">
-              <span>View Pricing Models</span>
-            </Button>
           </div>
         </div>
 

@@ -929,3 +929,15 @@
 .qubtic-dropdown__product-card:hover .qubtic-dropdown__badge--gold {
   background: rgba(246, 222, 175, 0.75);
 }
+
+/* Resources: a small menu holding About and Blog. */
+.qubtic-resources { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 10px; z-index: 50; }
+.qubtic-resources__card { min-width: 180px; margin: 0; padding: 8px; list-style: none; border-radius: 16px; border: 1px solid rgba(22, 78, 51, 0.12); background: #fff; box-shadow: 0 12px 32px -4px rgba(12, 56, 35, 0.18); }
+.qubtic-resources__link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; color: #164e33; text-decoration: none; }
+.qubtic-resources__link:hover, .qubtic-resources__link:focus-visible { background: #f0ebe0; }
+.qubtic-resources__link--active, .qubtic-resources__link--active:hover { background: #164e33; color: #fff; }
+.qubtic-mobile-group { margin: 10px 12px 2px; font-size: 12px; font-weight: 700; color: #55675c; }
+[data-theme="dark"] .qubtic-resources__card { background: #10261b; border-color: rgba(255, 255, 255, 0.12); }
+[data-theme="dark"] .qubtic-resources__link { color: #f4efe6; }
+[data-theme="dark"] .qubtic-resources__link:hover { background: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .qubtic-mobile-group { color: #a9cbb8; }

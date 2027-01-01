@@ -411,9 +411,6 @@ export default function RefundPolicyPage() {
               <span>Start a Project</span>
               <ArrowUpRight className="x-refund-policy-page-arrow-up-right-66" />
             </Button>
-            <Button href="/pricing" variant="outline" size="lg" className="x-refund-policy-page-button-67">
-              <span>View Transparent Pricing</span>
-            </Button>
           </div>
         </div>
 

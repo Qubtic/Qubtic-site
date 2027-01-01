@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   // Product pages live on app.qubtic.tech. Temporary (307) until the move is confirmed in production.
   async redirects() {
     return [
+      // Pricing is hidden for now. Delete this line to bring the page back, then restore its links.
+      { source: '/pricing', destination: '/contact', permanent: false },
       ...Object.entries(retiredServiceSlugs).map(([from, to]) => ({
         source: `/services/${from}`,
         destination: to ? `/services/${to}` : '/services',

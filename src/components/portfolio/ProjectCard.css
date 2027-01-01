@@ -1,0 +1,57 @@
+/* Work cards: four across, a screenshot framed inside each, one light that runs round the edge on hover. */
+@property --pc-turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+.pc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+@media (min-width: 600px) { .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .pc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .pc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.pc { display: flex; min-width: 0; }
+.pc-link { position: relative; display: flex; flex: 1; flex-direction: column; padding: 8px; border-radius: 22px; background: #fff; color: #0b1f16; text-decoration: none; box-shadow: 0 0 0 1px #e5e0d8, 0 8px 20px -14px rgb(12 56 35 / 0.3); transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s, opacity 0.35s; }
+
+/* The running light: a ring made from a masked conic gradient. */
+.pc-link::after { content: ''; position: absolute; inset: -2px; padding: 2px; border-radius: 24px; background: conic-gradient(from var(--pc-turn), #0c3823 0deg, #2c7a52 90deg, #e8c48a 150deg, #2c7a52 210deg, #0c3823 360deg); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+
+.pc-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 15px; background: linear-gradient(160deg, #164e33, #0a2a1b); }
+.pc-media .pc-image { object-fit: cover; object-position: left top; transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.pc-media .pc-image--contain { object-fit: contain; object-position: center; padding: 8px; }
+.pc-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 42 27 / 0.75), transparent 55%); opacity: 0; transition: opacity 0.35s; }
+.pc-metric { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 4px 10px; border-radius: 99px; background: rgb(244 239 230 / 0.94); color: #0c3823; font-size: 12px; font-weight: 700; }
+.pc-view { position: absolute; left: 50%; bottom: 14px; z-index: 1; translate: -50% 16px; white-space: nowrap; padding: 8px 16px; border-radius: 99px; background: #f4efe6; color: #0c3823; font-size: 13px; font-weight: 700; opacity: 0; transition: opacity 0.3s, translate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+.pc-body { display: flex; flex: 1; flex-direction: column; padding: 1rem 0.75rem 0.5rem; }
+.pc-category { font-size: 12px; font-weight: 700; color: #2c7a52; }
+.pc-title { margin: 4px 0 6px; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+.pc-text { margin: 0 0 1rem; font-size: 13.5px; line-height: 1.55; color: #55675c; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+.pc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.pc-techs { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.pc-tech { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 99px; background: #f4efe6; color: #23382c; font-size: 11.5px; font-weight: 600; }
+.pc-tech-icon { width: 13px; height: 13px; }
+.pc-arrow { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #f4efe6; color: #0c3823; transition: background-color 0.3s, color 0.3s, rotate 0.4s; }
+.pc-arrow svg { width: 17px; height: 17px; }
+
+.pc-link:hover, .pc-link:focus-visible { translate: 0 -8px; box-shadow: 0 30px 45px -24px rgb(12 56 35 / 0.45); }
+.pc-link:focus-visible { outline: 2px solid #0c3823; outline-offset: 4px; }
+.pc-link:hover::after, .pc-link:focus-visible::after { opacity: 1; animation: pc-run 2.6s linear infinite; }
+.pc-link:hover .pc-image, .pc-link:focus-visible .pc-image { scale: 1.07; }
+.pc-link:hover .pc-media::after, .pc-link:focus-visible .pc-media::after { opacity: 1; }
+.pc-link:hover .pc-view, .pc-link:focus-visible .pc-view { opacity: 1; translate: -50% 0; }
+.pc-link:hover .pc-arrow, .pc-link:focus-visible .pc-arrow { background: #0c3823; color: #fff; rotate: 45deg; }
+
+/* The other cards step back so the chosen one stands out. */
+@media (hover: hover) { .pc-grid:has(.pc-link:hover) .pc-link:not(:hover) { opacity: 0.75; } }
+
+@keyframes pc-run { to { --pc-turn: 360deg; } }
+
+[data-theme="dark"] .pc-link { background: #0f2419; color: #f4efe6; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1); }
+[data-theme="dark"] .pc-text { color: #b9ccbf; }
+[data-theme="dark"] .pc-category { color: #a9cbb8; }
+[data-theme="dark"] .pc-tech, [data-theme="dark"] .pc-arrow { background: rgb(255 255 255 / 0.08); color: #f4efe6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-link, .pc-media .pc-image, .pc-view, .pc-arrow { transition: none; }
+  .pc-link:hover, .pc-link:focus-visible { translate: none; }
+  .pc-link:hover::after, .pc-link:focus-visible::after { animation: none; }
+  .pc-link:hover .pc-image { scale: 1; }
+}

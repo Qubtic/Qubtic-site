@@ -1,11 +1,15 @@
 'use client';
 import './ServiceDetail.styles.css';
+import './ServiceDetailHero.css';
 
 import { useState } from 'react';
 import { CheckCircle2, ChevronDown, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
+import { ServiceScene } from '@/components/home/ServiceShowcase';
+import { serviceGroups } from '@/data/serviceCatalog';
+import ServiceJourney from './ServiceJourney';
 
 interface Step {
   title: string;
@@ -19,6 +23,7 @@ interface Faq {
 
 interface ServiceData {
   title: string;
+  group?: string;
   subtitle: string;
   longDescription: string[];
   process: Step[];
@@ -33,6 +38,8 @@ interface ServiceDetailProps {
 
 export default function ServiceDetail({ service }: ServiceDetailProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  const art = Math.max(0, (serviceGroups as readonly string[]).indexOf(service.group ?? ''));
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
@@ -55,24 +62,21 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         </div>
 
         {/* Hero Section */}
-        <div className="x-service-detail-div-6">
-          <span className="x-service-detail-span-7">
-            CAPABILITY DEEP DIVE
-          </span>
-          <h1 className="x-service-detail-h1-8">
-            {service.title}
-          </h1>
-          <p className="x-service-detail-p-9">
-            {service.subtitle}
-          </p>
-          <div className="x-service-detail-div-10">
-            <Button href="/contact" variant="forest" size="md">
-              <span>Talk to us</span>
-              <ArrowUpRight className="x-service-detail-arrow-up-right-11" />
-            </Button>
-            <Button href="/pricing" variant="outline" size="md">
-              <span>See pricing</span>
-            </Button>
+        <div className="sd-hero">
+          <div>
+            <span className="sd-group">{service.group || 'Service'}</span>
+            <h1 className="sd-title">{service.title}</h1>
+            <p className="sd-sub">{service.subtitle}</p>
+            <div className="sd-actions">
+              <Button href="/contact" variant="forest" size="md">
+                <span>Talk to us</span>
+                <ArrowUpRight className="x-service-detail-arrow-up-right-11" />
+              </Button>
+              <a href="#journey" className="sd-more">See how it goes</a>
+            </div>
+          </div>
+          <div className="sd-art">
+            <ServiceScene index={art} />
           </div>
         </div>
 
@@ -89,37 +93,7 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         </div>
 
         {/* Process Timeline Section */}
-        <div className="x-service-detail-div-15">
-          <div className="x-service-detail-div-16">
-            <span className="x-service-detail-span-17">
-              HOW WE WORK
-            </span>
-            <h2 className="x-service-detail-h2-18">
-              Our process
-            </h2>
-          </div>
-
-          <div className="x-service-detail-div-19">
-            {service.process.map((step, idx) => (
-              <div
-                key={idx}
-                className="x-service-detail-div-20"
-              >
-                <div>
-                  <span className="x-service-detail-span-21">
-                    STAGE 0{idx + 1}
-                  </span>
-                  <h3 className="x-service-detail-h3-22">
-                    {step.title}
-                  </h3>
-                  <p className="x-service-detail-p-23">
-                    {step.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        {service.process.length > 0 && <ServiceJourney title={service.title} steps={service.process} />}
 
         {/* Features Grid */}
         <div className="x-service-detail-div-15">
@@ -207,13 +181,13 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         {/* Bottom CTA */}
         <div className="x-service-detail-div-39">
           <h3 className="x-service-detail-h3-40">
-            Ready to Build Your {service.title}?
+            Shall we start with {service.title}?
           </h3>
           <p className="x-service-detail-p-41">
-            Let&apos;s evaluate your project requirements and prepare a milestone-driven plan.
+            Tell us what you need in your own words and we will suggest a plan.
           </p>
           <Button href="/contact" variant="forest" size="lg">
-            <span>Start Your Project Today</span>
+            <span>Contact us</span>
             <ArrowUpRight className="x-service-detail-arrow-up-right-11" />
           </Button>
         </div>

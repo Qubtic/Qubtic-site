@@ -1,5 +1,5 @@
 'use client';
-import './ProjectCard.styles.css';
+import './ProjectCard.css';
 
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
@@ -48,7 +48,6 @@ export default function ProjectCard({
   techStack = [],
   image,
   imageFit,
-  index,
 }: ProjectCardProps) {
   const reduceMotion = useReducedMotion();
   const imgSrc = image ?? projectImages[slug] ?? '/images/work-1.jpg';
@@ -60,80 +59,39 @@ export default function ProjectCard({
       animate={{ opacity: 1, y: 0 }}
       exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="x-project-card-article-1"
+      className="pc"
     >
-      <Link
-        href={`/portfolio/${slug}`}
-        className="group x-project-card-link-2"
-      >
-        <div className="x-project-card-div-3">
+      <Link href={`/portfolio/${slug}`} className="pc-link">
+        <div className="pc-media">
           <CloudImage
             src={imgSrc}
             alt={title}
             fill
-            className={imageFit ? 'x-project-card-cloud-image-4 x-project-card-image--contain' : 'x-project-card-cloud-image-4'}
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className={imageFit ? 'pc-image pc-image--contain' : 'pc-image'}
+            sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1200px) 33vw, 360px"
             crop={{ type: 'auto', source: true }}
           />
-          <div className="x-project-card-div-5" />
-
-          <div className="x-project-card-div-6">
-            <span className="x-project-card-span-7">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <span className="x-project-card-span-8">
-              {categoryLabels[category] || category}
-            </span>
-          </div>
-
-          {metric && (
-            <div className="x-project-card-div-9">
-              {metric}
-            </div>
-          )}
-
-          <div className="x-project-card-div-10">
-            <span className="x-project-card-span-11">View case study</span>
-            <span className="x-project-card-span-12">
-              <ArrowUpRight className="x-project-card-arrow-up-right-13" />
-            </span>
-          </div>
+          {metric && <span className="pc-metric">{metric}</span>}
+          <span className="pc-view" aria-hidden="true">View case study</span>
         </div>
 
-        <div className="x-project-card-div-14">
-          <span className="x-project-card-span-15" />
-          <span className="x-project-card-span-16" />
+        <div className="pc-body">
+          <span className="pc-category">{categoryLabels[category] || category}</span>
+          <h3 className="pc-title">{title}</h3>
+          <p className="pc-text">{shortDescription}</p>
 
-          <div className="x-project-card-div-17">
-            <span>Case study</span>
-            <span className="x-project-card-span-18" />
-            <span>QBT / {String(index + 1).padStart(2, '0')}</span>
-          </div>
-
-          <h3 className="x-project-card-h3-19">
-            {title}
-          </h3>
-          <p className="x-project-card-p-20">
-            {shortDescription}
-          </p>
-
-          <div className="x-project-card-div-21">
-            <div className="x-project-card-div-22">
+          <div className="pc-foot">
+            <div className="pc-techs">
               {techStack.slice(0, 2).map((tech) => (
-                <span key={tech} className="x-project-card-span-23">
-                  <TechIcon name={tech} className="x-project-card-tech-icon-24" />
+                <span key={tech} className="pc-tech">
+                  <TechIcon name={tech} className="pc-tech-icon" />
                   <span>{tech}</span>
                 </span>
               ))}
-              {techStack.length > 2 && (
-                <span className="x-project-card-span-25">
-                  +{techStack.length - 2}
-                </span>
-              )}
+              {techStack.length > 2 && <span className="pc-tech">+{techStack.length - 2}</span>}
             </div>
-
-            <span className="x-project-card-span-26">
-              <ArrowUpRight className="x-project-card-arrow-up-right-27" />
+            <span className="pc-arrow" aria-hidden="true">
+              <ArrowUpRight />
             </span>
           </div>
         </div>

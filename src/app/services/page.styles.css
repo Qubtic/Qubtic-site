@@ -790,12 +790,6 @@
   letter-spacing: -0.01em;
 }
 
-@media (min-width: 64rem) {
-  .x-services-page-group > div {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 .x-services-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 3.5rem; }
 .x-services-jump a { border: 2px solid var(--c); border-radius: 99px; padding: 0.5rem 1.1rem; font-size: 0.9rem; font-weight: 700; color: #0b1f16; background: #fff; transition: background-color 0.25s, color 0.25s, translate 0.25s; }
 .x-services-jump a:hover, .x-services-jump a:focus-visible { background: var(--c); color: #fff; translate: 0 -3px; }

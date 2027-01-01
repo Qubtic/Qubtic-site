@@ -28,7 +28,7 @@ const buildStages: [string, Mood][] = [
 
 const pages: Record<string, Line[]> = {
   '/services': [
-    ['main section, .x-services-page-section-1', 'Welcome to our services. Each card below has a little moving picture.', 'wave'],
+    ['main section, .x-services-page-section-1', 'Welcome to our services. Open any service to follow its journey.', 'wave'],
     ['#websites-and-cms', 'Websites: WordPress, Shopify, Wix, Webflow, Framer or custom code.', 'point'],
     ['#apps-and-custom-software', 'Apps and software, built around the way you work.', 'point'],
     ['#ai-and-business-systems', 'My favourite part: chatbots, agents, MCP connections, automation and CRM.', 'cheer'],

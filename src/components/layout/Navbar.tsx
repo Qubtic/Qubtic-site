@@ -14,6 +14,8 @@ interface NavLinkItem {
   name: string;
   href: string;
   isProduct?: boolean;
+  /** A menu that groups a few pages under one name. */
+  children?: { name: string; href: string }[];
 }
 
 const navLinks: NavLinkItem[] = [
@@ -21,9 +23,8 @@ const navLinks: NavLinkItem[] = [
   { name: 'Product', href: 'https://app.qubtic.tech/products/framer/plugins/frame-drop', isProduct: true },
   { name: 'Services', href: '/services' },
   { name: 'Work', href: '/portfolio' },
-  { name: 'Pricing', href: '/pricing' },
-  { name: 'About', href: '/about' },
-  { name: 'Insights', href: '/blog' },
+  // Pricing is hidden for now (see the redirect in next.config.ts).
+  { name: 'Resources', href: '/about', children: [{ name: 'About', href: '/about' }, { name: 'Blog', href: '/blog' }] },
 ];
 
 export function Navbar() {
@@ -34,6 +35,8 @@ export function Navbar() {
   const [isMobileProductOpen, setIsMobileProductOpen] = React.useState(true);
   const timeoutRef = React.useRef<NodeJS.Timeout | null>(null);
   const dropdownRef = React.useRef<HTMLDivElement | null>(null);
+  const [isResourcesOpen, setIsResourcesOpen] = React.useState(false);
+  const isHere = (href: string) => pathname === href || Boolean(pathname?.startsWith(`${href}/`));
 
   React.useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
@@ -46,6 +49,7 @@ export function Navbar() {
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setIsProductOpen(false);
+    setIsResourcesOpen(false);
     setIsOpen(false);
   }
 
@@ -59,6 +63,7 @@ export function Navbar() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsProductOpen(false);
+        setIsResourcesOpen(false);
         setIsOpen(false);
       }
     };
@@ -156,6 +161,45 @@ export function Navbar() {
                     <span>{link.name}</span>
                     <ChevronDown className="qubtic-nav-chevron" />
                   </button>
+                </div>
+              );
+            }
+
+            if (link.children) {
+              const active = link.children.some((child) => isHere(child.href));
+              return (
+                <div
+                  key={link.name}
+                  className="qubtic-nav-item"
+                  onMouseEnter={() => { closeProductMenu(); setIsResourcesOpen(true); }}
+                  onMouseLeave={() => setIsResourcesOpen(false)}
+                  onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setIsResourcesOpen(false); }}
+                >
+                  <button
+                    type="button"
+                    // A mouse has already opened it by hovering, so a click never closes it.
+                    onClick={() => setIsResourcesOpen(true)}
+                    className={cn('qubtic-nav-btn', active && 'qubtic-nav-btn--active', isResourcesOpen && !active && 'qubtic-nav-btn--open')}
+                    aria-expanded={isResourcesOpen}
+                    aria-controls="qubtic-resources-menu"
+                  >
+                    <span>{link.name}</span>
+                    <ChevronDown className="qubtic-nav-chevron" />
+                  </button>
+                  {isResourcesOpen && (
+                    <div id="qubtic-resources-menu" className="qubtic-resources">
+                      <ul className="qubtic-resources__card">
+                        {link.children.map((child) => (
+                          <li key={child.href}>
+                            <Link href={child.href} onClick={() => setIsResourcesOpen(false)} className={cn('qubtic-resources__link', isHere(child.href) && 'qubtic-resources__link--active')}>
+                              {child.name}
+                              <ArrowUpRight className="qubtic-mobile-link-icon" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               );
             }
@@ -262,6 +306,20 @@ export function Navbar() {
                           )}
                         </AnimatePresence>
                       </div>
+                    </motion.div>
+                  );
+                }
+
+                if (link.children) {
+                  return (
+                    <motion.div key={link.name} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.04 }}>
+                      <p className="qubtic-mobile-group">{link.name}</p>
+                      {link.children.map((child) => (
+                        <Link key={child.href} href={child.href} onClick={() => setIsOpen(false)} className={cn('qubtic-mobile-link', isHere(child.href) && 'qubtic-mobile-link--active')}>
+                          {child.name}
+                          <ArrowUpRight className="qubtic-mobile-link-icon" />
+                        </Link>
+                      ))}
                     </motion.div>
                   );
                 }

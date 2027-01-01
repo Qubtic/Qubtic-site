@@ -244,12 +244,10 @@ const scenes: { Scene: () => React.JSX.Element; pose: Pose; label: string }[] = 
 /** How far right the robot stands in each drawing, matching ServiceShowcase.css. */
 const spots = [414, 70, 240, 372, 252];
 
-/** The moving picture for the service group that is selected on the home page. */
-export function ServiceShowcase({ index }: { index: number }) {
-  const { Scene, pose, label } = scenes[index] ?? scenes[0];
+/** The drawing for one service group, without the robot. */
+export function ServiceScene({ index }: { index: number }) {
+  const { Scene, label } = scenes[index] ?? scenes[0];
   return (
-    <div className="hs-frame">
-    <div className="hs-box">
     <svg key={index} viewBox="0 0 480 450" role="img" aria-label={label} className="hs">
       <circle cx="240" cy="225" r="190" className="hs-halo" />
       {[[20, 150], [462, 40], [22, 404], [452, 420]].map(([x, y], i) => (
@@ -263,6 +261,16 @@ export function ServiceShowcase({ index }: { index: number }) {
       ))}
       <Scene />
     </svg>
+  );
+}
+
+/** The moving picture for the service group that is selected on the home page. */
+export function ServiceShowcase({ index }: { index: number }) {
+  const { pose } = scenes[index] ?? scenes[0];
+  return (
+    <div className="hs-frame">
+    <div className="hs-box">
+    <ServiceScene index={index} />
     <LiveQubi pose={pose} at={index} across={spots} className={`hs-qubi hs-qubi-${index}`} />
     </div>
     </div>

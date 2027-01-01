@@ -1,6 +1,7 @@
 'use client';
 import { serviceCatalog } from '@/data/serviceCatalog';
 import './page.styles.css';
+import './contact-card.css';
 
 import { useState } from 'react';
 import Image from 'next/image';
@@ -26,12 +27,12 @@ const BUDGET_OPTIONS = [
 ];
 
 const contactSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
+  name: z.string().min(2, 'Please tell us your name'),
+  email: z.string().email('Please check your email address'),
   company: z.string().optional(),
-  service: z.string().min(1, 'Please choose a service'),
+  service: z.string().min(1, 'Please choose what you need'),
   budget: z.enum(['<$1K', '$1K-$5K', '$5K-$15K', '$15K-$30K', '$30K+']),
-  message: z.string().min(10, 'Message must be at least 10 characters long'),
+  message: z.string().min(10, 'Please write a little more, at least 10 characters'),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -98,16 +99,16 @@ export default function ContactPage() {
             <div className="x-contact-page-div-7">
               <span className="x-contact-page-span-8" />
               <span className="x-contact-page-span-9">
-                START A CONVERSATION
+                Contact us
               </span>
             </div>
 
             <h1 className="x-contact-page-h1-10">
-              Tell us about <span className="x-contact-page-span-11">your project</span>
+              Tell us what you <span className="x-contact-page-span-11">want to build</span>
             </h1>
 
             <p className="x-contact-page-p-12">
-              Fill in the short form below. Tell us what you need in your own words and we will reply by email with next steps.
+              A website, an app, an AI assistant or help getting found on Google. Describe it in your own words and we will reply by email.
             </p>
           </div>
 
@@ -146,19 +147,19 @@ export default function ContactPage() {
         </div>
 
         {/* Main Grid: Form + Contact Cards */}
-        <div className="x-contact-page-div-23">
+        <div className="ct-card">
           {/* Left Column: Form */}
-          <div className="x-contact-page-div-24">
+          <div className="ct-form">
             <div className="x-contact-page-div-25">
               <div className="x-contact-page-div-26">
                 <MessageSquare className="x-contact-page-message-square-27" />
               </div>
               <div>
                 <h2 className="x-contact-page-h2-28">
-                  Send Us a Message
+                  Send us a message
                 </h2>
                 <p className="x-contact-page-p-29">
-                  A few lines about what you need and when is enough.
+                  A few lines are enough. You do not need a technical brief.
                 </p>
               </div>
             </div>
@@ -169,30 +170,30 @@ export default function ContactPage() {
                   <CheckCircle2 className="x-contact-page-check-circle2-32" />
                 </div>
                 <h3 className="x-contact-page-h3-33">
-                  Message Received!
+                  Your message is with us
                 </h3>
                 <p className="x-contact-page-p-34">
-                  Thank you for reaching out to Qubtic. We have received your message and will reply by email.
+                  Thank you. We will read it and reply to your email address.
                 </p>
                 <Button onClick={() => setSubmitStatus('idle')} variant="dark">
-                  Send Another Inquiry
+                  Send another message
                 </Button>
               </div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="x-contact-page-form-35">
                 {submitStatus === 'error' && (
                   <div className="x-contact-page-div-36">
-                    Failed to send your request. Please verify your internet connection or email us directly at <a href="mailto:hello@qubtic.tech" className="x-contact-page-a-37">hello@qubtic.tech</a>.
+                    Your message did not send. Check your internet connection, or email us at <a href="mailto:hello@qubtic.tech" className="x-contact-page-a-37">hello@qubtic.tech</a>.
                   </div>
                 )}
                 <div className="x-contact-page-div-38">
                   <div>
                     <label className="x-contact-page-label-39">
-                      Your Name *
+                      Your name *
                     </label>
                     <input
                       {...register('name')}
-                      placeholder="e.g. Alex Morgan"
+                      placeholder="Alex Morgan"
                       className="x-contact-page-input-40"
                     />
                     {errors.name && (
@@ -201,12 +202,12 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <label className="x-contact-page-label-39">
-                      Work Email *
+                      Your email *
                     </label>
                     <input
                       {...register('email')}
                       type="email"
-                      placeholder="alex@company.com"
+                      placeholder="alex@yourbusiness.com"
                       className="x-contact-page-input-40"
                     />
                     {errors.email && (
@@ -218,11 +219,11 @@ export default function ContactPage() {
                 <div className="x-contact-page-div-38">
                   <div>
                     <label className="x-contact-page-label-39">
-                      Company / Organization
+                      Business name (optional)
                     </label>
                     <input
                       {...register('company')}
-                      placeholder="e.g. Acme Corp"
+                      placeholder="Your shop or company"
                       className="x-contact-page-input-40"
                     />
                   </div>
@@ -232,7 +233,7 @@ export default function ContactPage() {
                       control={control}
                       render={({ field }) => (
                         <CustomSelect
-                          label="Service Interest"
+                          label="What do you need?"
                           options={SERVICE_OPTIONS}
                           value={field.value}
                           onChange={field.onChange}
@@ -249,7 +250,7 @@ export default function ContactPage() {
                     control={control}
                     render={({ field }) => (
                       <CustomSelect
-                        label="Estimated Budget Range"
+                        label="Rough budget"
                         options={BUDGET_OPTIONS}
                         value={field.value}
                         onChange={field.onChange}
@@ -261,12 +262,12 @@ export default function ContactPage() {
 
                 <div>
                   <label className="x-contact-page-label-39">
-                    About your project *
+                    Tell us about the project *
                   </label>
                   <textarea
                     {...register('message')}
                     rows={4}
-                    placeholder="What do you want to build or improve, and by when?"
+                    placeholder="For example: we need an online shop with card payments, ideally by spring."
                     className="x-contact-page-input-40"
                   />
                   {errors.message && (
@@ -295,14 +296,14 @@ export default function ContactPage() {
           </div>
 
           {/* Right Column: Contact Details Cards */}
-          <div className="x-contact-page-div-44">
+          <aside className="ct-side">
             <div className="x-contact-page-div-45">
               <div>
                 <span className="x-contact-page-span-46">
-                  DIRECT CHANNELS
+                  Prefer email?
                 </span>
                 <h3 className="x-contact-page-h3-47">
-                  Other ways to reach us
+                  Write to us directly
                 </h3>
               </div>
 
@@ -361,21 +362,15 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* SLA Badge */}
-            <div className="x-contact-page-div-78">
-              <div className="x-contact-page-div-79">
-                Next
-              </div>
-              <div>
-                <p className="x-contact-page-p-80">
-                  What happens next
-                </p>
-                <p className="x-contact-page-p-81">
-                  We read your message, ask any questions and suggest a plan.
-                </p>
-              </div>
+            <div className="ct-next">
+              <h3>What happens next</h3>
+              <ol>
+                <li><b>We read your message</b><span>Your own words are enough to start.</span></li>
+                <li><b>We ask any questions</b><span>So we understand what you need.</span></li>
+                <li><b>We suggest a plan</b><span>Sent to you by email, with next steps.</span></li>
+              </ol>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </div>

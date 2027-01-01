@@ -101,7 +101,7 @@ export default function PortfolioGallery({ initialProjects }: PortfolioGalleryPr
       </div>
 
       {/* Grid */}
-      <motion.div layout className="x-portfolio-gallery-div-10">
+      <motion.div layout className="pc-grid">
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => {
             const originalIndex = initialProjects.findIndex((item) => item.slug === project.slug);
