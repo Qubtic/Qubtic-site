@@ -705,7 +705,9 @@ export async function getInquiriesDb(): Promise<InquiryItem[]> {
   }
 }
 
-export async function addInquiryDb(inquiry: Omit<InquiryItem, 'id' | 'createdAt'>): Promise<InquiryItem> {
+/** `saved` is true only when the database took it; the local JSON copy does not last on the server. */
+export async function addInquiryDb(inquiry: Omit<InquiryItem, 'id' | 'createdAt'>): Promise<InquiryItem & { saved: boolean }> {
+  let saved = false;
   const newItem: InquiryItem = {
     id: `inq_${Date.now()}`,
     ...inquiry,
@@ -728,8 +730,11 @@ export async function addInquiryDb(inquiry: Omit<InquiryItem, 'id' | 'createdAt'
       .single();
 
     if (!error && data) {
+      saved = true;
       newItem.id = data.id;
       newItem.createdAt = data.created_at;
+    } else {
+      console.error('Supabase did not save the inquiry:', error?.message);
     }
   } catch (err) {
     console.error('Error adding inquiry to Supabase:', err);
@@ -740,7 +745,7 @@ export async function addInquiryDb(inquiry: Omit<InquiryItem, 'id' | 'createdAt'
   current.unshift(newItem);
   writeJsonFile('inquiries.json', current);
 
-  return newItem;
+  return { ...newItem, saved };
 }
 
 export async function deleteInquiryDb(id: string): Promise<boolean> {

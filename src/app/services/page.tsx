@@ -8,6 +8,12 @@ import { Button } from '@/components/ui/Button';
 import { getServicesDb } from '@/lib/store';
 import { serviceGroups } from '@/data/serviceCatalog';
 
+// The order the areas appear on this page. Pictures are still matched by each area's place in serviceGroups.
+const pageGroups = [
+  'AI and business systems',
+  ...serviceGroups.filter((group) => group !== 'AI and business systems'),
+];
+
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
@@ -171,12 +177,12 @@ export default async function ServicesPage() {
         </div>
 
         <nav className="x-services-jump" aria-label="Service groups">
-          {serviceGroups.map((group) => (
+          {pageGroups.map((group) => (
             <a key={group} href={`#${group.toLowerCase().replace(/[^a-z]+/g, '-')}`} data-group={group.toLowerCase().replace(/[^a-z]+/g, '-')}>{group}</a>
           ))}
         </nav>
 
-        {[...serviceGroups, 'More services'].map((group) => {
+        {[...pageGroups, 'More services'].map((group) => {
           const items = services.filter((service) => (service.group || 'More services') === group);
           if (!items.length) return null;
           const id = group.toLowerCase().replace(/[^a-z]+/g, '-');

@@ -1,4 +1,4 @@
-.bs { height: 420vh; background: #081f15; color: #f4efe6; position: relative; }
+.bs { height: 260vh; background: #081f15; color: #f4efe6; position: relative; }
 .bs-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; align-items: center; overflow: hidden; padding: 6rem max(2rem, calc((100% - 76rem) / 2)) 2rem; }
 .bs-title { font-family: var(--font-bricolage), sans-serif; font-size: clamp(1.9rem, 3.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; margin-bottom: 2rem; }
 .bs-steps button { display: flex; align-items: center; gap: 0.75rem; font-size: 1.15rem; font-weight: 600; padding: 0.6rem 0; color: inherit; opacity: 0.45; cursor: pointer; text-align: left; transition: opacity 0.3s; }
@@ -20,7 +20,7 @@
 [data-stage='4'] .bs-browser { inset: 0 22% 22% 0; }
 .bs-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #ece7dc; font-size: 12px; }
 .bs-bar i { width: 9px; height: 9px; border-radius: 50%; background: #c5bfb2; }
-.bs-bar span { margin-left: 10px; flex: 1; background: #fff; border-radius: 99px; padding: 3px 12px; }
+.bs-bar span { white-space: nowrap; margin-left: 10px; flex: 1; background: #fff; border-radius: 99px; padding: 3px 12px; }
 .bs-bar b { background: #ccff00; border-radius: 99px; padding: 2px 10px; opacity: 0; transform: scale(0.5); transition: 0.4s; }
 [data-stage='3'] .bs-bar b, [data-stage='4'] .bs-bar b { opacity: 1; transform: none; }
 .bs-site { flex: 1; display: flex; flex-direction: column; gap: 4%; padding: 4%; min-height: 0; }
@@ -35,7 +35,7 @@
 .bs-stage:not([data-stage='0']) .bs-hero { background: #0c3823; color: #f4efe6; }
 .bs-hero strong { display: block; font-family: var(--font-bricolage), sans-serif; font-size: clamp(1.1rem, 2.4vw, 2rem); line-height: 1.05; }
 .bs-hero small { display: block; margin: 8px 0 14px; font-size: 12px; opacity: 0.8; }
-.bs-hero span { display: inline-block; background: #ccff00; color: #0b1f16; border-radius: 99px; padding: 6px 16px; font-size: 12px; font-weight: 700; }
+.bs-hero .bs-order { display: inline-block; background: #ccff00; color: #0b1f16; border-radius: 99px; padding: 6px 16px; font-size: 12px; font-weight: 700; }
 .bs-art { position: relative; height: 100%; min-height: 80px; }
 .bs-art i { position: absolute; border-radius: 50%; }
 .bs-art i:nth-child(1) { width: 62%; aspect-ratio: 1; left: 22%; top: 12%; background: #e8c48a; }
@@ -95,7 +95,7 @@
   .bs-art { min-height: 0; }
   .bs-hero { grid-template-columns: 1.5fr 1fr; overflow: hidden; }
   .bs-hero strong { font-size: 1rem; }
-  .bs-hero span { margin-top: 8px; padding: 4px 10px; font-size: 10px; }
+  .bs-hero .bs-order { margin-top: 8px; padding: 4px 10px; font-size: 10px; }
   .bs-art i:nth-child(1) { top: 20%; }
 }
 
@@ -161,3 +161,97 @@
 .bs-stage[data-stage='4'] .bs-area { opacity: 1; }
 .bs-search .bs-peak { fill: #164e33; stroke: #fff; stroke-width: 2.5; opacity: 0; transition: opacity 0.3s 1.8s; }
 .bs-stage[data-stage='4'] .bs-peak { opacity: 1; }
+
+/* The team writes the site in front of you: sketch, words, code, publish, search. */
+.bs-type { position: relative; display: inline-block; max-width: 100%; }
+.bs-type > span { display: inline-block; }
+.bs-type::after { content: ''; position: absolute; left: 100%; top: 10%; width: 2px; height: 80%; margin-left: 2px; background: currentColor; opacity: 0; }
+.bs-query::after { pointer-events: none; }
+.bs-publish { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #2c7a52; scale: 0 1; transform-origin: left; opacity: 0; }
+
+/* Design: the words are typed when the planner writes them. */
+.bs-stage[data-stage='1']:is([data-n='2'], [data-n='3']) .bs-hero .bs-type > span { animation: bs-write 0.9s steps(19) both; }
+.bs-stage[data-stage='1']:is([data-n='2'], [data-n='3']) .bs-hero .bs-type::after { animation: bs-caret 0.9s steps(19) both; }
+.bs-stage[data-stage='1']:is([data-n='2'], [data-n='3']) .bs-hero .bs-type-2 > span { animation: bs-write 0.7s steps(35) 0.9s both; }
+.bs-stage[data-stage='1']:is([data-n='2'], [data-n='3']) .bs-hero .bs-type-2::after { animation: bs-caret 0.7s steps(35) 0.9s both; }
+.bs-stage[data-stage='1']:is([data-n='2'], [data-n='3']) .bs-order { animation: bs-place 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s backwards; }
+
+/* Build: each part of the code is written when a bot gets to it. */
+.bs .bs-stage[data-stage='2'] .bs-code code { width: max-content; transition: none; opacity: 0; }
+.bs .bs-stage[data-stage='2']:not([data-n='0']) .bs-code code:nth-child(-n + 3) { opacity: 1; animation: bs-write 0.5s steps(22) both; }
+.bs .bs-stage[data-stage='2']:not([data-n='0']) .bs-code code:nth-child(2) { animation-delay: 0.4s; }
+.bs .bs-stage[data-stage='2']:not([data-n='0']) .bs-code code:nth-child(3) { animation-delay: 0.8s; }
+.bs .bs-stage[data-stage='2']:is([data-n='2'], [data-n='3']) .bs-code code:nth-child(4) { opacity: 1; animation: bs-write 0.6s steps(22) both; }
+.bs .bs-stage[data-stage='2'][data-n='3'] .bs-code code:nth-child(5) { opacity: 1; animation: bs-write 0.6s steps(22) both; }
+
+/* Launch: the address, then the publish bar and the Live badge, then the phone. */
+.bs-stage[data-stage='3']:is([data-n='2'], [data-n='3']) .bs-publish { animation: bs-publish 1.3s ease-in-out both; }
+.bs .bs-stage[data-stage='3']:is([data-n='0'], [data-n='1']) .bs-bar b { opacity: 0; }
+.bs .bs-stage[data-stage='3']:not([data-n='3']) .bs-phone { opacity: 0; transform: translateY(30px) scale(0.94); }
+
+/* Growth: the search is typed, then the business climbs to the top. */
+.bs-stage[data-stage='4']:not([data-n='0']) .bs-query .bs-type > span { animation: bs-write 0.9s steps(14) both; }
+.bs-stage[data-stage='4']:not([data-n='0']) .bs-query .bs-type::after { animation: bs-caret 0.9s steps(14) both; }
+.bs .bs-stage[data-stage='4'][data-n='0'] .bs-search { opacity: 0; transform: translateY(30px) scale(0.94); }
+.bs .bs-stage[data-stage='4']:is([data-n='0'], [data-n='1']) .bs-result.is-you { transform: translateY(76px); }
+.bs .bs-stage[data-stage='4']:is([data-n='0'], [data-n='1']) .bs-result:nth-child(3), .bs .bs-stage[data-stage='4']:is([data-n='0'], [data-n='1']) .bs-result:nth-child(4) { transform: translateY(-31px); }
+.bs .bs-stage[data-stage='4']:is([data-n='0'], [data-n='1']) .bs-search path { stroke-dashoffset: 230; }
+.bs .bs-stage[data-stage='4']:is([data-n='0'], [data-n='1']) .bs-search :is(.bs-area, .bs-peak) { opacity: 0; }
+
+@keyframes bs-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes bs-caret { 0% { left: 0; opacity: 1; } 99% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes bs-publish { 0% { scale: 0 1; opacity: 1; } 80% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bs .bs-stage * { animation: none !important; }
+  .bs .bs-stage .bs-block { opacity: 1; }
+}
+
+/* Moving pictures inside the sample shop. They wake up once the design step adds colour. */
+.bs-card i { display: grid; min-height: 0; overflow: hidden; }
+.bs-card i svg { width: 100%; height: 100%; min-height: 0; }
+.bs-cup { position: absolute; left: 24%; top: 4%; width: 58%; height: 92%; filter: drop-shadow(0 8px 10px rgb(11 31 22 / 0.35)); }
+.bs-steam { fill: none; stroke: #2c7a52; stroke-width: 3; stroke-linecap: round; opacity: 0; }
+.bs-cup .bs-steam { stroke: #0c3823; stroke-width: 4; }
+.bs-stage[data-stage='0'] .bs-cup { opacity: 0; }
+.bs-stage:not([data-stage='0']) .bs-cup { animation: bs-pop-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+.bs-stage:not([data-stage='0']) .bs-steam { animation: bs-steam 2.2s ease-in-out infinite; }
+.bs-stage:not([data-stage='0']) .bs-steam-2 { animation-delay: 0.5s; }
+.bs-stage:not([data-stage='0']) .bs-steam-3 { animation-delay: 1s; }
+.bs-stage:not([data-stage='0']) .bs-art i { animation: bs-float 3.6s ease-in-out infinite; }
+.bs-stage:not([data-stage='0']) .bs-art i:nth-child(2) { animation-delay: -1.2s; }
+.bs-stage:not([data-stage='0']) .bs-art i:nth-child(3) { animation-delay: -2.4s; }
+.bs-bean, .bs-lid { transform-box: fill-box; transform-origin: center; }
+.bs-stage:not([data-stage='0']) .bs-bean { animation: bs-bean 2.4s ease-in-out infinite; }
+.bs-stage:not([data-stage='0']) .bs-bean-2 { animation-delay: -1.2s; }
+.bs-stage:not([data-stage='0']) .bs-lid { animation: bs-lid 2.8s ease-in-out infinite; }
+@keyframes bs-pop-in { from { opacity: 0; scale: 0.3; translate: 0 20px; } }
+@keyframes bs-steam { 0% { opacity: 0; translate: 0 8px; } 40% { opacity: 0.9; } 100% { opacity: 0; translate: 0 -8px; } }
+@keyframes bs-float { 50% { translate: 0 -8px; } }
+@keyframes bs-bean { 50% { translate: 0 -6px; rotate: 16deg; } }
+@keyframes bs-lid { 0%, 55%, 100% { translate: 0 0; rotate: 0deg; } 70% { translate: 0 -10px; rotate: -8deg; } 85% { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bs .bs-stage .bs-steam { opacity: 0.7; }
+}
+
+/* Keep the sample headline, text and button inside the green panel. */
+.bs-stage .bs-site .bs-hero { padding-block: 2%; }
+.bs-stage .bs-hero strong { font-size: clamp(1rem, 1.8vw, 1.6rem); }
+.bs-stage .bs-hero small { margin: 4px 0 8px; }
+
+/* Nothing is on the page until a bot has made it. */
+.bs .bs-stage[data-stage='0'] .bs-block { opacity: 0; animation: none; }
+.bs .bs-stage[data-stage='0']:not([data-n='0']) .bs-nav,
+.bs .bs-stage[data-stage='0']:is([data-n='2'], [data-n='3']) .bs-hero,
+.bs .bs-stage[data-stage='0'][data-n='3'] .bs-card { opacity: 1; animation: bs-draw-in 0.8s ease-out both; }
+
+/* At the start of the design step the page is still a grey sketch. */
+.bs .bs-stage[data-stage='1'][data-n='0'] .bs-block { border-color: #b9b2a4; background: transparent; color: inherit; animation: none; }
+.bs .bs-stage[data-stage='1'][data-n='0'] .bs-block > * { opacity: 0.32; filter: grayscale(1); }
+.bs .bs-stage[data-stage='1']:is([data-n='0'], [data-n='1']) .bs-hero :is(strong, small, .bs-order) { opacity: 0; }
+.bs .bs-stage[data-stage='1']:not([data-n='3']) .bs-art, .bs .bs-stage[data-stage='1']:not([data-n='3']) .bs-card i { opacity: 0.25; filter: grayscale(1); }
+.bs .bs-stage[data-stage='1']:not([data-n='3']) .bs-cup { opacity: 0; animation: none; }
+.bs-art, .bs-card i { transition: opacity 0.6s, filter 0.6s; }
+
+/* The corner guide steps into the scene to review the work. */
+body:has(.bs[data-inview='true']) .qg-bubble { display: none; }
+body:has(.bs[data-inview='true'][data-review='true']) .qg-button { visibility: hidden; }

@@ -1,73 +1,133 @@
 .bc { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 
-/* The robots glide to their next job when the step changes. */
-.bc-bot.lq { position: absolute; width: 25%; filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.4)); transition: left 1.5s cubic-bezier(0.6, 0, 0.3, 1), top 1.5s cubic-bezier(0.45, 0, 0.35, 1); }
-.bc-lead { left: -6%; top: 2%; }
-.bc-helper { width: 20%; left: 87%; top: 2%; }
-.bc[data-stage='1'] .bc-lead { left: 70%; top: 8%; }
-.bc[data-stage='1'] .bc-helper { left: -5%; top: 66%; }
-.bc[data-stage='2'] .bc-lead { left: 5%; top: 72%; }
-.bc[data-stage='2'] .bc-helper { left: 84%; top: 6%; }
-.bc[data-stage='3'] .bc-lead { left: -6%; top: 58%; }
-.bc[data-stage='3'] .bc-helper { left: 46%; top: 74%; }
-.bc[data-stage='4'] .bc-lead { left: 24%; top: 68%; }
-.bc[data-stage='4'] .bc-helper { left: 84%; top: -4%; }
+/* Each robot glides to the part it is working on. */
+.bc-unit { position: absolute; width: 23%; transition: left 1.2s cubic-bezier(0.6, 0, 0.3, 1), top 1.2s cubic-bezier(0.45, 0, 0.35, 1); }
+.bc-unit.is-active { z-index: 2; }
+.bc-bot.lq { width: 100%; filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.4)); animation: bc-float 3.2s ease-in-out infinite; }
+.bc-maker .bc-bot.lq { animation-delay: -1.6s; }
+.bc-boss { width: 31%; z-index: 3; animation: bc-arrive 1s cubic-bezier(0.34, 1.4, 0.64, 1) backwards; }
+.bc-unit[data-x='-8'] { left: -8%; }
+.bc-unit[data-x='-7'] { left: -7%; }
+.bc-unit[data-x='-4'] { left: -4%; }
+.bc-unit[data-x='20'] { left: 20%; }
+.bc-unit[data-x='24'] { left: 24%; }
+.bc-unit[data-x='34'] { left: 34%; }
+.bc-unit[data-x='38'] { left: 38%; }
+.bc-unit[data-x='54'] { left: 54%; }
+.bc-unit[data-x='66'] { left: 66%; }
+.bc-unit[data-x='72'] { left: 72%; }
+.bc-unit[data-x='73'] { left: 73%; }
+.bc-unit[data-x='76'] { left: 76%; }
+.bc-unit[data-x='80'] { left: 80%; }
+.bc-unit[data-x='81'] { left: 81%; }
+.bc-unit[data-x='86'] { left: 86%; }
+.bc-unit[data-y='2'] { top: 2%; }
+.bc-unit[data-y='4'] { top: 4%; }
+.bc-unit[data-y='6'] { top: 6%; }
+.bc-unit[data-y='8'] { top: 8%; }
+.bc-unit[data-y='26'] { top: 26%; }
+.bc-unit[data-y='30'] { top: 30%; }
+.bc-unit[data-y='36'] { top: 36%; }
+.bc-unit[data-y='38'] { top: 38%; }
+.bc-unit[data-y='40'] { top: 40%; }
+.bc-unit[data-y='62'] { top: 62%; }
+.bc-unit[data-y='64'] { top: 64%; }
+.bc-unit[data-y='66'] { top: 66%; }
+.bc-unit[data-y='68'] { top: 68%; }
+.bc-unit[data-y='74'] { top: 74%; }
 
-.bc-lead .bc-arm { animation: bc-sketch 1s ease-in-out infinite; }
-.bc[data-stage='1'] .bc-lead .bc-arm { animation-name: bc-roll; }
-.bc[data-stage='2'] .bc-lead .bc-arm { animation: bc-hammer 0.6s ease-in infinite; }
-.bc[data-stage='3'] .bc-lead .bc-arm { animation: bc-lift 1.8s ease-in-out infinite; }
-.bc[data-stage='4'] .bc-lead .bc-arm { animation: bc-sketch 1.4s ease-in-out infinite; }
-.bc-crate { animation: bc-lift 1.6s ease-in-out infinite; }
+/* What the robot is thinking, in words. */
+.bc-say { position: absolute; z-index: 2; bottom: 96%; width: max-content; max-width: 230%; min-width: 190%; padding: 9px 13px; border-radius: 16px 16px 16px 5px; background: #fff; color: #0b1f16; font-size: 13px; font-weight: 600; line-height: 1.4; box-shadow: 0 14px 34px rgb(0 0 0 / 0.4); animation: bc-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+.bc-say b { display: flex; flex-wrap: wrap; align-items: center; gap: 0 7px; font-size: 11px; color: #2c7a52; }
+.bc-say em { display: inline-flex; align-items: center; gap: 5px; font-style: normal; font-weight: 600; color: #6b7a70; }
+.bc-say em span { display: inline-flex; gap: 2px; }
+.bc-say em i { width: 4px; height: 4px; border-radius: 50%; background: #2c7a52; animation: bc-dot 0.9s ease-in-out infinite; }
+.bc-say em i:nth-child(2) { animation-delay: 0.15s; }
+.bc-say em i:nth-child(3) { animation-delay: 0.3s; }
+.is-left .bc-say { left: 10%; }
+.is-right .bc-say { right: 10%; border-radius: 16px 16px 5px 16px; }
+.is-middle .bc-say { left: 50%; translate: -50% 0; }
+.is-high .bc-say { bottom: auto; top: 98%; }
+.bc-boss .bc-say { min-width: 150%; max-width: 170%; background: #e8c48a; font-size: 14px; }
+.bc-boss .bc-say b, .bc-boss .bc-say em { color: #0c3823; }
 
+/* The tool in the working robot's hand. */
+.bc .lq svg { overflow: visible; }
 .bc-tool { display: none; }
-.bc[data-stage='0'] .bc-tool-0, .bc[data-stage='1'] .bc-tool-1, .bc[data-stage='2'] .bc-tool-2,
-.bc[data-stage='3'] .bc-tool-3, .bc[data-stage='4'] .bc-tool-4 { display: block; }
+.bc-arm[data-tool='0'] .bc-tool-0, .bc-arm[data-tool='1'] .bc-tool-1, .bc-arm[data-tool='2'] .bc-tool-2,
+.bc-arm[data-tool='3'] .bc-tool-3, .bc-arm[data-tool='4'] .bc-tool-4 { display: block; }
+.bc-arm { animation: bc-sketch 0.7s ease-in-out infinite; }
+.bc-arm[data-tool='1'] { animation: bc-roll 0.7s ease-in-out infinite; }
+.bc-arm[data-tool='2'] { animation: bc-hammer 0.55s ease-in infinite; }
+.bc-arm[data-tool='3'] { animation: bc-lift 0.9s ease-in-out infinite; }
 .bc-flame { transform-origin: 8px -5px; animation: bc-jet 0.18s ease-in-out infinite alternate; }
 .bc-shout { animation: bc-glow 0.8s ease-in-out infinite; }
 
-/* A note saying which agent is busy. */
-.bc-job { position: absolute; left: 50%; top: -9%; translate: -50% 0; display: flex; align-items: center; gap: 10px; white-space: nowrap; padding: 8px 16px; border-radius: 99px; background: rgb(244 239 230 / 0.97); color: #0b1f16; box-shadow: 0 14px 34px rgb(0 0 0 / 0.4); animation: bc-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.bc-job p { display: flex; flex-direction: column; line-height: 1.25; }
-.bc-job b { font-size: 13px; }
-.bc-job small { font-size: 11px; color: #46604f; }
-.bc-ping { width: 10px; height: 10px; border-radius: 50%; background: #2c7a52; box-shadow: 0 0 0 0 rgb(44 122 82 / 0.6); animation: bc-ping 1.5s infinite; }
-.bc-dots { display: flex; gap: 3px; }
-.bc-dots i { width: 5px; height: 5px; border-radius: 50%; background: #2c7a52; animation: bc-dot 0.9s ease-in-out infinite; }
-.bc-dots i:nth-child(2) { animation-delay: 0.15s; }
-.bc-dots i:nth-child(3) { animation-delay: 0.3s; }
+/* Little blocks fly from the tool while something is being made. */
+.bc-sparks { position: absolute; left: 88%; top: 40%; }
+.bc-sparks i { position: absolute; width: 8px; height: 8px; border-radius: 2px; background: #2c7a52; opacity: 0; animation: bc-spark 1s ease-out infinite; }
+.bc-sparks i:nth-child(2) { --dx: -34px; --dy: -22px; background: #a9cbb8; animation-delay: 0.15s; }
+.bc-sparks i:nth-child(3) { --dx: 12px; --dy: -46px; animation-delay: 0.3s; }
+.bc-sparks i:nth-child(4) { --dx: 44px; --dy: 8px; background: #e8c48a; animation-delay: 0.45s; }
+.bc-sparks i:nth-child(5) { --dx: -20px; --dy: -40px; background: #e8c48a; animation-delay: 0.6s; }
+.bc-sparks i:nth-child(6) { --dx: -40px; --dy: 10px; animation-delay: 0.75s; }
 
-/* Little blocks fly from the tool while the team works. */
-.bc-sparks { position: absolute; left: 20%; top: 74%; transition: left 1s, top 1s; }
-.bc[data-stage='0'] .bc-sparks { left: 10%; top: 6%; }
-.bc[data-stage='1'] .bc-sparks { left: 84%; top: 10%; }
-.bc[data-stage='3'] .bc-sparks { left: 10%; top: 58%; }
-.bc[data-stage='4'] .bc-sparks { left: 40%; top: 70%; }
-.bc-sparks i { position: absolute; width: 8px; height: 8px; border-radius: 2px; background: #2c7a52; opacity: 0; animation: bc-spark 1.2s ease-out infinite; }
-.bc-sparks i:nth-child(2) { --dx: -34px; --dy: -22px; background: #a9cbb8; animation-delay: 0.2s; }
-.bc-sparks i:nth-child(3) { --dx: 12px; --dy: -46px; animation-delay: 0.4s; }
-.bc-sparks i:nth-child(4) { --dx: 44px; --dy: 8px; background: #e8c48a; animation-delay: 0.6s; }
-.bc-sparks i:nth-child(5) { --dx: -20px; --dy: -40px; background: #e8c48a; animation-delay: 0.8s; }
-.bc-sparks i:nth-child(6) { --dx: -40px; --dy: 10px; animation-delay: 1s; }
+/* Victory: the team jumps, paper falls and the site gets its stamp. */
+.is-happy .bc-bot.lq { animation: bc-hop 0.9s ease-in-out infinite; }
+.bc[data-stage='4'] .bc-maker.is-happy .bc-bot.lq { animation-delay: 0.3s; }
+.bc[data-stage='4'] .bc-boss.is-happy .bc-bot.lq { animation-delay: 0.15s; }
+.bc:not([data-stage='4']) .is-happy .bc-bot.lq { animation: bc-hop 0.9s ease-in-out 2; }
+.bc-stamp { position: absolute; left: 50%; top: -11%; translate: -50% 0; width: max-content; z-index: 4; padding: 10px 16px; border: 3px solid #e8c48a; border-radius: 12px; background: #0c3823; color: #f4efe6; font-weight: 800; font-size: 14px; rotate: -2deg; box-shadow: 0 14px 30px rgb(0 0 0 / 0.4); animation: bc-slam 0.6s cubic-bezier(0.34, 1.7, 0.64, 1) 0.2s backwards; }
+.bc-confetti { position: absolute; inset: 0; overflow: hidden; }
+.bc-confetti i { position: absolute; top: -4%; width: 8px; height: 14px; border-radius: 2px; opacity: 0; animation: bc-fall 2.4s cubic-bezier(0.3, 0.3, 0.6, 1) 3; }
+.bc-confetti i:nth-child(1) { left: 3%; background: #e8c48a; animation-delay: 0.00s; }
+.bc-confetti i:nth-child(2) { left: 44%; background: #a9cbb8; animation-delay: 0.16s; }
+.bc-confetti i:nth-child(3) { left: 85%; background: #f4efe6; animation-delay: 0.32s; }
+.bc-confetti i:nth-child(4) { left: 32%; background: #2c7a52; animation-delay: 0.48s; }
+.bc-confetti i:nth-child(5) { left: 73%; background: #e8c48a; animation-delay: 0.64s; }
+.bc-confetti i:nth-child(6) { left: 20%; background: #a9cbb8; animation-delay: 0.80s; }
+.bc-confetti i:nth-child(7) { left: 61%; background: #f4efe6; animation-delay: 0.96s; }
+.bc-confetti i:nth-child(8) { left: 8%; background: #2c7a52; animation-delay: 1.12s; }
+.bc-confetti i:nth-child(9) { left: 49%; background: #e8c48a; animation-delay: 0.00s; }
+.bc-confetti i:nth-child(10) { left: 90%; background: #a9cbb8; animation-delay: 0.16s; }
+.bc-confetti i:nth-child(11) { left: 37%; background: #f4efe6; animation-delay: 0.32s; }
+.bc-confetti i:nth-child(12) { left: 78%; background: #2c7a52; animation-delay: 0.48s; }
+.bc-confetti i:nth-child(13) { left: 25%; background: #e8c48a; animation-delay: 0.64s; }
+.bc-confetti i:nth-child(14) { left: 66%; background: #a9cbb8; animation-delay: 0.80s; }
+.bc-confetti i:nth-child(15) { left: 13%; background: #f4efe6; animation-delay: 0.96s; }
+.bc-confetti i:nth-child(16) { left: 54%; background: #2c7a52; animation-delay: 1.12s; }
+.bc-confetti i:nth-child(17) { left: 95%; background: #e8c48a; animation-delay: 0.00s; }
+.bc-confetti i:nth-child(18) { left: 42%; background: #a9cbb8; animation-delay: 0.16s; }
+.bc-confetti i:nth-child(19) { left: 83%; background: #f4efe6; animation-delay: 0.32s; }
+.bc-confetti i:nth-child(20) { left: 30%; background: #2c7a52; animation-delay: 0.48s; }
+.bc-confetti i:nth-child(21) { left: 71%; background: #e8c48a; animation-delay: 0.64s; }
+.bc-confetti i:nth-child(22) { left: 18%; background: #a9cbb8; animation-delay: 0.80s; }
+.bc-confetti i:nth-child(23) { left: 59%; background: #f4efe6; animation-delay: 0.96s; }
+.bc-confetti i:nth-child(24) { left: 6%; background: #2c7a52; animation-delay: 1.12s; }
 
+@keyframes bc-float { 50% { translate: 0 -8px; rotate: 2deg; } }
+@keyframes bc-arrive { from { opacity: 0; translate: 40% 60%; scale: 0.4; } }
+@keyframes bc-in { from { opacity: 0; scale: 0.85; } }
 @keyframes bc-jet { to { transform: scaleY(1.45); } }
 @keyframes bc-glow { 50% { opacity: 0.35; } }
-@keyframes bc-sketch { 25% { rotate: -14deg; } 75% { rotate: 10deg; } }
-@keyframes bc-roll { 50% { translate: 0 12px; rotate: 6deg; } }
+@keyframes bc-sketch { 25% { rotate: -16deg; translate: -5px 0; } 75% { rotate: 12deg; translate: 7px 3px; } }
+@keyframes bc-roll { 50% { translate: 0 14px; rotate: 8deg; } }
 @keyframes bc-hammer { 0%, 100% { rotate: -38deg; } 60% { rotate: 22deg; } }
-@keyframes bc-lift { 50% { translate: 0 -8px; } }
-@keyframes bc-ping { 70% { box-shadow: 0 0 0 9px rgb(44 122 82 / 0); } }
-@keyframes bc-dot { 40% { translate: 0 -5px; } }
-@keyframes bc-in { from { opacity: 0; translate: -50% 12px; } }
+@keyframes bc-lift { 50% { translate: 0 -10px; } }
+@keyframes bc-dot { 40% { translate: 0 -4px; } }
 @keyframes bc-spark { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: var(--dx, 30px) var(--dy, -30px); rotate: 180deg; } }
+@keyframes bc-hop { 35% { translate: 0 -22px; rotate: -7deg; } 70% { translate: 0 0; rotate: 6deg; } }
+@keyframes bc-slam { from { opacity: 0; scale: 2.4; } }
+@keyframes bc-fall { 0% { opacity: 1; translate: 0 0; rotate: 0deg; } 100% { opacity: 0; translate: 30px 560px; rotate: 540deg; } }
 
 @media (max-width: 900px) {
-  .bc-bot { width: 27%; }
-  .bc-helper { display: none; }
-  .bc-job { padding: 5px 12px; gap: 7px; top: -8%; }
-  .bc-job small { display: none; }
+  .bc-unit { width: 24%; }
+  .bc-boss { width: 32%; }
+  .bc-say, .bc-boss .bc-say { min-width: 170%; max-width: 210%; padding: 5px 8px; font-size: 10px; }
+  .bc-say b { font-size: 8.5px; }
+  .bc-stamp { top: -14%; font-size: 11px; padding: 6px 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bc *, .bc-job { animation: none !important; }
-  .bc-sparks { display: none; }
+  .bc *, .bc-unit { animation: none !important; transition: none; }
+  .bc-sparks, .bc-confetti { display: none; }
 }

@@ -27,12 +27,12 @@ const BUDGET_OPTIONS = [
 ];
 
 const contactSchema = z.object({
-  name: z.string().min(2, 'Please tell us your name'),
+  name: z.string().min(2, 'Please tell us your name').max(80, 'Please use a shorter name'),
   email: z.string().email('Please check your email address'),
   company: z.string().optional(),
   service: z.string().min(1, 'Please choose what you need'),
   budget: z.enum(['<$1K', '$1K-$5K', '$5K-$15K', '$15K-$30K', '$30K+']),
-  message: z.string().min(10, 'Please write a little more, at least 10 characters'),
+  message: z.string().min(10, 'Please write a little more, at least 10 characters').max(4000, 'Please keep your message under 4,000 characters'),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;

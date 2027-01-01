@@ -42,7 +42,7 @@ const poses: Record<Pose, [left: Arm, right: Arm]> = {
   think: [rest, { out: -0.05, front: -0.55, bend: -0.45, curl: -2 }],
 };
 
-export function mountQubi(host: HTMLElement, { still }: { still: boolean }): QubiHandle {
+export function mountQubi(host: HTMLElement, { still, portrait = false }: { still: boolean; /** Frames the head only, for the small avatar. */ portrait?: boolean }): QubiHandle {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -56,8 +56,9 @@ export function mountQubi(host: HTMLElement, { still }: { still: boolean }): Qub
   scene.environmentIntensity = 0.75;
 
   const camera = new THREE.PerspectiveCamera(28, 0.85, 0.1, 50);
-  camera.position.set(0, 0.1, 10.1);
-  camera.lookAt(0, -0.35, 0);
+  camera.position.set(0, portrait ? 0.84 : 0.1, portrait ? 4.9 : 10.1);
+  camera.lookAt(0, portrait ? 0.84 : -0.35, 0);
+  if (portrait) camera.aspect = 1;
 
   const key = new THREE.DirectionalLight(0xfff4e0, 1.8);
   key.position.set(-3, 4, 5);
@@ -413,6 +414,8 @@ export function mountQubi(host: HTMLElement, { still }: { still: boolean }): Qub
       environment.dispose();
       pmrem.dispose();
       renderer.dispose();
+      // Hand the drawing context back now: browsers allow only a few at once.
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     },
   };

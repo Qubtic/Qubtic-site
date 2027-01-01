@@ -6,7 +6,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, Volume2, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { QubiFace } from './QubiFace';
+import { QubiContactForm, type SendState } from './QubiContactForm';
+import './QubiContact.css';
 import { QubiRobot3D } from './QubiRobot3D';
 import { useQubiGuide } from './useQubiGuide';
 import './QubiGuide.css';
@@ -26,7 +27,7 @@ const topics = [
     id: 'pricing',
     question: 'What does it cost?',
     answer: 'It depends on scope. Tell us what you need and we will send you a price.',
-    link: { href: '/contact', label: 'Ask for a quote' },
+    form: 'Ask for a quote',
   },
   {
     id: 'work',
@@ -38,7 +39,7 @@ const topics = [
     id: 'start',
     question: 'I want to start a project',
     answer: 'Great! Tell us about it and the team will get back to you.',
-    link: { href: '/contact', label: 'Contact us' },
+    form: 'Get in touch',
   },
 ];
 
@@ -47,6 +48,8 @@ const HIDDEN_ON = ['/admin', '/auth', '/billing', '/framer/auth', '/portfolio/ad
 export function QubiAssistant() {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
+  const [contact, setContact] = React.useState(false);
+  const [sendState, setSendState] = React.useState<SendState>('idle');
   const [asked, setAsked] = React.useState<string[]>([]);
   const [hover, setHover] = React.useState(false);
   const [joy, setJoy] = React.useState(0);
@@ -96,7 +99,9 @@ export function QubiAssistant() {
             className="x-qubi-assistant-div-2"
           >
             <div className="x-qubi-assistant-div-3">
-              <QubiFace className="x-qubi-assistant-qubi-face-4" />
+              <span className="qc-portrait">
+                <QubiRobot3D portrait mood={sendState === 'sending' ? 'think' : sendState === 'sent' ? 'cheer' : 'wave'} talking={false} flying={false} part={-1} />
+              </span>
               <div className="x-qubi-assistant-div-5">
                 <p className="x-qubi-assistant-p-6">Qubi</p>
                 <p className="x-qubi-assistant-p-7">Quick guide to Qubtic</p>
@@ -105,6 +110,10 @@ export function QubiAssistant() {
                 <X className="x-qubi-assistant-x-9" />
               </button>
             </div>
+            {contact ? (
+              <QubiContactForm onState={setSendState} onBack={() => { setContact(false); setSendState('idle'); }} />
+            ) : (
+            <>
             <div ref={logRef} aria-live="polite" className="x-qubi-assistant-div-10">
               <p className="x-qubi-assistant-p-11">
                 Hi there! What can I help you find?
@@ -116,17 +125,24 @@ export function QubiAssistant() {
                     <p className="x-qubi-assistant-p-12">{topic.question}</p>
                     <div className="x-qubi-assistant-p-11">
                       <p>{topic.answer}</p>
-                      <Link href={topic.link.href} onClick={() => setOpen(false)} className="x-qubi-assistant-link-13">
-                        {topic.link.label}
-                        <ArrowUpRight className="x-qubi-assistant-arrow-up-right-14" />
-                      </Link>
+                      {topic.link ? (
+                        <Link href={topic.link.href} onClick={() => setOpen(false)} className="x-qubi-assistant-link-13">
+                          {topic.link.label}
+                          <ArrowUpRight className="x-qubi-assistant-arrow-up-right-14" />
+                        </Link>
+                      ) : (
+                        <button type="button" onClick={() => setContact(true)} className="x-qubi-assistant-link-13">
+                          {topic.form}
+                          <ArrowRight className="x-qubi-assistant-arrow-up-right-14" />
+                        </button>
+                      )}
                     </div>
                   </React.Fragment>
                 );
               })}
             </div>
-            {(remaining.length > 0 || guide.quiet) && (
-              <div className="x-qubi-assistant-div-15">
+            <div className="x-qubi-assistant-div-15">
+                <button type="button" onClick={() => setContact(true)} className="qc-cta">Contact us</button>
                 {guide.quiet && (
                   <button type="button" onClick={() => { guide.hush(false); setOpen(false); }} className="x-qubi-assistant-button-16">Start the tour again</button>
                 )}
@@ -135,7 +151,8 @@ export function QubiAssistant() {
                     {topic.question}
                   </button>
                 ))}
-              </div>
+            </div>
+            </>
             )}
           </motion.div>
         )}

@@ -1,0 +1,27 @@
+/* Qubi's 3D face in the chat header. */
+.qc-portrait { display: block; flex-shrink: 0; width: 3.25rem; height: 3.25rem; overflow: hidden; border-radius: 1rem; background: radial-gradient(circle at 50% 35%, #2c6b49, #0a2a1b); }
+.qc-portrait .q3 { width: 100%; aspect-ratio: 1; }
+.qc-portrait .q3-canvas { left: 0; width: 100%; }
+.qc-portrait > .q3 > svg { width: 100%; height: 100%; margin: 0; }
+
+.qc-cta { padding: 0.4rem 0.9rem; border-radius: 99px; background: #164e33; color: #fff; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+.qc-cta:hover { background: #0c3823; }
+
+/* The robot sits under the panel, so the form scrolls when the window is short. */
+.qc-form, .qc-done { max-height: max(12rem, calc(100dvh - 22rem)); overflow-y: auto; padding: 0.9rem 1rem 1rem; color: #141915; }
+.qc-form { display: grid; gap: 0.65rem; }
+.qc-form label { display: grid; gap: 0.25rem; font-size: 0.75rem; font-weight: 600; }
+.qc-form input, .qc-form textarea { width: 100%; padding: 0.5rem 0.75rem; border: 1px solid rgba(22, 78, 51, 0.25); border-radius: 0.75rem; background: #fff; font-size: 1rem; font-weight: 400; }
+.qc-form textarea { resize: vertical; }
+.qc-form input:focus-visible, .qc-form textarea:focus-visible { outline: 2px solid #164e33; outline-offset: 1px; }
+.qc-form .qc-trap { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.qc-back { display: inline-flex; align-items: center; gap: 0.3rem; justify-self: start; color: #164e33; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+.qc-send { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.65rem; border-radius: 99px; background: #164e33; color: #fff; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+.qc-send:disabled { opacity: 0.65; cursor: wait; }
+.qc-error { color: #a32216; font-size: 0.75rem; }
+.qc-note { text-align: center; color: #5a635d; font-size: 0.6875rem; }
+.qc-done { text-align: center; }
+.qc-done svg { margin-inline: auto; color: #164e33; }
+.qc-done-title { margin: 0.5rem 0 0.25rem; font-weight: 700; }
+.qc-done .qc-back { margin-top: 1rem; }
+.qc-done .qc-back svg { margin: 0; }

@@ -1,6 +1,6 @@
 /** What Qubi says about each part of each page. Lines describe what is actually on screen. */
 export type Mood = 'wave' | 'point' | 'cheer' | 'think';
-export type Step = { el: HTMLElement; text: string; mood: Mood; top: () => number };
+export type Step = { el: HTMLElement; text: string; mood: Mood; top: () => number; from?: () => number };
 
 type Line = [selector: string, text: string, mood: Mood];
 
@@ -61,7 +61,10 @@ export function readSteps(pathname: string): Step[] {
       continue;
     }
     buildStages.forEach(([stageText, stageMood], i) => {
-      add(el, stageText, stageMood, () => pageTop(el) + (el.offsetHeight - window.innerHeight) * ((i + 0.5) / buildStages.length));
+      const travel = () => el.offsetHeight - window.innerHeight;
+      // "Next" scrolls to the middle of the stage; the line changes when the stage itself does.
+      add(el, stageText, stageMood, () => pageTop(el) + travel() * ((i + 0.5) / buildStages.length));
+      steps[steps.length - 1].from = () => pageTop(el) + travel() * (i / buildStages.length) + window.innerHeight * 0.45;
     });
   }
 
@@ -83,7 +86,7 @@ export function currentStep(steps: Step[]) {
   const line = window.scrollY + window.innerHeight * 0.45;
   let found = steps.length ? 0 : -1;
   steps.forEach((step, i) => {
-    if (step.top() <= line) found = i;
+    if ((step.from ?? step.top)() <= line) found = i;
   });
   // At the very bottom the last step wins, even if it starts low on the screen.
   if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) found = steps.length - 1;

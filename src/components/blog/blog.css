@@ -45,18 +45,43 @@
 }
 
 .blog-tools {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 5;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 56rem;
+  margin: 0 auto 3.5rem;
+}
+
+@media (min-width: 48rem) {
+  .blog-tools {
+    grid-template-columns: minmax(0, 1fr) 15rem 11rem;
+    align-items: center;
+  }
+}
+
+.blog-select > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.blog-select > button {
+  min-height: 3.4rem;
+  border-radius: 999px;
+  padding-inline: 1.2rem;
+  background: #fff;
+  color: #141915;
 }
 
 .blog-search {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  width: min(100%, 30rem);
+  width: 100%;
+  min-height: 3.4rem;
   padding: 0.8rem 1.2rem;
   border: 1px solid #e5e0d8;
   border-radius: 999px;
@@ -91,35 +116,22 @@
   clip-path: inset(50%);
 }
 
-.blog-filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
+.blog-select [role='listbox'] {
+  max-height: 22rem;
 }
 
-.blog-filters button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.5rem 0.95rem;
-  border: 1px solid #e5e0d8;
+.blog-tag {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 1;
+  padding: 0.35rem 0.8rem;
   border-radius: 999px;
-  background: #fff;
-  color: #3c433b;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.blog-filters button small {
-  opacity: 0.7;
-}
-
-.blog-filters button[aria-pressed='true'] {
-  border-color: #0c3823;
   background: #0c3823;
   color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5);
 }
 
 .blog-top {

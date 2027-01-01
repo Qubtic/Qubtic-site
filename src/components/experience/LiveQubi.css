@@ -1,6 +1,6 @@
 /* Helper robots that can be clicked. The frame is square, like the still pictures. */
 .lq { display: block; position: relative; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
-.lq:focus-visible { outline: 3px solid #ccff00; border-radius: 24px; }
+.lq:focus-visible { outline: 2px solid #2c7a52; border-radius: 24px; }
 .lq-stage { display: block; width: 100%; height: 100%; }
 .lq-stage img { display: block; width: 100%; height: auto; }
 .lq .q3-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

@@ -2,10 +2,10 @@
 import './BuildStory.css';
 import * as React from 'react';
 import { useInView, useMotionValueEvent, useScroll } from 'framer-motion';
-import { BuildCrew } from './BuildCrew';
+import { BuildCrew, useBuildScript } from './BuildCrew';
 
 const stages = [
-  { title: 'We plan it', text: 'We learn what you sell and who buys it, then sketch every page before any code is written.' },
+  { title: 'We plan it', text: 'We start with your idea: what you sell and who buys it. Then we sketch every page.' },
   { title: 'We design the pages', text: 'Your colours, words and photos go in, so you can see the site and ask for changes.' },
   { title: 'We build it', text: 'We write the code, or set up WordPress, Shopify, Wix, Webflow or Framer for you.' },
   { title: 'We put it online', text: 'Your site goes live on your own address and fits phones, tablets and computers.' },
@@ -13,6 +13,30 @@ const stages = [
 ];
 
 const code = ['<Hero title="Fresh coffee, daily">', '  <Button>Order online</Button>', '</Hero>', '<Products items={menu} />', '<Checkout secure />'];
+
+/** The moving pictures on the sample shop: coffee beans, a steaming drink and a gift. */
+const shelf = [
+  { name: 'Beans', art: (
+    <>
+      <g className="bs-bean"><ellipse cx="38" cy="30" rx="11" ry="15" fill="#0c3823" /><path d="M38 17 q-7 13 0 26" fill="none" stroke="#e8c48a" strokeWidth="2.5" /></g>
+      <g className="bs-bean bs-bean-2"><ellipse cx="62" cy="34" rx="10" ry="13" fill="#164e33" /><path d="M62 23 q7 11 0 22" fill="none" stroke="#e8c48a" strokeWidth="2.5" /></g>
+    </>
+  ) },
+  { name: 'Drinks', art: (
+    <>
+      <path d="M34 26 H62 V40 Q62 52 48 52 Q34 52 34 40 Z" fill="#0c3823" />
+      <path d="M62 30 q11 0 9 8 q-2 6 -10 5" fill="none" stroke="#0c3823" strokeWidth="4" />
+      <path className="bs-steam" d="M42 20 q-5 -6 0 -12" /><path className="bs-steam bs-steam-2" d="M54 20 q-5 -6 0 -12" />
+    </>
+  ) },
+  { name: 'Gifts', art: (
+    <>
+      <rect x="33" y="27" width="34" height="25" rx="3" fill="#0c3823" />
+      <path d="M50 27 V52" stroke="#f4efe6" strokeWidth="5" />
+      <g className="bs-lid"><rect x="29" y="19" width="42" height="9" rx="3" fill="#164e33" /><path d="M50 19 q-16 -14 -10 -1 M50 19 q16 -14 10 -1" fill="none" stroke="#f4efe6" strokeWidth="3" /></g>
+    </>
+  ) },
+];
 
 /** A sample website that assembles itself as the visitor scrolls. */
 export function BuildStory() {
@@ -23,6 +47,8 @@ export function BuildStory() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   useMotionValueEvent(scrollYProgress, 'change', (value) => setStage(Math.min(stages.length - 1, Math.floor(value * stages.length))));
 
+  const work = useBuildScript(stage, inView);
+
   const jump = (index: number) => {
     const section = ref.current;
     if (!section) return;
@@ -31,7 +57,7 @@ export function BuildStory() {
   };
 
   return (
-    <section ref={ref} className="bs" aria-labelledby="bs-title" data-step={stage} data-inview={inView}>
+    <section ref={ref} className="bs" aria-labelledby="bs-title" data-step={stage} data-inview={inView} data-review={work.reviewing}>
       <div className="bs-pin">
         <div className="bs-copy">
           <h2 id="bs-title" className="bs-title">Watch your website come together</h2>
@@ -49,24 +75,33 @@ export function BuildStory() {
           <div className="bs-progress" aria-hidden="true"><i /></div>
         </div>
 
-        <div className="bs-stage" data-stage={stage} aria-hidden="true">
+        <div className="bs-stage" data-stage={stage} data-n={work.made} aria-hidden="true">
           <div className="bs-browser">
-            <div className="bs-bar"><i /><i /><i /><span>{stage >= 3 ? '🔒 yourbusiness.com' : 'draft preview'}</span><b>Live</b></div>
+            <div className="bs-bar"><i /><i /><i /><span>{stage > 3 || (stage === 3 && work.made > 0) ? '🔒 yourbusiness.com' : 'draft preview'}</span><b>Live</b><em className="bs-publish" /></div>
             <div className="bs-site">
               <div className="bs-nav bs-block"><em>Your Business</em><u /><u /><u /></div>
               <div className="bs-hero bs-block">
-                <div><strong>Fresh coffee, daily</strong><small>Roasted nearby, ready when you are.</small><span>Order online</span></div>
-                <div className="bs-art"><i /><i /><i /></div>
+                <div><strong><span className="bs-type"><span>Fresh coffee, daily</span></span></strong><small><span className="bs-type bs-type-2"><span>Roasted nearby, ready when you are.</span></span></small><span className="bs-order">Order online</span></div>
+                <div className="bs-art">
+                  <i /><i /><i />
+                  <svg className="bs-cup" viewBox="0 0 100 100">
+                    <path className="bs-steam" d="M40 36 q-8 -10 0 -20" /><path className="bs-steam bs-steam-2" d="M52 34 q-8 -10 0 -20" /><path className="bs-steam bs-steam-3" d="M64 36 q-8 -10 0 -20" />
+                    <path d="M28 44 H74 V62 Q74 84 51 84 Q28 84 28 62 Z" fill="#f4efe6" />
+                    <path d="M74 50 q16 0 13 13 q-3 9 -15 8" fill="none" stroke="#f4efe6" strokeWidth="6" />
+                    <path d="M33 49 H69" stroke="#0c3823" strokeWidth="5" strokeLinecap="round" />
+                    <ellipse cx="51" cy="90" rx="34" ry="5" fill="#a9cbb8" />
+                  </svg>
+                </div>
               </div>
               <div className="bs-cards">
-                {['Beans', 'Drinks', 'Gifts'].map((name) => (<div key={name} className="bs-card bs-block"><i /><span>{name}</span></div>))}
+                {shelf.map(({ name, art }) => (<div key={name} className="bs-card bs-block"><i><svg viewBox="0 0 100 60">{art}</svg></i><span>{name}</span></div>))}
               </div>
             </div>
           </div>
           <pre className="bs-code">{code.map((line) => (<code key={line}>{line}</code>))}</pre>
           <div className="bs-phone"><i /><strong>Fresh coffee, daily</strong><span /><u /><u /></div>
           <div className="bs-search">
-            <div className="bs-query">coffee near me</div>
+            <div className="bs-query"><span className="bs-type"><span>coffee near me</span></span></div>
             <div className="bs-result is-you"><b>Your Business</b><small>yourbusiness.com</small></div>
             <div className="bs-result" /><div className="bs-result" />
             <svg viewBox="0 0 200 60">
@@ -79,7 +114,7 @@ export function BuildStory() {
               <circle className="bs-peak" cx="195" cy="7" r="5" />
             </svg>
           </div>
-          <BuildCrew stage={stage} />
+          <BuildCrew stage={stage} playing={inView} work={work} />
         </div>
       </div>
     </section>

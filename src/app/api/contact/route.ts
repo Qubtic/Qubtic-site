@@ -1,56 +1,53 @@
 import { NextResponse } from 'next/server';
-import { z } from 'zod';
+import { contactSchema, MAX_BODY_BYTES, sameOrigin, withinContactLimit } from '@/lib/contact-guard';
 import { sendContactEmail } from '@/lib/mail';
 import { addInquiryDb } from '@/lib/store';
 
-const contactSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  company: z.string().optional(),
-  service: z.string().min(1, 'Service is required'),
-  budget: z.string().min(1, 'Budget is required'),
-  message: z.string().min(10, 'Message must be at least 10 characters long'),
-});
+const sent = 'Thank you. Your message is on its way and we will reply by email.';
+const failed = 'Your message did not send. Please try again or email hello@qubtic.tech.';
+const reply = (status: number, message: string) => NextResponse.json({ success: status === 200, message }, { status });
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const validatedData = contactSchema.parse(body);
+  // Only this website's own pages may post here, and only as JSON.
+  if (!sameOrigin(request)) return reply(403, failed);
+  if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415, failed);
+  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) return reply(413, 'That message is too long.');
 
-    // 1. Save inquiry into Supabase database
+  try {
+    const text = await request.text();
+    if (text.length > MAX_BODY_BYTES) return reply(413, 'That message is too long.');
+
+    let body: unknown;
     try {
-      await addInquiryDb(validatedData);
+      body = JSON.parse(text);
+    } catch {
+      return reply(400, failed);
+    }
+
+    // A hidden field that people never see. Only an automated form filler completes it.
+    if (body && typeof body === 'object' && 'website' in body && body.website) return reply(200, sent);
+
+    const parsed = contactSchema.safeParse(body);
+    if (!parsed.success) return reply(400, parsed.error.issues[0]?.message ?? failed);
+
+    if (!(await withinContactLimit(request, parsed.data.email))) {
+      return reply(429, 'You have sent several messages already. Please wait a while or email hello@qubtic.tech.');
+    }
+
+    // Keep a copy first, so the enquiry is not lost if the mail server is down.
+    let saved = false;
+    try {
+      saved = (await addInquiryDb(parsed.data)).saved;
     } catch (storeErr) {
       console.warn('Failed saving inquiry to database:', storeErr);
     }
 
-    // 2. Attempt email notification via SMTP (safe execution)
-    await sendContactEmail(validatedData);
+    const emailed = Boolean(await sendContactEmail(parsed.data));
 
-    return NextResponse.json({
-      success: true,
-      message: 'Inquiry submitted successfully! We will reach out within 24 business hours.',
-    });
+    // Say "sent" only if the message is somewhere we will see it.
+    return saved || emailed ? reply(200, sent) : reply(502, failed);
   } catch (error: unknown) {
     console.error('Error handling contact form submission:', error);
-
-    if (error instanceof z.ZodError) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: 'Invalid form input',
-          errors: error.issues,
-        },
-        { status: 400 }
-      );
-    }
-
-    return NextResponse.json(
-      {
-        success: false,
-        message: 'Failed to submit inquiry. Please try again or email us directly at hello@qubtic.tech.',
-      },
-      { status: 500 }
-    );
+    return reply(500, failed);
   }
 }
