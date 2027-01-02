@@ -147,6 +147,8 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
   const [editingPricingCategory, setEditingPricingCategory] = useState<'web' | 'saas' | 'shopify' | 'framer'>('web');
   const [editingPricingPlan, setEditingPricingPlan] = useState<{ plan: Partial<PricingPlan>; index: number } | null>(null);
   const [editingBlogPost, setEditingBlogPost] = useState<Partial<BlogPostItem> | null>(null);
+  // The slug of the article being edited, or null for a new one. An article keeps its address once saved.
+  const [savedBlogSlug, setSavedBlogSlug] = useState<string | null>(null);
 
   const showFeedback = (type: 'success' | 'error', message: string) => {
     setFeedback({ type, message });
@@ -395,6 +397,10 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
   const handleSaveBlogPost = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingBlogPost?.title || !editingBlogPost?.slug) return;
+    if (!savedBlogSlug && blogPosts.some((post) => post.slug === editingBlogPost.slug)) {
+      showFeedback('error', 'An article with this slug already exists');
+      return;
+    }
 
     try {
       const res = await fetch('/api/admin/blog', {
@@ -414,6 +420,8 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
         showFeedback('success', 'Blog article published!');
         setEditingBlogPost(null);
         fetchAllData();
+      } else {
+        showFeedback('error', (await res.json()).error || 'Failed to save blog post');
       }
     } catch {
       showFeedback('error', 'Failed to save blog post');
@@ -431,6 +439,8 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
       if (res.ok) {
         showFeedback('success', 'Blog post deleted');
         fetchAllData();
+      } else {
+        showFeedback('error', (await res.json()).error || 'Failed to delete blog post');
       }
     } catch {
       showFeedback('error', 'Failed to delete blog post');
@@ -682,7 +692,8 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
 
             {activeTab === 'blog' && (
               <button
-                onClick={() =>
+                onClick={() => {
+                  setSavedBlogSlug(null);
                   setEditingBlogPost({
                     title: '',
                     slug: '',
@@ -691,8 +702,8 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                     category: 'Web Engineering',
                     readingTime: '5 min read',
                     date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-                  })
-                }
+                  });
+                }}
                 className="x-admin-dashboard-button-42"
               >
                 <Plus className="x-admin-dashboard-check-5" />
@@ -1430,7 +1441,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                   <div className="x-admin-dashboard-div-63">
                     <h3 className="x-admin-dashboard-h3-64">
                       <FileText className="x-admin-dashboard-briefcase-65" />
-                      <span>{editingBlogPost.slug ? 'Edit Article' : 'Create New Article'}</span>
+                      <span>{savedBlogSlug ? 'Edit Article' : 'Create New Article'}</span>
                     </h3>
                     <button type="button" onClick={() => setEditingBlogPost(null)} className="x-admin-dashboard-button-66">
                       <X className="x-admin-dashboard-briefcase-49" />
@@ -1455,6 +1466,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                         type="text"
                         required
                         value={editingBlogPost.slug || ''}
+                        readOnly={savedBlogSlug !== null}
                         onChange={(e) => setEditingBlogPost({ ...editingBlogPost, slug: e.target.value })}
                         className="x-admin-dashboard-input-69"
                         placeholder="e.g. building-modern-web-apps"
@@ -1539,7 +1551,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                         <td className="x-admin-dashboard-td-145">{post.readingTime}</td>
                         <td className="x-admin-dashboard-td-146">{post.date}</td>
                         <td className="x-admin-dashboard-td-147">
-                          <button onClick={() => setEditingBlogPost(post)} className="x-admin-dashboard-button-148" title="Edit">
+                          <button onClick={() => { setSavedBlogSlug(post.slug); setEditingBlogPost(post); }} className="x-admin-dashboard-button-148" title="Edit">
                             <Edit className="x-admin-dashboard-shield-alert-6" />
                           </button>
                           <button onClick={() => handleDeleteBlogPost(post.slug)} className="x-admin-dashboard-button-149" title="Delete">

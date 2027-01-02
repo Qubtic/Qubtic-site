@@ -73,6 +73,9 @@
 .bp-item em { display: grid; place-items: center; width: 11cqw; height: 11cqw; border-radius: 50%; background: #0c3823; color: #f4efe6; font-style: normal; font-size: 8cqw; line-height: 1; }
 .bp-home { width: 36%; height: 3px; margin: auto auto 0; border-radius: 3px; background: #141915; }
 
+/* Clear of the guide robot in the corner. */
+@media (min-width: 901px) { .bs .bs-phone { right: 14%; bottom: -2%; } }
+
 /* The phone page is put together piece by piece once the phone arrives. */
 .bs-stage[data-stage='3'][data-n='3'] .bp-screen > * { animation: bp-in 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) backwards; }
 .bs-stage[data-stage='3'][data-n='3'] .bp-screen > :nth-child(2) { animation-delay: 0.25s; }

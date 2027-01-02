@@ -10,6 +10,7 @@ import { HomeFaq } from '@/components/showcase/HomeFaq';
 import { PlatformBand } from '@/components/showcase/PlatformBand';
 import { WhatWeBuild } from '@/components/showcase/WhatWeBuild';
 import { getSettingsDb } from '@/lib/store';
+import { getBlogPosts } from '@/lib/blog';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -25,6 +26,9 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   const settings = await getSettingsDb();
+  const latestPosts = (await getBlogPosts())
+    .slice(0, 3)
+    .map(({ slug, title, image, category, readingTime }) => ({ slug, title, image, category, readingTime }));
 
   return (
     <>
@@ -52,7 +56,7 @@ export default async function Home() {
       <PlatformBand />
 
       {/* LATEST INSIGHT Section */}
-      <LatestInsightSection />
+      <LatestInsightSection posts={latestPosts} />
 
       <HomeFaq />
 

@@ -2,6 +2,9 @@ import { MetadataRoute } from 'next';
 import { serviceCatalog } from '@/data/serviceCatalog';
 import { getBlogPosts } from '@/lib/blog';
 
+// Read on each request, so articles saved in the admin panel appear without a new deploy.
+export const dynamic = 'force-dynamic';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://qubtic.tech';
 

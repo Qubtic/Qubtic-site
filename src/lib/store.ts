@@ -225,19 +225,6 @@ const defaultPricing: PricingData = {
   framer: []
 };
 
-const defaultBlog: BlogPostItem[] = [
-  {
-    slug: 'why-nextjs-is-best-for-business',
-    title: 'Why Next.js Is the Best Framework for Business Websites in 2026',
-    excerpt: 'Explore how React 19 server components, Turbopack, and edge runtime make Next.js the standard.',
-    date: 'Jan 15, 2026',
-    readingTime: '8 min read',
-    category: 'Web Engineering',
-    author: 'qubtic Solutions Team',
-    content: 'In today hyper-competitive digital ecosystem, your technology choices dictate business agility.'
-  }
-];
-
 const defaultSettings: SiteSettings = {
   heroBadge: 'AGENCY & SOFTWARE STUDIO',
   heroTitle: 'We build software and apps that grow your business',
@@ -524,38 +511,31 @@ export async function saveFullPricingDb(pricing: PricingData): Promise<PricingDa
 }
 
 // --- BLOG ---
-export async function getBlogDb(): Promise<BlogPostItem[]> {
-  try {
-    const { data, error } = await supabase
-      .from('blog_posts')
-      .select('*')
-      .order('order_index', { ascending: true });
+// The table holds only what was saved from the admin panel. lib/blog.ts merges it with the articles in code.
+export type BlogRow = BlogPostItem & { updatedAt: string };
 
-    if (error || !data || data.length === 0) {
-      return getBlogStore();
-    }
+export async function getBlogRows(): Promise<BlogRow[]> {
+  const { data, error } = await supabase.from('blog_posts').select('*');
+  if (error) throw error;
 
-    return (data as Record<string, unknown>[]).map((row) => ({
-      id: row.id as string | undefined,
-      slug: (row.slug as string) || '',
-      title: (row.title as string) || '',
-      excerpt: (row.excerpt as string) || '',
-      content: (row.content as string) || '',
-      date: (row.date as string) || '',
-      readingTime: (row.reading_time as string) || '5 min read',
-      category: (row.category as string) || 'General',
-      author: (row.author as string) || 'qubtic Team',
-      image: (row.image as string) || undefined,
-    }));
-  } catch (err) {
-    console.error('Error fetching blog posts from Supabase:', err);
-    return getBlogStore();
-  }
+  return ((data ?? []) as Record<string, unknown>[]).map((row) => ({
+    id: row.id as string | undefined,
+    slug: (row.slug as string) || '',
+    title: (row.title as string) || '',
+    excerpt: (row.excerpt as string) || '',
+    content: (row.content as string) || '',
+    date: (row.date as string) || '',
+    readingTime: (row.reading_time as string) || '5 min read',
+    category: (row.category as string) || 'General',
+    author: (row.author as string) || 'Qubtic Team',
+    image: (row.image as string) || undefined,
+    updatedAt: (row.updated_at as string) || '',
+  }));
 }
 
 export async function saveBlogPostDb(post: BlogPostItem): Promise<BlogPostItem> {
-  try {
-    const row = {
+  const { error } = await supabase.from('blog_posts').upsert(
+    {
       slug: post.slug,
       title: post.title,
       excerpt: post.excerpt || '',
@@ -563,49 +543,19 @@ export async function saveBlogPostDb(post: BlogPostItem): Promise<BlogPostItem> 
       date: post.date || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
       reading_time: post.readingTime || '5 min read',
       category: post.category || 'General',
-      author: post.author || 'qubtic Team',
+      author: post.author || 'Qubtic Team',
       image: post.image || null,
       updated_at: new Date().toISOString(),
-    };
-
-    const { error } = await supabase
-      .from('blog_posts')
-      .upsert(row, { onConflict: 'slug' });
-
-    if (error) throw error;
-
-    const current = getBlogStore();
-    const idx = current.findIndex((b) => b.slug === post.slug);
-    if (idx >= 0) current[idx] = post;
-    else current.unshift(post);
-    writeJsonFile('blog.json', current);
-
-    return post;
-  } catch (err) {
-    console.error('Error saving blog post to Supabase:', err);
-    const current = getBlogStore();
-    const idx = current.findIndex((b) => b.slug === post.slug);
-    if (idx >= 0) current[idx] = post;
-    else current.unshift(post);
-    writeJsonFile('blog.json', current);
-    return post;
-  }
+    },
+    { onConflict: 'slug' }
+  );
+  if (error) throw error;
+  return post;
 }
 
-export async function deleteBlogPostDb(slug: string): Promise<boolean> {
-  try {
-    const { error } = await supabase.from('blog_posts').delete().eq('slug', slug);
-    if (error) throw error;
-
-    const current = getBlogStore().filter((b) => b.slug !== slug);
-    writeJsonFile('blog.json', current);
-    return true;
-  } catch (err) {
-    console.error('Error deleting blog post from Supabase:', err);
-    const current = getBlogStore().filter((b) => b.slug !== slug);
-    writeJsonFile('blog.json', current);
-    return true;
-  }
+export async function deleteBlogPostDb(slug: string): Promise<void> {
+  const { error } = await supabase.from('blog_posts').delete().eq('slug', slug);
+  if (error) throw error;
 }
 
 // --- SITE SETTINGS ---
@@ -826,13 +776,6 @@ export function savePricingStore(data: PricingData): void {
   writeJsonFile('pricing.json', data);
 }
 
-export function getBlogStore(): BlogPostItem[] {
-  return readJsonFile<BlogPostItem[]>('blog.json', defaultBlog);
-}
-
-export function saveBlogStore(data: BlogPostItem[]): void {
-  writeJsonFile('blog.json', data);
-}
 
 export function getSettingsStore(): SiteSettings {
   return readJsonFile<SiteSettings>('settings.json', defaultSettings);
